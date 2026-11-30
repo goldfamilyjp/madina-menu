@@ -432,7 +432,7 @@
         font-size:22px;font-weight:800;color:#14532D;letter-spacing:.02em;
       }
       .dish-lunch .price small{color:#9A7B2D;font-size:11px}
-      .dish-lunch .add-btn{background:#1E7A46;box-shadow:0 3px 10px rgba(30,122,70,.35)}
+      .dish-lunch .add-btn{background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.16) 45%,rgba(255,255,255,0) 55%),linear-gradient(180deg,#43b06c 0%,#228550 55%,#1E7A46 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -3px 6px rgba(0,0,0,.3),0 5px 0 #0d4525,0 9px 16px rgba(30,122,70,.5)}
       .dish-lunch .stepper button{color:#1E7A46}
       /* lunch hours shown as a green time pill under the section head */
       #cat-lunch .cat-note{
@@ -452,16 +452,20 @@
         padding:2px 8px;border-radius:999px;margin-bottom:4px;letter-spacing:.04em;
       }
       .add-btn{
-        border:0;background:#1E7A46;color:#fff;font-weight:900;font-size:15px;
-        padding:12px 20px;min-height:48px;border-radius:999px;box-shadow:0 3px 9px rgba(30,122,70,.35);
+        border:0;color:#fff;font-weight:900;font-size:15px;cursor:pointer;
+        padding:12px 20px;min-height:48px;border-radius:999px;position:relative;
+        background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.16) 45%,rgba(255,255,255,0) 55%),linear-gradient(180deg,#43b06c 0%,#228550 55%,#1E7A46 100%);
+        box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -3px 6px rgba(0,0,0,.3),0 5px 0 #0d4525,0 9px 16px rgba(30,122,70,.5);
+        text-shadow:0 1px 3px rgba(0,0,0,.4);
       }
-      .add-btn:active{transform:scale(.96)}
+      .add-btn:active{transform:translateY(3px);background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,0) 55%),linear-gradient(180deg,#35a45f 0%,#1E7A46 55%,#145c31 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.5),inset 0 -2px 4px rgba(0,0,0,.28),0 2px 0 #0d4525,0 5px 9px rgba(30,122,70,.45)}
       .stepper{display:none;align-items:center;gap:2px;background:var(--bg-soft);border-radius:999px;padding:3px}
       .stepper.on{display:inline-flex}
       .stepper button{
         width:34px;height:34px;border-radius:50%;border:0;font-size:18px;font-weight:900;
-        background:var(--card);color:#1E7A46;box-shadow:0 1px 4px rgba(0,0,0,.15);line-height:1;
+        background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.16) 45%,rgba(255,255,255,0) 55%),linear-gradient(180deg,#43b06c 0%,#228550 55%,#1E7A46 100%);color:#fff;box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -3px 5px rgba(0,0,0,.3),0 3px 0 #0d4525,0 5px 9px rgba(30,122,70,.45);text-shadow:0 1px 3px rgba(0,0,0,.4);line-height:1;
       }
+      .stepper button:active{transform:translateY(2px);box-shadow:inset 0 2px 2px rgba(255,255,255,.5),inset 0 -2px 4px rgba(0,0,0,.28),0 1px 0 #0d4525,0 3px 6px rgba(30,122,70,.4)}
       .stepper .qty{min-width:30px;text-align:center;font-weight:900;font-size:16px}
 
       /* ---------- SHOP / INFO ---------- */
