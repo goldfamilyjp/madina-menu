@@ -2476,5 +2476,321 @@
         });
       }
     </script>
-  </body>
+  <!-- VA-INSERT-START -->
+<style>
+#va-btn{position:fixed;right:14px;bottom:100px;z-index:99990;width:64px;height:64px;padding:0;border:none;background:none;cursor:pointer}
+#va-btn img{display:block;width:64px;height:64px;border-radius:50%;border:3px solid #d4a017;object-fit:cover;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#va-btn-label{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:#0a7a42;color:#fff;font-size:11px;font-weight:700;line-height:1;padding:4px 10px;border-radius:10px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#va-panel{position:fixed;left:0;right:0;bottom:0;z-index:99991;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.3);padding:16px 16px 22px;display:none;max-height:82vh;overflow-y:auto;font-family:sans-serif}
+#va-panel.va-on{display:block}
+#va-panel h3{margin:2px 0 2px;font-size:19px;color:#0a7a42}
+#va-head{display:flex;align-items:center;gap:12px}
+#va-stage{position:relative;width:120px;height:120px;border-radius:50%;border:3px solid #d4a017;background:#fff;flex:none;overflow:hidden}
+#va-stage img,#va-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#va-stage .va-vid{display:none}
+#va-stage.va-show-salam #va-vid-salam{display:block}
+#va-stage.va-show-talk #va-vid-talk{display:block}
+#va-stage.va-show-bye #va-vid-bye{display:block}
+#va-head.speaking #va-stage{animation:va-talk 0.9s ease-in-out infinite}
+@keyframes va-talk{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-3px) scale(1.04)}60%{transform:translateY(1px) scale(1.01)}100%{transform:translateY(0) scale(1)}}
+.va-wave{display:none;align-items:flex-end;gap:3px;height:26px;margin-left:2px}
+#va-head.speaking .va-wave{display:inline-flex}
+.va-wave span{display:block;width:4px;height:8px;background:#0a7a42;border-radius:2px;animation:va-bar 0.7s ease-in-out infinite}
+.va-wave span:nth-child(2){animation-delay:0.12s}.va-wave span:nth-child(3){animation-delay:0.24s}.va-wave span:nth-child(4){animation-delay:0.36s}.va-wave span:nth-child(5){animation-delay:0.48s}
+@keyframes va-bar{0%,100%{height:7px}50%{height:24px}}
+#va-welcome{font-size:15px;color:#333;margin:8px 0 2px}
+#va-close{float:right;border:none;background:#eee;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer}
+.va-langs{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.va-langs button{border:2px solid #0a7a42;background:#fff;color:#0a7a42;border-radius:20px;padding:7px 14px;font-size:15px;cursor:pointer}
+.va-langs button.va-sel{background:#0a7a42;color:#fff}
+#va-mic{display:block;margin:6px auto;width:84px;height:84px;border-radius:50%;border:none;background:#d4a017;color:#fff;font-size:40px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#va-mic.va-rec{background:#c62828;animation:va-pulse 1s infinite}
+@keyframes va-pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+#va-note{text-align:center;color:#666;font-size:14px;min-height:20px;margin:6px 0}
+.va-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.va-chips button{border:1px solid #bbb;background:#f7f7f7;border-radius:16px;padding:8px 12px;font-size:14px;cursor:pointer}
+#va-row{display:flex;gap:8px;margin-top:10px}
+#va-input{flex:1;font-size:16px;padding:11px;border:1px solid #bbb;border-radius:10px}
+#va-ask{background:#0a7a42;color:#fff;border:none;border-radius:10px;padding:0 20px;font-size:16px;cursor:pointer}
+#va-answer{margin-top:12px;font-size:17px;color:#222;text-align:center;min-height:24px}
+#va-stop{display:none;margin:8px auto 0;background:#eee;border:1px solid #bbb;border-radius:14px;padding:6px 16px;font-size:14px;cursor:pointer}
+</style>
+<button id="va-btn" aria-label="Voice assistant"><img src="support-avatar.png" alt="Support staff"><span id="va-btn-label">Ask me</span></button>
+<div id="va-panel" role="dialog" aria-label="Voice assistant">
+  <button id="va-close" aria-label="Close">✕</button>
+  <div id="va-head">
+    <div id="va-stage">
+      <img id="va-avatar" src="support-avatar.png" alt="Support staff">
+      <video id="va-vid-salam" class="va-vid" src="avatar-salam.mp4" poster="support-avatar.png" muted playsinline preload="auto"></video>
+      <video id="va-vid-talk" class="va-vid" src="avatar-talking.mp4" poster="support-avatar.png" muted playsinline loop preload="auto"></video>
+      <video id="va-vid-bye" class="va-vid" src="avatar-bye.mp4" poster="support-avatar.png" muted playsinline preload="metadata"></video>
+    </div>
+    <div>
+      <h3>Voice Assistant ・ 音声アシスタント</h3>
+      <span class="va-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    </div>
+  </div>
+  <div id="va-welcome">Assalamu Alaikum! Welcome to Madina Halal Restaurant — tap the microphone and ask me anything.</div>
+  <div class="va-langs" id="va-langs">
+    <button data-lang="auto" class="va-sel">Auto</button>
+    <button data-lang="en">English</button>
+    <button data-lang="ja">日本語</button>
+    <button data-lang="id">Indonesia</button>
+    <button data-lang="bn">বাংলা</button>
+  </div>
+  <button id="va-mic" aria-label="Speak">🎤</button>
+  <div id="va-note">Tap the microphone and ask — or tap a question below.</div>
+  <div class="va-chips" id="va-chips"></div>
+  <div id="va-row">
+    <input id="va-input" type="text" placeholder="Type your question… / 質問を入力">
+    <button id="va-ask">Ask</button>
+  </div>
+  <div id="va-answer"></div>
+  <button id="va-stop">⏹ Stop</button>
+  <audio id="va-audio" preload="none"></audio>
+</div>
+<script>
+(function(){
+"use strict";
+var VA_ITEMS = [["Classic Lunch","クラシックランチ",790],["Business Lunch","ビジネスランチ",990],["Masala Lunch","マサラランチ",1290],["Indo Lunch","インドランチ",1190],["A Set","Aセット",1290],["Premium Curry Set","プレミアムカレーセット",1490],["Premium Biryani Set","プレミアムビリヤニセット",1390],["Madina Special Biryani Set","マディナスペシャルビリヤニセット",1590],["Korai Mutton","コライムトン",1390],["Mutton Rendang","マトンレンダン",1390],["Dal Mutton","ダルムトン",1290],["Mutton Curry","マトンカレー",1190],["Mutton Masala","マトンマサラ",1390],["Nihari Mutton","ニハリムトン",1390],["Beef Curry","ビーフカレー",1190],["Beef Rendang","ビーフレンダン",1490],["Beef Masala","ビーフマサラ",1490],["Beef Kala Bhuna","ビーフ・カラブナ",1490],["Dal Curry","ダルカレー",790],["Paneer Butter Masala","パニールバターマサラ",1090],["Paneer Tikka Masala","パニールティッカマサラ",1390],["Chilli Paneer","チリパニール",1390],["Korai Paneer","コーライパニール",1290],["Mixed Vegetable Masala","ミックス野菜マサラ",1090],["Palak Paneer","パラクパニール",1290],["Butter Chicken","バターチキン",1090],["Palak Chicken","パラクチキン",1090],["Keema Curry","キーマカレー",1090],["Chicken Curry","チキンカレー",1090],["Chicken Tikka Masala","チキンティッカマサラ",1290],["Chicken Dal Mix","チキンダルミックス",1190],["Chicken Masala","チキンマサラ",1290],["Aloo Keema","アルキーマ",1190],["Keema Palak","キーマパラク",1190],["Korai Chicken","コライチキン",1290],["Kids Curry Set","キッズカレーセット",990],["Ayam Pedas","アヤムペダス",1090],["Ayam Bakar","アヤムバカール",1390],["Ayam Goreng","アヤムゴレン",1390],["Ayam Nashigoreng","アヤムナシゴレン",1290],["Nashigoreng Rendang","ナシゴレンレンダン",1390],["Chicken Fried Rice","チキンフライドライス",1190],["Bebek Pedas","ベベックペダス",1290],["Kambing Rendang","カンビンレンダン",1390],["Plain Rice","ライス",300],["Basmati Rice","バスマティライス",550],["Ghee Rice","ギーライス",690],["Chicken Biryani","チキンビリヤニ",1090],["Mutton Biryani","マトンビリヤニ",1190],["Beef Biryani","ビーフビリヤニ",1290],["Mutton Kacchi Biryani","マトンカッチビリヤニ",1490],["Tandoori Chicken Biryani Rice","タンドリーチキンビリヤニライス",1090],["Tandoori Chicken with Plain Rice","タンドリーチキン・プレーンライス",1090],["Chicken Tikka with Plain Rice","チキンティッカ・プレーンライス",1190],["Ikan Goreng","イカンゴレン",1390],["Ikan Bakar Rica","イカンバカルリカ",1490],["Plain Nan","プレーンナン",250],["Cheese Nan","チーズナン",690],["Garlic Nan","ガーリックナン",350],["Chocolate Nan","チョコナン",690],["Parata","パラタ",250],["Aloo Parata","アルパラタ",550],["Tandoori Roti","タンドリーロティ",200],["Chapati","チャパティ",200],["Chicken Kuttu Parata","チキンコトゥパラタ",1190],["Mutton Kuttu Parata","マトンコトゥパラタ",1290],["Beef Kuttu Parata","ビーフコトゥパラタ",1390],["Egg Kuttu Parata","エッグコトゥパラタ",1090],["Chicken Tikka Pizza","チキンティッカピザ",1190],["Shawarma / Chicken Parata Roll","シャワルマ／チキンパラタロール",690],["Plain Salad","プレーンサラダ",290],["Raita","ライタ",390],["Tandoori Chicken","タンドリーチキン",550],["Chicken Tikka","チキンティッカ",690],["Sheek Kebab","シークケバブ",690],["Garlic Chicken Kebab","ガーリックチキンケバブ",790],["Lemon Juice","レモンジュース",300],["Mango Juice","マンゴージュース",350],["Cola","コーラ",250],["Cider","サイダー",250],["Plain Lassi","プレーンラッシー",390],["Mango Lassi","マンゴーラッシー",450],["Mango Milk Shake","マンゴーミルクシェイク",490],["Badam Milk Shake","バダムミルクシェイク",550],["Plain Tea","プレーンティー",200],["Milk Tea","ミルクティー",250],["Black Coffee","ブラックコーヒー",250]];
+var VA_FAQ = {"hours":{"en":"We are open every day, from 10:30 in the morning to 10:00 at night, at both the Anjo and Toyota branches.","ja":"営業時間は毎日、午前十時半から夜十時までです。","id":"Kami buka setiap hari, dari jam sepuluh tiga puluh pagi sampai jam sepuluh malam.","bn":"আমরা প্রতিদিন সকাল সাড়ে দশটা থেকে রাত দশটা পর্যন্ত খোলা থাকি — আনজো আর টয়োটা, দুই শাখাতেই।"},"lunch":{"en":"Lunch is served from 11:00 to 2:30. Classic Lunch is 790 yen, Business Lunch 990 yen, Masala Lunch 1,290 yen, and Indo Lunch 1,190 yen.","ja":"ランチは十一時から二時半までです。クラシックランチは七百九十円、ビジネスランチは九百九十円、マサラランチは千二百九十円、インドランチは千百九十円です。","id":"Makan siang tersedia dari jam sebelas sampai jam dua tiga puluh.","bn":"লাঞ্চ চলে সকাল এগারোটা থেকে দুপুর আড়াইটা পর্যন্ত। ক্লাসিক লাঞ্চ ৭৯০ ইয়েন, বিজনেস লাঞ্চ ৯৯০ ইয়েন, মাসালা লাঞ্চ ১,২৯০ ইয়েন, আর ইন্দো লাঞ্চ ১,১৯০ ইয়েন।"},"halal":{"en":"Yes, all of our food is halal.","ja":"はい、当店の料理はすべてハラールです。","id":"Ya, semua makanan kami halal.","bn":"জি, আমাদের সব খাবারই হালাল।"},"order":{"en":"To order, choose your branch and a pickup time on this menu site, then confirm your order by WhatsApp or LINE.","ja":"ご注文は、このメニューサイトで店舗と受け取り時間を選んで、WhatsAppかLINEで確定してください。","id":"Untuk memesan, pilih cabang dan waktu pengambilan di situs menu ini, lalu konfirmasi lewat WhatsApp atau LINE.","bn":"অর্ডার করতে এই মেনু সাইটে শাখা আর খাবার নেওয়ার সময় বেছে নিন, তারপর WhatsApp বা LINE-এ অর্ডার নিশ্চিত করুন।"},"group":{"en":"For groups, the Anjo branch can take up to 40 people, and the Toyota branch 20 to 25 people.","ja":"団体様は、安城店は四十名様まで、豊田店は二十名様から二十五名様まで大丈夫です。","id":"Untuk rombongan, cabang Anjo bisa sampai 40 orang, dan cabang Toyota 20 sampai 25 orang.","bn":"গ্রুপের জন্য আনজো শাখায় সর্বোচ্চ ৪০ জন, আর টয়োটা শাখায় ২০ থেকে ২৫ জন বসতে পারবেন।"},"contact":{"en":"You can call the Anjo branch at 0566-98-9995, or the Toyota branch at 0565-41-5616.","ja":"お電話は、安城店が0566-98-9995、豊田店が0565-41-5616です。","id":"Anda bisa menelepon cabang Anjo di 0566-98-9995, atau cabang Toyota di 0565-41-5616.","bn":"আনজো শাখায় ফোন করুন ০৫৬৬-৯৮-৯৯৯৫ নম্বরে, আর টয়োটা শাখায় ০৫৬৫-৪১-৫৬১৬ নম্বরে।"},"address-anjo":{"en":"Our Anjo branch is at 1-11-13 Imaike-cho, Anjo City, Aichi. Phone 0566-98-9995.","ja":"安城店は、愛知県安城市今池町一丁目十一番十三号です。","id":"Cabang Anjo kami ada di 1-11-13 Imaike-cho, Kota Anjo, Aichi.","bn":"আমাদের আনজো শাখা আইচি জেলার আনজো শহরে, ইমাইকে-চো ১-১১-১৩। ফোন নম্বর ০৫৬৬-৯৮-৯৯৯৫।"},"address-toyota":{"en":"Our Toyota branch is at 1-1-1 Hirokute-cho, Toyota City, Aichi. Phone 0565-41-5616.","ja":"豊田店は、愛知県豊田市広久手町一丁目一番一号です。","id":"Cabang Toyota kami ada di 1-1-1 Hirokute-cho, Kota Toyota, Aichi.","bn":"আমাদের টয়োটা শাখা আইচি জেলার টয়োটা শহরে, হিরোকুতে-চো ১-১-১। ফোন নম্বর ০৫৬৫-৪১-৫৬১৬।"}};
+var vaLang = "auto";
+var vaAudio = document.getElementById("va-audio");
+var vaNote = document.getElementById("va-note");
+var vaAnswer = document.getElementById("va-answer");
+var vaStop = document.getElementById("va-stop");
+var vaGreeted = false;
+
+var CHIPS = {
+  en: [["How much is Chicken Biryani?","item:Chicken Biryani"],["How much is Butter Chicken?","item:Butter Chicken"],["Lunch sets?","faq:lunch"],["Opening hours?","faq:hours"],["Is the food halal?","faq:halal"],["How do I order?","faq:order"],["Group booking?","faq:group"],["Anjo shop phone?","faq:address-anjo"],["Toyota shop phone?","faq:address-toyota"]],
+  ja: [["チキンビリヤニはいくら？","item:Chicken Biryani"],["バターチキンはいくら？","item:Butter Chicken"],["ランチは？","faq:lunch"],["営業時間は？","faq:hours"],["ハラールですか？","faq:halal"],["注文方法は？","faq:order"],["団体予約は？","faq:group"],["安城店の電話は？","faq:address-anjo"],["豊田店の電話は？","faq:address-toyota"]],
+  id: [["Berapa harga Chicken Biryani?","item:Chicken Biryani"],["Berapa harga Butter Chicken?","item:Butter Chicken"],["Menu makan siang?","faq:lunch"],["Jam buka?","faq:hours"],["Apakah halal?","faq:halal"],["Cara pesan?","faq:order"],["Reservasi rombongan?","faq:group"],["Telepon cabang Anjo?","faq:address-anjo"],["Telepon cabang Toyota?","faq:address-toyota"]],
+  bn: [["চিকেন বিরিয়ানির দাম কত?","item:Chicken Biryani"],["বাটার চিকেনের দাম কত?","item:Butter Chicken"],["লাঞ্চ সেট কী কী?","faq:lunch"],["খোলার সময় কখন?","faq:hours"],["খাবার হালাল তো?","faq:halal"],["কীভাবে অর্ডার করব?","faq:order"],["আনজো শাখার ফোন নম্বর?","faq:address-anjo"]]
+};
+function chipLang(){ return vaLang === "auto" ? "en" : vaLang; }
+function renderChips(){
+  var box = document.getElementById("va-chips"); box.innerHTML = "";
+  CHIPS[chipLang()].forEach(function(c){
+    var b = document.createElement("button"); b.textContent = c[0];
+    b.addEventListener("click", function(){ runTarget(c[1], chipLang()); });
+    box.appendChild(b);
+  });
+}
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+var vaHead = document.getElementById("va-head");
+var vaStage = document.getElementById("va-stage");
+var vaVids = {
+  salam: document.getElementById("va-vid-salam"),
+  talk: document.getElementById("va-vid-talk"),
+  bye: document.getElementById("va-vid-bye")
+};
+var vaVidOK = { salam: true, talk: true, bye: true };
+var vaSpeechKind = "answer";
+var vaStageMode = "img";
+var vaClosing = false, vaByeTimer = null;
+function vaShowStage(mode){
+  if (mode !== "img" && !vaVidOK[mode]) mode = "img";
+  var changed = mode !== vaStageMode;
+  vaStageMode = mode;
+  vaStage.classList.toggle("va-show-salam", mode === "salam");
+  vaStage.classList.toggle("va-show-talk", mode === "talk");
+  vaStage.classList.toggle("va-show-bye", mode === "bye");
+  for (var k in vaVids){
+    var v = vaVids[k];
+    if (k === mode){
+      if (changed || v.paused){ try { v.currentTime = 0; } catch (e) {} }
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch((function(key){ return function(){ vaVidOK[key] = false; if (vaStageMode === key) vaShowStage("img"); }; })(k));
+    } else if (!v.paused){ v.pause(); }
+  }
+}
+for (var vk in vaVids){
+  vaVids[vk].addEventListener("error", (function(key){ return function(){ vaVidOK[key] = false; if (vaStageMode === key) vaShowStage("img"); }; })(vk), true);
+}
+vaVids.salam.addEventListener("ended", function(){
+  if (vaStageMode !== "salam") return;
+  if (vaHead.classList.contains("speaking")) vaShowStage("talk"); else vaShowStage("img");
+});
+vaVids.bye.addEventListener("ended", function(){
+  if (vaClosing){ if (vaByeTimer) clearTimeout(vaByeTimer); vaFinishClose(); }
+});
+function vaFinishClose(){
+  vaByeTimer = null; vaClosing = false;
+  document.getElementById("va-panel").classList.remove("va-on");
+  vaShowStage("img");
+}
+function vaStartSpeak(){
+  vaHead.classList.add("speaking");
+  if (vaClosing) return;
+  vaShowStage(vaSpeechKind === "greet" ? "salam" : "talk");
+}
+function vaStopSpeak(){
+  vaHead.classList.remove("speaking");
+  if (!vaClosing) vaShowStage("img");
+}
+vaAudio.addEventListener("playing", vaStartSpeak);
+vaAudio.addEventListener("ended", vaStopSpeak);
+vaAudio.addEventListener("pause", vaStopSpeak);
+function playClip(file, spokenText, lang){
+  vaSpeechKind = file.indexOf("greet-") === 0 ? "greet" : "answer";
+  vaStop.style.display = "block";
+  vaAudio.onerror = function(){ speakFallback(spokenText, lang); };
+  vaAudio.onended = function(){ vaStop.style.display = "none"; vaStopSpeak(); };
+  vaAudio.src = "voice/" + file;
+  var p = vaAudio.play();
+  if (p && p.catch) p.catch(function(){ speakFallback(spokenText, lang); });
+}
+function speakFallback(text, lang){
+  try {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === "ja" ? "ja-JP" : (lang === "id" ? "id-ID" : (lang === "bn" ? "bn-BD" : "en-US"));
+    u.onend = vaStopSpeak; u.onerror = vaStopSpeak;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    vaStartSpeak();
+  } catch (e) { vaStopSpeak(); }
+  vaStop.style.display = "none";
+}
+function detectLang(q){
+  if (/[\u0980-\u09FF]/.test(q)) return "bn";
+  if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(q)) return "ja";
+  var idWords = ["berapa","harga","harganya","jam buka","buka","pesan","halal","ada","tidak","yang","dan","di","ke","untuk","siang","malam","pagi","telepon","alamat","cabang","rombongan","reservasi","bisa"];
+  var low = " " + q.toLowerCase() + " ";
+  for (var i = 0; i < idWords.length; i++){ if (low.indexOf(idWords[i]) >= 0) return "id"; }
+  return "en";
+}
+function answerLang(q){ return vaLang === "auto" ? detectLang(q) : vaLang; }
+function norm(s){ return (s || "").toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/g, " ").trim(); }
+function bnDigits(n){
+  var s = Number(n).toLocaleString("en-US");
+  return s.replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[Number(d)]; });
+}
+function spokenItem(it, lang){
+  if (lang === "ja") return it[1] + "は" + it[2] + "円です。";
+  if (lang === "id") return it[0] + ", harganya " + it[2] + " yen.";
+  if (lang === "bn") return it[0] + ", দাম " + bnDigits(it[2]) + " ইয়েন।";
+  return it[0] + ", " + it[2] + " yen.";
+}
+function answerLine(it, lang){
+  if (lang === "bn") return it[0] + " — " + bnDigits(it[2]) + " ইয়েন";
+  return it[0] + " — " + it[2] + " yen";
+}
+function runTarget(target, lang){
+  var parts = target.split(":");
+  if (parts[0] === "item"){
+    for (var i = 0; i < VA_ITEMS.length; i++){
+      if (VA_ITEMS[i][0] === parts[1]){
+        vaAnswer.textContent = answerLine(VA_ITEMS[i], lang);
+        playClip("item-" + pad2(i) + "-" + lang + ".mp3", spokenItem(VA_ITEMS[i], lang), lang);
+        return;
+      }
+    }
+  } else {
+    var key = parts[1];
+    vaAnswer.textContent = VA_FAQ[key][lang] || VA_FAQ[key].en;
+    playClip("faq-" + key + "-" + lang + ".mp3", VA_FAQ[key][lang] || VA_FAQ[key].en, lang);
+  }
+}
+var FAQ_KEYS = [
+  ["lunch", ["lunch","ランチ","makan siang","set lunch","ランチセット","昼","লাঞ্চ"]],
+  ["hours", ["hour","open","close","営業時間","何時","jam buka","buka jam","tutup","開店","閉店","সময়","খোলা","খোলার"]],
+  ["halal", ["halal","ハラール","ハラル","হালাল"]],
+  ["order", ["order","注文","pesan","cara pesan","how to order","whatsapp","lineで","অর্ডার"]],
+  ["group", ["group","団体","rombongan","party","宴会","orang","people","予約","গ্রুপ","জন বসতে"]],
+  ["address-anjo", ["anjo","安城","alamat anjo","আনজো"]],
+  ["address-toyota", ["toyota","豊田","alamat toyota","টয়োটা"]],
+  ["contact", ["phone","telephone","電話","telepon","nomor","contact","連絡","ফোন","নম্বর","যোগাযোগ"]]
+];
+function ask(q){
+  if (!q) return;
+  var lang = answerLang(q);
+  var nq = norm(q);
+  // item match: full EN name, JP name substring, or all distinctive tokens present
+  var best = -1, bestScore = 0;
+  for (var i = 0; i < VA_ITEMS.length; i++){
+    var en = norm(VA_ITEMS[i][0]);
+    var score = 0;
+    if (nq.indexOf(en) >= 0) score = 100 + en.length;
+    else if (VA_ITEMS[i][1] && q.indexOf(VA_ITEMS[i][1]) >= 0) score = 100 + VA_ITEMS[i][1].length;
+    else {
+      var toks = en.split(" ").filter(function(t){ return t.length > 2; });
+      var hit = 0;
+      toks.forEach(function(t){ if ((" " + nq + " ").indexOf(" " + t + " ") >= 0) hit++; });
+      if (toks.length && hit === toks.length) score = 50 + hit;
+    }
+    if (score > bestScore){ bestScore = score; best = i; }
+  }
+  if (best >= 0){
+    vaAnswer.textContent = answerLine(VA_ITEMS[best], lang);
+    playClip("item-" + pad2(best) + "-" + lang + ".mp3", spokenItem(VA_ITEMS[best], lang), lang);
+    return;
+  }
+  for (var k = 0; k < FAQ_KEYS.length; k++){
+    var key = FAQ_KEYS[k][0], words = FAQ_KEYS[k][1];
+    for (var w = 0; w < words.length; w++){
+      if (nq.indexOf(norm(words[w])) >= 0 || q.indexOf(words[w]) >= 0){ runTarget("faq:" + key, lang); return; }
+    }
+  }
+  var fb = {"en":"Sorry, I don't have that answer. Please ask us on WhatsApp.","ja":"すみません、その答えは持っていません。WhatsAppでお問い合わせください。","id":"Maaf, saya tidak punya jawabannya. Silakan tanya kami lewat WhatsApp.","bn":"দুঃখিত, এই উত্তরটা আমার কাছে নেই। WhatsApp-এ আমাদের জিজ্ঞেস করুন।"};
+  vaAnswer.textContent = fb[lang];
+  playClip("fallback-" + lang + ".mp3", fb[lang], lang);
+}
+// mic
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var vaMic = document.getElementById("va-mic");
+if (!SR){
+  vaNote.textContent = "Voice hearing is not available in this browser — please tap a question or type below. / このブラウザでは音声入力が使えません。下の質問をタップするか入力してください。";
+} else {
+  vaMic.addEventListener("click", function(){
+    var rec = new SR();
+    rec.lang = vaLang === "ja" ? "ja-JP" : (vaLang === "id" ? "id-ID" : (vaLang === "bn" ? "bn-BD" : "en-US"));
+    rec.interimResults = false;
+    vaMic.classList.add("va-rec");
+    vaNote.textContent = "Listening… / 聞き取り中…";
+    rec.onresult = function(ev){
+      var text = ev.results[0][0].transcript;
+      document.getElementById("va-input").value = text;
+      ask(text);
+    };
+    rec.onend = function(){ vaMic.classList.remove("va-rec"); };
+    rec.onerror = function(){ vaMic.classList.remove("va-rec"); vaNote.textContent = "Could not hear that — please tap a question or type below."; };
+    try { rec.start(); } catch (e) {}
+  });
+}
+document.getElementById("va-langs").addEventListener("click", function(ev){
+  if (ev.target.tagName !== "BUTTON") return;
+  vaLang = ev.target.getAttribute("data-lang");
+  var btns = this.querySelectorAll("button");
+  btns.forEach(function(b){ b.classList.toggle("va-sel", b === ev.target); });
+  renderChips();
+});
+document.getElementById("va-ask").addEventListener("click", function(){ ask(document.getElementById("va-input").value); });
+document.getElementById("va-input").addEventListener("keydown", function(ev){ if (ev.key === "Enter") ask(this.value); });
+vaStop.addEventListener("click", function(){ vaAudio.pause(); try { speechSynthesis.cancel(); } catch (e) {} vaStop.style.display = "none"; vaStopSpeak(); });
+document.getElementById("va-btn").addEventListener("click", function(){
+  var p = document.getElementById("va-panel");
+  p.classList.add("va-on");
+  if (vaByeTimer){ clearTimeout(vaByeTimer); vaByeTimer = null; }
+  vaClosing = false;
+  vaShowStage("img");
+  if (!vaGreeted){
+    vaGreeted = true;
+    var lang = vaLang === "auto" ? "en" : vaLang;
+    var g = {"en":"Assalamu Alaikum! Welcome to Madina Halal Restaurant. Ask me about any dish, our prices, lunch, or opening hours.","ja":"アッサラーム・アライクム！マディナハラールレストランへようこそ。料理のこと、値段、ランチ、営業時間について聞いてください。","id":"Assalamu'alaikum! Selamat datang di Madina Halal Restaurant. Silakan tanya tentang menu, harga, makan siang, atau jam buka kami.","bn":"আসসালামু আলাইকুম! মদিনা হালাল রেস্টুরেন্টে স্বাগতম। যেকোনো খাবার, দাম, লাঞ্চ বা খোলার সময় নিয়ে আমাকে জিজ্ঞেস করুন।"};
+    playClip("greet-" + lang + ".mp3", g[lang], lang);
+  }
+});
+document.getElementById("va-close").addEventListener("click", function(){
+  if (vaClosing){ if (vaByeTimer) clearTimeout(vaByeTimer); vaFinishClose(); return; }
+  vaClosing = true;
+  vaAudio.pause();
+  vaStopSpeak();
+  if (!vaVidOK.bye){ vaFinishClose(); return; }
+  vaShowStage("bye");
+  vaByeTimer = setTimeout(vaFinishClose, 2500);
+});
+renderChips();
+})();
+</script>
+<!-- VA-INSERT-END -->
+</body>
 </html>
