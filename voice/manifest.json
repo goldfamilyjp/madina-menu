@@ -1,0 +1,1799 @@
+{
+ "items": {
+  "Classic Lunch": {
+   "index": 0,
+   "id": "classic-lunch",
+   "jp": "クラシックランチ",
+   "cat": "lunch",
+   "price": 790,
+   "clips": {
+    "en": "item-00-en.mp3",
+    "ja": "item-00-ja.mp3",
+    "id": "item-00-id.mp3",
+    "bn": "item-00-bn.mp3"
+   },
+   "spoken": {
+    "en": "Classic Lunch, 790 yen.",
+    "ja": "クラシックランチは七百九十円です。",
+    "id": "Classic Lunch, harganya 790 yen.",
+    "bn": "Classic Lunch, দাম ৭৯০ ইয়েন।"
+   }
+  },
+  "Business Lunch": {
+   "index": 1,
+   "id": "business-lunch",
+   "jp": "ビジネスランチ",
+   "cat": "lunch",
+   "price": 990,
+   "clips": {
+    "en": "item-01-en.mp3",
+    "ja": "item-01-ja.mp3",
+    "id": "item-01-id.mp3",
+    "bn": "item-01-bn.mp3"
+   },
+   "spoken": {
+    "en": "Business Lunch, 990 yen.",
+    "ja": "ビジネスランチは九百九十円です。",
+    "id": "Business Lunch, harganya 990 yen.",
+    "bn": "Business Lunch, দাম ৯৯০ ইয়েন।"
+   }
+  },
+  "Masala Lunch": {
+   "index": 2,
+   "id": "masala-lunch",
+   "jp": "マサラランチ",
+   "cat": "lunch",
+   "price": 1290,
+   "clips": {
+    "en": "item-02-en.mp3",
+    "ja": "item-02-ja.mp3",
+    "id": "item-02-id.mp3",
+    "bn": "item-02-bn.mp3"
+   },
+   "spoken": {
+    "en": "Masala Lunch, 1290 yen.",
+    "ja": "マサラランチは千二百九十円です。",
+    "id": "Masala Lunch, harganya 1290 yen.",
+    "bn": "Masala Lunch, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Indo Lunch": {
+   "index": 3,
+   "id": "indo-lunch",
+   "jp": "インドランチ",
+   "cat": "lunch",
+   "price": 1190,
+   "clips": {
+    "en": "item-03-en.mp3",
+    "ja": "item-03-ja.mp3",
+    "id": "item-03-id.mp3",
+    "bn": "item-03-bn.mp3"
+   },
+   "spoken": {
+    "en": "Indo Lunch, 1190 yen.",
+    "ja": "インドランチは千百九十円です。",
+    "id": "Indo Lunch, harganya 1190 yen.",
+    "bn": "Indo Lunch, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "A Set": {
+   "index": 4,
+   "id": "a-set",
+   "jp": "Aセット",
+   "cat": "dinner",
+   "price": 1290,
+   "clips": {
+    "en": "item-04-en.mp3",
+    "ja": "item-04-ja.mp3",
+    "id": "item-04-id.mp3",
+    "bn": "item-04-bn.mp3"
+   },
+   "spoken": {
+    "en": "A Set, 1290 yen.",
+    "ja": "Aセットは千二百九十円です。",
+    "id": "A Set, harganya 1290 yen.",
+    "bn": "A Set, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Premium Curry Set": {
+   "index": 5,
+   "id": "premium-curry-set",
+   "jp": "プレミアムカレーセット",
+   "cat": "dinner",
+   "price": 1490,
+   "clips": {
+    "en": "item-05-en.mp3",
+    "ja": "item-05-ja.mp3",
+    "id": "item-05-id.mp3",
+    "bn": "item-05-bn.mp3"
+   },
+   "spoken": {
+    "en": "Premium Curry Set, 1490 yen.",
+    "ja": "プレミアムカレーセットは千四百九十円です。",
+    "id": "Premium Curry Set, harganya 1490 yen.",
+    "bn": "Premium Curry Set, দাম ১,৪৯০ ইয়েন।"
+   }
+  },
+  "Premium Biryani Set": {
+   "index": 6,
+   "id": "premium-biryani-set",
+   "jp": "プレミアムビリヤニセット",
+   "cat": "dinner",
+   "price": 1390,
+   "clips": {
+    "en": "item-06-en.mp3",
+    "ja": "item-06-ja.mp3",
+    "id": "item-06-id.mp3",
+    "bn": "item-06-bn.mp3"
+   },
+   "spoken": {
+    "en": "Premium Biryani Set, 1390 yen.",
+    "ja": "プレミアムビリヤニセットは千三百九十円です。",
+    "id": "Premium Biryani Set, harganya 1390 yen.",
+    "bn": "Premium Biryani Set, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Madina Special Biryani Set": {
+   "index": 7,
+   "id": "madina-special-biryani-set",
+   "jp": "マディナスペシャルビリヤニセット",
+   "cat": "dinner",
+   "price": 1590,
+   "clips": {
+    "en": "item-07-en.mp3",
+    "ja": "item-07-ja.mp3",
+    "id": "item-07-id.mp3",
+    "bn": "item-07-bn.mp3"
+   },
+   "spoken": {
+    "en": "Madina Special Biryani Set, 1590 yen.",
+    "ja": "マディナスペシャルビリヤニセットは千五百九十円です。",
+    "id": "Madina Special Biryani Set, harganya 1590 yen.",
+    "bn": "Madina Special Biryani Set, দাম ১,৫৯০ ইয়েন।"
+   }
+  },
+  "Korai Mutton": {
+   "index": 8,
+   "id": "korai-mutton",
+   "jp": "コライムトン",
+   "cat": "mutton",
+   "price": 1390,
+   "clips": {
+    "en": "item-08-en.mp3",
+    "ja": "item-08-ja.mp3",
+    "id": "item-08-id.mp3",
+    "bn": "item-08-bn.mp3"
+   },
+   "spoken": {
+    "en": "Korai Mutton, 1390 yen.",
+    "ja": "コライムトンは千三百九十円です。",
+    "id": "Korai Mutton, harganya 1390 yen.",
+    "bn": "Korai Mutton, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Mutton Rendang": {
+   "index": 9,
+   "id": "mutton-rendang",
+   "jp": "マトンレンダン",
+   "cat": "mutton",
+   "price": 1390,
+   "clips": {
+    "en": "item-09-en.mp3",
+    "ja": "item-09-ja.mp3",
+    "id": "item-09-id.mp3",
+    "bn": "item-09-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mutton Rendang, 1390 yen.",
+    "ja": "マトンレンダンは千三百九十円です。",
+    "id": "Mutton Rendang, harganya 1390 yen.",
+    "bn": "Mutton Rendang, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Dal Mutton": {
+   "index": 10,
+   "id": "dal-mutton",
+   "jp": "ダルムトン",
+   "cat": "mutton",
+   "price": 1290,
+   "clips": {
+    "en": "item-10-en.mp3",
+    "ja": "item-10-ja.mp3",
+    "id": "item-10-id.mp3",
+    "bn": "item-10-bn.mp3"
+   },
+   "spoken": {
+    "en": "Dal Mutton, 1290 yen.",
+    "ja": "ダルムトンは千二百九十円です。",
+    "id": "Dal Mutton, harganya 1290 yen.",
+    "bn": "Dal Mutton, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Mutton Curry": {
+   "index": 11,
+   "id": "mutton-curry",
+   "jp": "マトンカレー",
+   "cat": "mutton",
+   "price": 1190,
+   "clips": {
+    "en": "item-11-en.mp3",
+    "ja": "item-11-ja.mp3",
+    "id": "item-11-id.mp3",
+    "bn": "item-11-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mutton Curry, 1190 yen.",
+    "ja": "マトンカレーは千百九十円です。",
+    "id": "Mutton Curry, harganya 1190 yen.",
+    "bn": "Mutton Curry, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Mutton Masala": {
+   "index": 12,
+   "id": "mutton-masala",
+   "jp": "マトンマサラ",
+   "cat": "mutton",
+   "price": 1390,
+   "clips": {
+    "en": "item-12-en.mp3",
+    "ja": "item-12-ja.mp3",
+    "id": "item-12-id.mp3",
+    "bn": "item-12-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mutton Masala, 1390 yen.",
+    "ja": "マトンマサラは千三百九十円です。",
+    "id": "Mutton Masala, harganya 1390 yen.",
+    "bn": "Mutton Masala, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Nihari Mutton": {
+   "index": 13,
+   "id": "nihari-mutton",
+   "jp": "ニハリムトン",
+   "cat": "mutton",
+   "price": 1390,
+   "clips": {
+    "en": "item-13-en.mp3",
+    "ja": "item-13-ja.mp3",
+    "id": "item-13-id.mp3",
+    "bn": "item-13-bn.mp3"
+   },
+   "spoken": {
+    "en": "Nihari Mutton, 1390 yen.",
+    "ja": "ニハリムトンは千三百九十円です。",
+    "id": "Nihari Mutton, harganya 1390 yen.",
+    "bn": "Nihari Mutton, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Beef Curry": {
+   "index": 14,
+   "id": "beef-curry",
+   "jp": "ビーフカレー",
+   "cat": "beef",
+   "price": 1190,
+   "clips": {
+    "en": "item-14-en.mp3",
+    "ja": "item-14-ja.mp3",
+    "id": "item-14-id.mp3",
+    "bn": "item-14-bn.mp3"
+   },
+   "spoken": {
+    "en": "Beef Curry, 1190 yen.",
+    "ja": "ビーフカレーは千百九十円です。",
+    "id": "Beef Curry, harganya 1190 yen.",
+    "bn": "Beef Curry, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Beef Rendang": {
+   "index": 15,
+   "id": "beef-rendang",
+   "jp": "ビーフレンダン",
+   "cat": "beef",
+   "price": 1490,
+   "clips": {
+    "en": "item-15-en.mp3",
+    "ja": "item-15-ja.mp3",
+    "id": "item-15-id.mp3",
+    "bn": "item-15-bn.mp3"
+   },
+   "spoken": {
+    "en": "Beef Rendang, 1490 yen.",
+    "ja": "ビーフレンダンは千四百九十円です。",
+    "id": "Beef Rendang, harganya 1490 yen.",
+    "bn": "Beef Rendang, দাম ১,৪৯০ ইয়েন।"
+   }
+  },
+  "Beef Masala": {
+   "index": 16,
+   "id": "beef-masala",
+   "jp": "ビーフマサラ",
+   "cat": "beef",
+   "price": 1490,
+   "clips": {
+    "en": "item-16-en.mp3",
+    "ja": "item-16-ja.mp3",
+    "id": "item-16-id.mp3",
+    "bn": "item-16-bn.mp3"
+   },
+   "spoken": {
+    "en": "Beef Masala, 1490 yen.",
+    "ja": "ビーフマサラは千四百九十円です。",
+    "id": "Beef Masala, harganya 1490 yen.",
+    "bn": "Beef Masala, দাম ১,৪৯০ ইয়েন।"
+   }
+  },
+  "Beef Kala Bhuna": {
+   "index": 17,
+   "id": "beef-kala-bhuna",
+   "jp": "ビーフ・カラブナ",
+   "cat": "beef",
+   "price": 1490,
+   "clips": {
+    "en": "item-17-en.mp3",
+    "ja": "item-17-ja.mp3",
+    "id": "item-17-id.mp3",
+    "bn": "item-17-bn.mp3"
+   },
+   "spoken": {
+    "en": "Beef Kala Bhuna, 1490 yen.",
+    "ja": "ビーフ・カラブナは千四百九十円です。",
+    "id": "Beef Kala Bhuna, harganya 1490 yen.",
+    "bn": "Beef Kala Bhuna, দাম ১,৪৯০ ইয়েন।"
+   }
+  },
+  "Dal Curry": {
+   "index": 18,
+   "id": "dal-curry",
+   "jp": "ダルカレー",
+   "cat": "veg",
+   "price": 790,
+   "clips": {
+    "en": "item-18-en.mp3",
+    "ja": "item-18-ja.mp3",
+    "id": "item-18-id.mp3",
+    "bn": "item-18-bn.mp3"
+   },
+   "spoken": {
+    "en": "Dal Curry, 790 yen.",
+    "ja": "ダルカレーは七百九十円です。",
+    "id": "Dal Curry, harganya 790 yen.",
+    "bn": "Dal Curry, দাম ৭৯০ ইয়েন।"
+   }
+  },
+  "Paneer Butter Masala": {
+   "index": 19,
+   "id": "paneer-butter-masala",
+   "jp": "パニールバターマサラ",
+   "cat": "veg",
+   "price": 1090,
+   "clips": {
+    "en": "item-19-en.mp3",
+    "ja": "item-19-ja.mp3",
+    "id": "item-19-id.mp3",
+    "bn": "item-19-bn.mp3"
+   },
+   "spoken": {
+    "en": "Paneer Butter Masala, 1090 yen.",
+    "ja": "パニールバターマサラは千九十円です。",
+    "id": "Paneer Butter Masala, harganya 1090 yen.",
+    "bn": "Paneer Butter Masala, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Paneer Tikka Masala": {
+   "index": 20,
+   "id": "paneer-tikka-masala",
+   "jp": "パニールティッカマサラ",
+   "cat": "veg",
+   "price": 1390,
+   "clips": {
+    "en": "item-20-en.mp3",
+    "ja": "item-20-ja.mp3",
+    "id": "item-20-id.mp3",
+    "bn": "item-20-bn.mp3"
+   },
+   "spoken": {
+    "en": "Paneer Tikka Masala, 1390 yen.",
+    "ja": "パニールティッカマサラは千三百九十円です。",
+    "id": "Paneer Tikka Masala, harganya 1390 yen.",
+    "bn": "Paneer Tikka Masala, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Chilli Paneer": {
+   "index": 21,
+   "id": "chilli-paneer",
+   "jp": "チリパニール",
+   "cat": "veg",
+   "price": 1390,
+   "clips": {
+    "en": "item-21-en.mp3",
+    "ja": "item-21-ja.mp3",
+    "id": "item-21-id.mp3",
+    "bn": "item-21-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chilli Paneer, 1390 yen.",
+    "ja": "チリパニールは千三百九十円です。",
+    "id": "Chilli Paneer, harganya 1390 yen.",
+    "bn": "Chilli Paneer, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Korai Paneer": {
+   "index": 22,
+   "id": "korai-paneer",
+   "jp": "コーライパニール",
+   "cat": "veg",
+   "price": 1290,
+   "clips": {
+    "en": "item-22-en.mp3",
+    "ja": "item-22-ja.mp3",
+    "id": "item-22-id.mp3",
+    "bn": "item-22-bn.mp3"
+   },
+   "spoken": {
+    "en": "Korai Paneer, 1290 yen.",
+    "ja": "コーライパニールは千二百九十円です。",
+    "id": "Korai Paneer, harganya 1290 yen.",
+    "bn": "Korai Paneer, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Mixed Vegetable Masala": {
+   "index": 23,
+   "id": "mixed-veg-masala",
+   "jp": "ミックス野菜マサラ",
+   "cat": "veg",
+   "price": 1090,
+   "clips": {
+    "en": "item-23-en.mp3",
+    "ja": "item-23-ja.mp3",
+    "id": "item-23-id.mp3",
+    "bn": "item-23-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mixed Vegetable Masala, 1090 yen.",
+    "ja": "ミックス野菜マサラは千九十円です。",
+    "id": "Mixed Vegetable Masala, harganya 1090 yen.",
+    "bn": "Mixed Vegetable Masala, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Palak Paneer": {
+   "index": 24,
+   "id": "palak-paneer",
+   "jp": "パラクパニール",
+   "cat": "veg",
+   "price": 1290,
+   "clips": {
+    "en": "item-24-en.mp3",
+    "ja": "item-24-ja.mp3",
+    "id": "item-24-id.mp3",
+    "bn": "item-24-bn.mp3"
+   },
+   "spoken": {
+    "en": "Palak Paneer, 1290 yen.",
+    "ja": "パラクパニールは千二百九十円です。",
+    "id": "Palak Paneer, harganya 1290 yen.",
+    "bn": "Palak Paneer, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Butter Chicken": {
+   "index": 25,
+   "id": "butter-chicken",
+   "jp": "バターチキン",
+   "cat": "chicken",
+   "price": 1090,
+   "clips": {
+    "en": "item-25-en.mp3",
+    "ja": "item-25-ja.mp3",
+    "id": "item-25-id.mp3",
+    "bn": "item-25-bn.mp3"
+   },
+   "spoken": {
+    "en": "Butter Chicken, 1090 yen.",
+    "ja": "バターチキンは千九十円です。",
+    "id": "Butter Chicken, harganya 1090 yen.",
+    "bn": "Butter Chicken, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Palak Chicken": {
+   "index": 26,
+   "id": "palak-chicken",
+   "jp": "パラクチキン",
+   "cat": "chicken",
+   "price": 1090,
+   "clips": {
+    "en": "item-26-en.mp3",
+    "ja": "item-26-ja.mp3",
+    "id": "item-26-id.mp3",
+    "bn": "item-26-bn.mp3"
+   },
+   "spoken": {
+    "en": "Palak Chicken, 1090 yen.",
+    "ja": "パラクチキンは千九十円です。",
+    "id": "Palak Chicken, harganya 1090 yen.",
+    "bn": "Palak Chicken, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Keema Curry": {
+   "index": 27,
+   "id": "keema-curry",
+   "jp": "キーマカレー",
+   "cat": "chicken",
+   "price": 1090,
+   "clips": {
+    "en": "item-27-en.mp3",
+    "ja": "item-27-ja.mp3",
+    "id": "item-27-id.mp3",
+    "bn": "item-27-bn.mp3"
+   },
+   "spoken": {
+    "en": "Keema Curry, 1090 yen.",
+    "ja": "キーマカレーは千九十円です。",
+    "id": "Keema Curry, harganya 1090 yen.",
+    "bn": "Keema Curry, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Chicken Curry": {
+   "index": 28,
+   "id": "chicken-curry",
+   "jp": "チキンカレー",
+   "cat": "chicken",
+   "price": 1090,
+   "clips": {
+    "en": "item-28-en.mp3",
+    "ja": "item-28-ja.mp3",
+    "id": "item-28-id.mp3",
+    "bn": "item-28-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Curry, 1090 yen.",
+    "ja": "チキンカレーは千九十円です。",
+    "id": "Chicken Curry, harganya 1090 yen.",
+    "bn": "Chicken Curry, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Chicken Tikka Masala": {
+   "index": 29,
+   "id": "chicken-tikka-masala",
+   "jp": "チキンティッカマサラ",
+   "cat": "chicken",
+   "price": 1290,
+   "clips": {
+    "en": "item-29-en.mp3",
+    "ja": "item-29-ja.mp3",
+    "id": "item-29-id.mp3",
+    "bn": "item-29-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Tikka Masala, 1290 yen.",
+    "ja": "チキンティッカマサラは千二百九十円です。",
+    "id": "Chicken Tikka Masala, harganya 1290 yen.",
+    "bn": "Chicken Tikka Masala, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Chicken Dal Mix": {
+   "index": 30,
+   "id": "chicken-dal-mix",
+   "jp": "チキンダルミックス",
+   "cat": "chicken",
+   "price": 1190,
+   "clips": {
+    "en": "item-30-en.mp3",
+    "ja": "item-30-ja.mp3",
+    "id": "item-30-id.mp3",
+    "bn": "item-30-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Dal Mix, 1190 yen.",
+    "ja": "チキンダルミックスは千百九十円です。",
+    "id": "Chicken Dal Mix, harganya 1190 yen.",
+    "bn": "Chicken Dal Mix, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Chicken Masala": {
+   "index": 31,
+   "id": "chicken-masala",
+   "jp": "チキンマサラ",
+   "cat": "chicken",
+   "price": 1290,
+   "clips": {
+    "en": "item-31-en.mp3",
+    "ja": "item-31-ja.mp3",
+    "id": "item-31-id.mp3",
+    "bn": "item-31-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Masala, 1290 yen.",
+    "ja": "チキンマサラは千二百九十円です。",
+    "id": "Chicken Masala, harganya 1290 yen.",
+    "bn": "Chicken Masala, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Aloo Keema": {
+   "index": 32,
+   "id": "aloo-keema",
+   "jp": "アルキーマ",
+   "cat": "chicken",
+   "price": 1190,
+   "clips": {
+    "en": "item-32-en.mp3",
+    "ja": "item-32-ja.mp3",
+    "id": "item-32-id.mp3",
+    "bn": "item-32-bn.mp3"
+   },
+   "spoken": {
+    "en": "Aloo Keema, 1190 yen.",
+    "ja": "アルキーマは千百九十円です。",
+    "id": "Aloo Keema, harganya 1190 yen.",
+    "bn": "Aloo Keema, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Keema Palak": {
+   "index": 33,
+   "id": "keema-palak",
+   "jp": "キーマパラク",
+   "cat": "chicken",
+   "price": 1190,
+   "clips": {
+    "en": "item-33-en.mp3",
+    "ja": "item-33-ja.mp3",
+    "id": "item-33-id.mp3",
+    "bn": "item-33-bn.mp3"
+   },
+   "spoken": {
+    "en": "Keema Palak, 1190 yen.",
+    "ja": "キーマパラクは千百九十円です。",
+    "id": "Keema Palak, harganya 1190 yen.",
+    "bn": "Keema Palak, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Korai Chicken": {
+   "index": 34,
+   "id": "korai-chicken",
+   "jp": "コライチキン",
+   "cat": "chicken",
+   "price": 1290,
+   "clips": {
+    "en": "item-34-en.mp3",
+    "ja": "item-34-ja.mp3",
+    "id": "item-34-id.mp3",
+    "bn": "item-34-bn.mp3"
+   },
+   "spoken": {
+    "en": "Korai Chicken, 1290 yen.",
+    "ja": "コライチキンは千二百九十円です。",
+    "id": "Korai Chicken, harganya 1290 yen.",
+    "bn": "Korai Chicken, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Kids Curry Set": {
+   "index": 35,
+   "id": "kids-curry-set",
+   "jp": "キッズカレーセット",
+   "cat": "kids",
+   "price": 990,
+   "clips": {
+    "en": "item-35-en.mp3",
+    "ja": "item-35-ja.mp3",
+    "id": "item-35-id.mp3",
+    "bn": "item-35-bn.mp3"
+   },
+   "spoken": {
+    "en": "Kids Curry Set, 990 yen.",
+    "ja": "キッズカレーセットは九百九十円です。",
+    "id": "Kids Curry Set, harganya 990 yen.",
+    "bn": "Kids Curry Set, দাম ৯৯০ ইয়েন।"
+   }
+  },
+  "Ayam Pedas": {
+   "index": 36,
+   "id": "ayam-pedas",
+   "jp": "アヤムペダス",
+   "cat": "indo",
+   "price": 1090,
+   "clips": {
+    "en": "item-36-en.mp3",
+    "ja": "item-36-ja.mp3",
+    "id": "item-36-id.mp3",
+    "bn": "item-36-bn.mp3"
+   },
+   "spoken": {
+    "en": "Ayam Pedas, 1090 yen.",
+    "ja": "アヤムペダスは千九十円です。",
+    "id": "Ayam Pedas, harganya 1090 yen.",
+    "bn": "Ayam Pedas, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Ayam Bakar": {
+   "index": 37,
+   "id": "ayam-bakar",
+   "jp": "アヤムバカール",
+   "cat": "indo",
+   "price": 1390,
+   "clips": {
+    "en": "item-37-en.mp3",
+    "ja": "item-37-ja.mp3",
+    "id": "item-37-id.mp3",
+    "bn": "item-37-bn.mp3"
+   },
+   "spoken": {
+    "en": "Ayam Bakar, 1390 yen.",
+    "ja": "アヤムバカールは千三百九十円です。",
+    "id": "Ayam Bakar, harganya 1390 yen.",
+    "bn": "Ayam Bakar, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Ayam Goreng": {
+   "index": 38,
+   "id": "ayam-goreng",
+   "jp": "アヤムゴレン",
+   "cat": "indo",
+   "price": 1390,
+   "clips": {
+    "en": "item-38-en.mp3",
+    "ja": "item-38-ja.mp3",
+    "id": "item-38-id.mp3",
+    "bn": "item-38-bn.mp3"
+   },
+   "spoken": {
+    "en": "Ayam Goreng, 1390 yen.",
+    "ja": "アヤムゴレンは千三百九十円です。",
+    "id": "Ayam Goreng, harganya 1390 yen.",
+    "bn": "Ayam Goreng, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Ayam Nashigoreng": {
+   "index": 39,
+   "id": "ayam-nashigoreng",
+   "jp": "アヤムナシゴレン",
+   "cat": "indo",
+   "price": 1290,
+   "clips": {
+    "en": "item-39-en.mp3",
+    "ja": "item-39-ja.mp3",
+    "id": "item-39-id.mp3",
+    "bn": "item-39-bn.mp3"
+   },
+   "spoken": {
+    "en": "Ayam Nashigoreng, 1290 yen.",
+    "ja": "アヤムナシゴレンは千二百九十円です。",
+    "id": "Ayam Nashigoreng, harganya 1290 yen.",
+    "bn": "Ayam Nashigoreng, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Nashigoreng Rendang": {
+   "index": 40,
+   "id": "nashigoreng-rendang",
+   "jp": "ナシゴレンレンダン",
+   "cat": "indo",
+   "price": 1390,
+   "clips": {
+    "en": "item-40-en.mp3",
+    "ja": "item-40-ja.mp3",
+    "id": "item-40-id.mp3",
+    "bn": "item-40-bn.mp3"
+   },
+   "spoken": {
+    "en": "Nashigoreng Rendang, 1390 yen.",
+    "ja": "ナシゴレンレンダンは千三百九十円です。",
+    "id": "Nashigoreng Rendang, harganya 1390 yen.",
+    "bn": "Nashigoreng Rendang, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Chicken Fried Rice": {
+   "index": 41,
+   "id": "chicken-fried-rice",
+   "jp": "チキンフライドライス",
+   "cat": "indo",
+   "price": 1190,
+   "clips": {
+    "en": "item-41-en.mp3",
+    "ja": "item-41-ja.mp3",
+    "id": "item-41-id.mp3",
+    "bn": "item-41-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Fried Rice, 1190 yen.",
+    "ja": "チキンフライドライスは千百九十円です。",
+    "id": "Chicken Fried Rice, harganya 1190 yen.",
+    "bn": "Chicken Fried Rice, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Bebek Pedas": {
+   "index": 42,
+   "id": "bebek-pedas",
+   "jp": "ベベックペダス",
+   "cat": "indo",
+   "price": 1290,
+   "clips": {
+    "en": "item-42-en.mp3",
+    "ja": "item-42-ja.mp3",
+    "id": "item-42-id.mp3",
+    "bn": "item-42-bn.mp3"
+   },
+   "spoken": {
+    "en": "Bebek Pedas, 1290 yen.",
+    "ja": "ベベックペダスは千二百九十円です。",
+    "id": "Bebek Pedas, harganya 1290 yen.",
+    "bn": "Bebek Pedas, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Kambing Rendang": {
+   "index": 43,
+   "id": "kambing-rendang",
+   "jp": "カンビンレンダン",
+   "cat": "indo",
+   "price": 1390,
+   "clips": {
+    "en": "item-43-en.mp3",
+    "ja": "item-43-ja.mp3",
+    "id": "item-43-id.mp3",
+    "bn": "item-43-bn.mp3"
+   },
+   "spoken": {
+    "en": "Kambing Rendang, 1390 yen.",
+    "ja": "カンビンレンダンは千三百九十円です。",
+    "id": "Kambing Rendang, harganya 1390 yen.",
+    "bn": "Kambing Rendang, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Plain Rice": {
+   "index": 44,
+   "id": "plain-rice",
+   "jp": "ライス",
+   "cat": "rice",
+   "price": 300,
+   "clips": {
+    "en": "item-44-en.mp3",
+    "ja": "item-44-ja.mp3",
+    "id": "item-44-id.mp3",
+    "bn": "item-44-bn.mp3"
+   },
+   "spoken": {
+    "en": "Plain Rice, 300 yen.",
+    "ja": "ライスは三百円です。",
+    "id": "Plain Rice, harganya 300 yen.",
+    "bn": "Plain Rice, দাম ৩০০ ইয়েন।"
+   }
+  },
+  "Basmati Rice": {
+   "index": 45,
+   "id": "basmati-rice",
+   "jp": "バスマティライス",
+   "cat": "rice",
+   "price": 550,
+   "clips": {
+    "en": "item-45-en.mp3",
+    "ja": "item-45-ja.mp3",
+    "id": "item-45-id.mp3",
+    "bn": "item-45-bn.mp3"
+   },
+   "spoken": {
+    "en": "Basmati Rice, 550 yen.",
+    "ja": "バスマティライスは五百五十円です。",
+    "id": "Basmati Rice, harganya 550 yen.",
+    "bn": "Basmati Rice, দাম ৫৫০ ইয়েন।"
+   }
+  },
+  "Ghee Rice": {
+   "index": 46,
+   "id": "ghee-rice",
+   "jp": "ギーライス",
+   "cat": "rice",
+   "price": 690,
+   "clips": {
+    "en": "item-46-en.mp3",
+    "ja": "item-46-ja.mp3",
+    "id": "item-46-id.mp3",
+    "bn": "item-46-bn.mp3"
+   },
+   "spoken": {
+    "en": "Ghee Rice, 690 yen.",
+    "ja": "ギーライスは六百九十円です。",
+    "id": "Ghee Rice, harganya 690 yen.",
+    "bn": "Ghee Rice, দাম ৬৯০ ইয়েন।"
+   }
+  },
+  "Chicken Biryani": {
+   "index": 47,
+   "id": "chicken-biryani",
+   "jp": "チキンビリヤニ",
+   "cat": "rice",
+   "price": 1090,
+   "clips": {
+    "en": "item-47-en.mp3",
+    "ja": "item-47-ja.mp3",
+    "id": "item-47-id.mp3",
+    "bn": "item-47-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Biryani, 1090 yen.",
+    "ja": "チキンビリヤニは千九十円です。",
+    "id": "Chicken Biryani, harganya 1090 yen.",
+    "bn": "Chicken Biryani, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Mutton Biryani": {
+   "index": 48,
+   "id": "mutton-biryani",
+   "jp": "マトンビリヤニ",
+   "cat": "rice",
+   "price": 1190,
+   "clips": {
+    "en": "item-48-en.mp3",
+    "ja": "item-48-ja.mp3",
+    "id": "item-48-id.mp3",
+    "bn": "item-48-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mutton Biryani, 1190 yen.",
+    "ja": "マトンビリヤニは千百九十円です。",
+    "id": "Mutton Biryani, harganya 1190 yen.",
+    "bn": "Mutton Biryani, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Beef Biryani": {
+   "index": 49,
+   "id": "beef-biryani",
+   "jp": "ビーフビリヤニ",
+   "cat": "rice",
+   "price": 1290,
+   "clips": {
+    "en": "item-49-en.mp3",
+    "ja": "item-49-ja.mp3",
+    "id": "item-49-id.mp3",
+    "bn": "item-49-bn.mp3"
+   },
+   "spoken": {
+    "en": "Beef Biryani, 1290 yen.",
+    "ja": "ビーフビリヤニは千二百九十円です。",
+    "id": "Beef Biryani, harganya 1290 yen.",
+    "bn": "Beef Biryani, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Mutton Kacchi Biryani": {
+   "index": 50,
+   "id": "mutton-kacchi-biryani",
+   "jp": "マトンカッチビリヤニ",
+   "cat": "rice",
+   "price": 1490,
+   "clips": {
+    "en": "item-50-en.mp3",
+    "ja": "item-50-ja.mp3",
+    "id": "item-50-id.mp3",
+    "bn": "item-50-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mutton Kacchi Biryani, 1490 yen.",
+    "ja": "マトンカッチビリヤニは千四百九十円です。",
+    "id": "Mutton Kacchi Biryani, harganya 1490 yen.",
+    "bn": "Mutton Kacchi Biryani, দাম ১,৪৯০ ইয়েন।"
+   }
+  },
+  "Tandoori Chicken Biryani Rice": {
+   "index": 51,
+   "id": "tandoori-chicken-biryani-rice",
+   "jp": "タンドリーチキンビリヤニライス",
+   "cat": "rice",
+   "price": 1090,
+   "clips": {
+    "en": "item-51-en.mp3",
+    "ja": "item-51-ja.mp3",
+    "id": "item-51-id.mp3",
+    "bn": "item-51-bn.mp3"
+   },
+   "spoken": {
+    "en": "Tandoori Chicken Biryani Rice, 1090 yen.",
+    "ja": "タンドリーチキンビリヤニライスは千九十円です。",
+    "id": "Tandoori Chicken Biryani Rice, harganya 1090 yen.",
+    "bn": "Tandoori Chicken Biryani Rice, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Tandoori Chicken with Plain Rice": {
+   "index": 52,
+   "id": "tandoori-chicken-plain-rice",
+   "jp": "タンドリーチキン・プレーンライス",
+   "cat": "rice",
+   "price": 1090,
+   "clips": {
+    "en": "item-52-en.mp3",
+    "ja": "item-52-ja.mp3",
+    "id": "item-52-id.mp3",
+    "bn": "item-52-bn.mp3"
+   },
+   "spoken": {
+    "en": "Tandoori Chicken with Plain Rice, 1090 yen.",
+    "ja": "タンドリーチキン・プレーンライスは千九十円です。",
+    "id": "Tandoori Chicken with Plain Rice, harganya 1090 yen.",
+    "bn": "Tandoori Chicken with Plain Rice, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Chicken Tikka with Plain Rice": {
+   "index": 53,
+   "id": "chicken-tikka-plain-rice",
+   "jp": "チキンティッカ・プレーンライス",
+   "cat": "rice",
+   "price": 1190,
+   "clips": {
+    "en": "item-53-en.mp3",
+    "ja": "item-53-ja.mp3",
+    "id": "item-53-id.mp3",
+    "bn": "item-53-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Tikka with Plain Rice, 1190 yen.",
+    "ja": "チキンティッカ・プレーンライスは千百九十円です。",
+    "id": "Chicken Tikka with Plain Rice, harganya 1190 yen.",
+    "bn": "Chicken Tikka with Plain Rice, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Ikan Goreng": {
+   "index": 54,
+   "id": "ikan-goreng",
+   "jp": "イカンゴレン",
+   "cat": "fish",
+   "price": 1390,
+   "clips": {
+    "en": "item-54-en.mp3",
+    "ja": "item-54-ja.mp3",
+    "id": "item-54-id.mp3",
+    "bn": "item-54-bn.mp3"
+   },
+   "spoken": {
+    "en": "Ikan Goreng, 1390 yen.",
+    "ja": "イカンゴレンは千三百九十円です。",
+    "id": "Ikan Goreng, harganya 1390 yen.",
+    "bn": "Ikan Goreng, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Ikan Bakar Rica": {
+   "index": 55,
+   "id": "ikan-bakar-rica",
+   "jp": "イカンバカルリカ",
+   "cat": "fish",
+   "price": 1490,
+   "clips": {
+    "en": "item-55-en.mp3",
+    "ja": "item-55-ja.mp3",
+    "id": "item-55-id.mp3",
+    "bn": "item-55-bn.mp3"
+   },
+   "spoken": {
+    "en": "Ikan Bakar Rica, 1490 yen.",
+    "ja": "イカンバカルリカは千四百九十円です。",
+    "id": "Ikan Bakar Rica, harganya 1490 yen.",
+    "bn": "Ikan Bakar Rica, দাম ১,৪৯০ ইয়েন।"
+   }
+  },
+  "Plain Nan": {
+   "index": 56,
+   "id": "plain-nan",
+   "jp": "プレーンナン",
+   "cat": "bread",
+   "price": 250,
+   "clips": {
+    "en": "item-56-en.mp3",
+    "ja": "item-56-ja.mp3",
+    "id": "item-56-id.mp3",
+    "bn": "item-56-bn.mp3"
+   },
+   "spoken": {
+    "en": "Plain Nan, 250 yen.",
+    "ja": "プレーンナンは二百五十円です。",
+    "id": "Plain Nan, harganya 250 yen.",
+    "bn": "Plain Nan, দাম ২৫০ ইয়েন।"
+   }
+  },
+  "Cheese Nan": {
+   "index": 57,
+   "id": "cheese-nan",
+   "jp": "チーズナン",
+   "cat": "bread",
+   "price": 690,
+   "clips": {
+    "en": "item-57-en.mp3",
+    "ja": "item-57-ja.mp3",
+    "id": "item-57-id.mp3",
+    "bn": "item-57-bn.mp3"
+   },
+   "spoken": {
+    "en": "Cheese Nan, 690 yen.",
+    "ja": "チーズナンは六百九十円です。",
+    "id": "Cheese Nan, harganya 690 yen.",
+    "bn": "Cheese Nan, দাম ৬৯০ ইয়েন।"
+   }
+  },
+  "Garlic Nan": {
+   "index": 58,
+   "id": "garlic-nan",
+   "jp": "ガーリックナン",
+   "cat": "bread",
+   "price": 350,
+   "clips": {
+    "en": "item-58-en.mp3",
+    "ja": "item-58-ja.mp3",
+    "id": "item-58-id.mp3",
+    "bn": "item-58-bn.mp3"
+   },
+   "spoken": {
+    "en": "Garlic Nan, 350 yen.",
+    "ja": "ガーリックナンは三百五十円です。",
+    "id": "Garlic Nan, harganya 350 yen.",
+    "bn": "Garlic Nan, দাম ৩৫০ ইয়েন।"
+   }
+  },
+  "Chocolate Nan": {
+   "index": 59,
+   "id": "chocolate-nan",
+   "jp": "チョコナン",
+   "cat": "bread",
+   "price": 690,
+   "clips": {
+    "en": "item-59-en.mp3",
+    "ja": "item-59-ja.mp3",
+    "id": "item-59-id.mp3",
+    "bn": "item-59-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chocolate Nan, 690 yen.",
+    "ja": "チョコナンは六百九十円です。",
+    "id": "Chocolate Nan, harganya 690 yen.",
+    "bn": "Chocolate Nan, দাম ৬৯০ ইয়েন।"
+   }
+  },
+  "Parata": {
+   "index": 60,
+   "id": "parata",
+   "jp": "パラタ",
+   "cat": "bread",
+   "price": 250,
+   "clips": {
+    "en": "item-60-en.mp3",
+    "ja": "item-60-ja.mp3",
+    "id": "item-60-id.mp3",
+    "bn": "item-60-bn.mp3"
+   },
+   "spoken": {
+    "en": "Parata, 250 yen.",
+    "ja": "パラタは二百五十円です。",
+    "id": "Parata, harganya 250 yen.",
+    "bn": "Parata, দাম ২৫০ ইয়েন।"
+   }
+  },
+  "Aloo Parata": {
+   "index": 61,
+   "id": "aloo-parata",
+   "jp": "アルパラタ",
+   "cat": "bread",
+   "price": 550,
+   "clips": {
+    "en": "item-61-en.mp3",
+    "ja": "item-61-ja.mp3",
+    "id": "item-61-id.mp3",
+    "bn": "item-61-bn.mp3"
+   },
+   "spoken": {
+    "en": "Aloo Parata, 550 yen.",
+    "ja": "アルパラタは五百五十円です。",
+    "id": "Aloo Parata, harganya 550 yen.",
+    "bn": "Aloo Parata, দাম ৫৫০ ইয়েন।"
+   }
+  },
+  "Tandoori Roti": {
+   "index": 62,
+   "id": "tandoori-roti",
+   "jp": "タンドリーロティ",
+   "cat": "bread",
+   "price": 200,
+   "clips": {
+    "en": "item-62-en.mp3",
+    "ja": "item-62-ja.mp3",
+    "id": "item-62-id.mp3",
+    "bn": "item-62-bn.mp3"
+   },
+   "spoken": {
+    "en": "Tandoori Roti, 200 yen.",
+    "ja": "タンドリーロティは二百円です。",
+    "id": "Tandoori Roti, harganya 200 yen.",
+    "bn": "Tandoori Roti, দাম ২০০ ইয়েন।"
+   }
+  },
+  "Chapati": {
+   "index": 63,
+   "id": "chapati",
+   "jp": "チャパティ",
+   "cat": "bread",
+   "price": 200,
+   "clips": {
+    "en": "item-63-en.mp3",
+    "ja": "item-63-ja.mp3",
+    "id": "item-63-id.mp3",
+    "bn": "item-63-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chapati, 200 yen.",
+    "ja": "チャパティは二百円です。",
+    "id": "Chapati, harganya 200 yen.",
+    "bn": "Chapati, দাম ২০০ ইয়েন।"
+   }
+  },
+  "Chicken Kuttu Parata": {
+   "index": 64,
+   "id": "chicken-kuttu",
+   "jp": "チキンコトゥパラタ",
+   "cat": "kuttu",
+   "price": 1190,
+   "clips": {
+    "en": "item-64-en.mp3",
+    "ja": "item-64-ja.mp3",
+    "id": "item-64-id.mp3",
+    "bn": "item-64-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Kuttu Parata, 1190 yen.",
+    "ja": "チキンコトゥパラタは千百九十円です。",
+    "id": "Chicken Kuttu Parata, harganya 1190 yen.",
+    "bn": "Chicken Kuttu Parata, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Mutton Kuttu Parata": {
+   "index": 65,
+   "id": "mutton-kuttu",
+   "jp": "マトンコトゥパラタ",
+   "cat": "kuttu",
+   "price": 1290,
+   "clips": {
+    "en": "item-65-en.mp3",
+    "ja": "item-65-ja.mp3",
+    "id": "item-65-id.mp3",
+    "bn": "item-65-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mutton Kuttu Parata, 1290 yen.",
+    "ja": "マトンコトゥパラタは千二百九十円です。",
+    "id": "Mutton Kuttu Parata, harganya 1290 yen.",
+    "bn": "Mutton Kuttu Parata, দাম ১,২৯০ ইয়েন।"
+   }
+  },
+  "Beef Kuttu Parata": {
+   "index": 66,
+   "id": "beef-kuttu",
+   "jp": "ビーフコトゥパラタ",
+   "cat": "kuttu",
+   "price": 1390,
+   "clips": {
+    "en": "item-66-en.mp3",
+    "ja": "item-66-ja.mp3",
+    "id": "item-66-id.mp3",
+    "bn": "item-66-bn.mp3"
+   },
+   "spoken": {
+    "en": "Our beef kuttu parata costs 1390 yen.",
+    "ja": "ビーフコトゥパラタは千三百九十円です。",
+    "id": "Beef Kuttu Parata, harganya 1390 yen.",
+    "bn": "Beef Kuttu Parata, দাম ১,৩৯০ ইয়েন।"
+   }
+  },
+  "Egg Kuttu Parata": {
+   "index": 67,
+   "id": "egg-kuttu",
+   "jp": "エッグコトゥパラタ",
+   "cat": "kuttu",
+   "price": 1090,
+   "clips": {
+    "en": "item-67-en.mp3",
+    "ja": "item-67-ja.mp3",
+    "id": "item-67-id.mp3",
+    "bn": "item-67-bn.mp3"
+   },
+   "spoken": {
+    "en": "Egg Kuttu Parata, 1090 yen.",
+    "ja": "エッグコトゥパラタは千九十円です。",
+    "id": "Egg Kuttu Parata, harganya 1090 yen.",
+    "bn": "Egg Kuttu Parata, দাম ১,০৯০ ইয়েন।"
+   }
+  },
+  "Chicken Tikka Pizza": {
+   "index": 68,
+   "id": "chicken-tikka-pizza",
+   "jp": "チキンティッカピザ",
+   "cat": "pizza",
+   "price": 1190,
+   "clips": {
+    "en": "item-68-en.mp3",
+    "ja": "item-68-ja.mp3",
+    "id": "item-68-id.mp3",
+    "bn": "item-68-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Tikka Pizza, 1190 yen.",
+    "ja": "チキンティッカピザは千百九十円です。",
+    "id": "Chicken Tikka Pizza, harganya 1190 yen.",
+    "bn": "Chicken Tikka Pizza, দাম ১,১৯০ ইয়েন।"
+   }
+  },
+  "Shawarma / Chicken Parata Roll": {
+   "index": 69,
+   "id": "chicken-parata-roll",
+   "jp": "シャワルマ／チキンパラタロール",
+   "cat": "pizza",
+   "price": 690,
+   "clips": {
+    "en": "item-69-en.mp3",
+    "ja": "item-69-ja.mp3",
+    "id": "item-69-id.mp3",
+    "bn": "item-69-bn.mp3"
+   },
+   "spoken": {
+    "en": "Shawarma / Chicken Parata Roll, 690 yen.",
+    "ja": "シャワルマ／チキンパラタロールは六百九十円です。",
+    "id": "Shawarma / Chicken Parata Roll, harganya 690 yen.",
+    "bn": "Shawarma / Chicken Parata Roll, দাম ৬৯০ ইয়েন।"
+   }
+  },
+  "Plain Salad": {
+   "index": 70,
+   "id": "plain-salad",
+   "jp": "プレーンサラダ",
+   "cat": "pizza",
+   "price": 290,
+   "clips": {
+    "en": "item-70-en.mp3",
+    "ja": "item-70-ja.mp3",
+    "id": "item-70-id.mp3",
+    "bn": "item-70-bn.mp3"
+   },
+   "spoken": {
+    "en": "Plain Salad, 290 yen.",
+    "ja": "プレーンサラダは二百九十円です。",
+    "id": "Plain Salad, harganya 290 yen.",
+    "bn": "Plain Salad, দাম ২৯০ ইয়েন।"
+   }
+  },
+  "Raita": {
+   "index": 71,
+   "id": "raita",
+   "jp": "ライタ",
+   "cat": "pizza",
+   "price": 390,
+   "clips": {
+    "en": "item-71-en.mp3",
+    "ja": "item-71-ja.mp3",
+    "id": "item-71-id.mp3",
+    "bn": "item-71-bn.mp3"
+   },
+   "spoken": {
+    "en": "Raita, 390 yen.",
+    "ja": "ライタは三百九十円です。",
+    "id": "Raita, harganya 390 yen.",
+    "bn": "Raita, দাম ৩৯০ ইয়েন।"
+   }
+  },
+  "Tandoori Chicken": {
+   "index": 72,
+   "id": "tandoori-chicken",
+   "jp": "タンドリーチキン",
+   "cat": "tandoori",
+   "price": 550,
+   "clips": {
+    "en": "item-72-en.mp3",
+    "ja": "item-72-ja.mp3",
+    "id": "item-72-id.mp3",
+    "bn": "item-72-bn.mp3"
+   },
+   "spoken": {
+    "en": "Tandoori Chicken, 550 yen.",
+    "ja": "タンドリーチキンは五百五十円です。",
+    "id": "Tandoori Chicken, harganya 550 yen.",
+    "bn": "Tandoori Chicken, দাম ৫৫০ ইয়েন।"
+   }
+  },
+  "Chicken Tikka": {
+   "index": 73,
+   "id": "chicken-tikka",
+   "jp": "チキンティッカ",
+   "cat": "tandoori",
+   "price": 690,
+   "clips": {
+    "en": "item-73-en.mp3",
+    "ja": "item-73-ja.mp3",
+    "id": "item-73-id.mp3",
+    "bn": "item-73-bn.mp3"
+   },
+   "spoken": {
+    "en": "Chicken Tikka, 690 yen.",
+    "ja": "チキンティッカは六百九十円です。",
+    "id": "Chicken Tikka, harganya 690 yen.",
+    "bn": "Chicken Tikka, দাম ৬৯০ ইয়েন।"
+   }
+  },
+  "Sheek Kebab": {
+   "index": 74,
+   "id": "sheek-kebab",
+   "jp": "シークケバブ",
+   "cat": "tandoori",
+   "price": 690,
+   "clips": {
+    "en": "item-74-en.mp3",
+    "ja": "item-74-ja.mp3",
+    "id": "item-74-id.mp3",
+    "bn": "item-74-bn.mp3"
+   },
+   "spoken": {
+    "en": "Sheek Kebab, 690 yen.",
+    "ja": "シークケバブは六百九十円です。",
+    "id": "Sheek Kebab, harganya 690 yen.",
+    "bn": "Sheek Kebab, দাম ৬৯০ ইয়েন।"
+   }
+  },
+  "Garlic Chicken Kebab": {
+   "index": 75,
+   "id": "garlic-chicken-kebab",
+   "jp": "ガーリックチキンケバブ",
+   "cat": "tandoori",
+   "price": 790,
+   "clips": {
+    "en": "item-75-en.mp3",
+    "ja": "item-75-ja.mp3",
+    "id": "item-75-id.mp3",
+    "bn": "item-75-bn.mp3"
+   },
+   "spoken": {
+    "en": "Garlic Chicken Kebab, 790 yen.",
+    "ja": "ガーリックチキンケバブは七百九十円です。",
+    "id": "Garlic Chicken Kebab, harganya 790 yen.",
+    "bn": "Garlic Chicken Kebab, দাম ৭৯০ ইয়েন।"
+   }
+  },
+  "Lemon Juice": {
+   "index": 76,
+   "id": "lemon-juice",
+   "jp": "レモンジュース",
+   "cat": "drinks",
+   "price": 300,
+   "clips": {
+    "en": "item-76-en.mp3",
+    "ja": "item-76-ja.mp3",
+    "id": "item-76-id.mp3",
+    "bn": "item-76-bn.mp3"
+   },
+   "spoken": {
+    "en": "Lemon Juice, 300 yen.",
+    "ja": "レモンジュースは三百円です。",
+    "id": "Lemon Juice, harganya 300 yen.",
+    "bn": "Lemon Juice, দাম ৩০০ ইয়েন।"
+   }
+  },
+  "Mango Juice": {
+   "index": 77,
+   "id": "mango-juice",
+   "jp": "マンゴージュース",
+   "cat": "drinks",
+   "price": 350,
+   "clips": {
+    "en": "item-77-en.mp3",
+    "ja": "item-77-ja.mp3",
+    "id": "item-77-id.mp3",
+    "bn": "item-77-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mango Juice, 350 yen.",
+    "ja": "マンゴージュースは三百五十円です。",
+    "id": "Mango Juice, harganya 350 yen.",
+    "bn": "Mango Juice, দাম ৩৫০ ইয়েন।"
+   }
+  },
+  "Cola": {
+   "index": 78,
+   "id": "cola",
+   "jp": "コーラ",
+   "cat": "drinks",
+   "price": 250,
+   "clips": {
+    "en": "item-78-en.mp3",
+    "ja": "item-78-ja.mp3",
+    "id": "item-78-id.mp3",
+    "bn": "item-78-bn.mp3"
+   },
+   "spoken": {
+    "en": "Cola, 250 yen.",
+    "ja": "コーラは二百五十円です。",
+    "id": "Cola, harganya 250 yen.",
+    "bn": "Cola, দাম ২৫০ ইয়েন।"
+   }
+  },
+  "Cider": {
+   "index": 79,
+   "id": "cider",
+   "jp": "サイダー",
+   "cat": "drinks",
+   "price": 250,
+   "clips": {
+    "en": "item-79-en.mp3",
+    "ja": "item-79-ja.mp3",
+    "id": "item-79-id.mp3",
+    "bn": "item-79-bn.mp3"
+   },
+   "spoken": {
+    "en": "Cider, 250 yen.",
+    "ja": "サイダーは二百五十円です。",
+    "id": "Cider, harganya 250 yen.",
+    "bn": "Cider, দাম ২৫০ ইয়েন।"
+   }
+  },
+  "Plain Lassi": {
+   "index": 80,
+   "id": "plain-lassi",
+   "jp": "プレーンラッシー",
+   "cat": "drinks",
+   "price": 390,
+   "clips": {
+    "en": "item-80-en.mp3",
+    "ja": "item-80-ja.mp3",
+    "id": "item-80-id.mp3",
+    "bn": "item-80-bn.mp3"
+   },
+   "spoken": {
+    "en": "Plain Lassi, 390 yen.",
+    "ja": "プレーンラッシーは三百九十円です。",
+    "id": "Plain Lassi, harganya 390 yen.",
+    "bn": "Plain Lassi, দাম ৩৯০ ইয়েন।"
+   }
+  },
+  "Mango Lassi": {
+   "index": 81,
+   "id": "mango-lassi",
+   "jp": "マンゴーラッシー",
+   "cat": "drinks",
+   "price": 450,
+   "clips": {
+    "en": "item-81-en.mp3",
+    "ja": "item-81-ja.mp3",
+    "id": "item-81-id.mp3",
+    "bn": "item-81-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mango Lassi, 450 yen.",
+    "ja": "マンゴーラッシーは四百五十円です。",
+    "id": "Mango Lassi, harganya 450 yen.",
+    "bn": "Mango Lassi, দাম ৪৫০ ইয়েন।"
+   }
+  },
+  "Mango Milk Shake": {
+   "index": 82,
+   "id": "mango-milk-shake",
+   "jp": "マンゴーミルクシェイク",
+   "cat": "drinks",
+   "price": 490,
+   "clips": {
+    "en": "item-82-en.mp3",
+    "ja": "item-82-ja.mp3",
+    "id": "item-82-id.mp3",
+    "bn": "item-82-bn.mp3"
+   },
+   "spoken": {
+    "en": "Mango Milk Shake, 490 yen.",
+    "ja": "マンゴーミルクシェイクは四百九十円です。",
+    "id": "Mango Milk Shake, harganya 490 yen.",
+    "bn": "Mango Milk Shake, দাম ৪৯০ ইয়েন।"
+   }
+  },
+  "Badam Milk Shake": {
+   "index": 83,
+   "id": "badam-milk-shake",
+   "jp": "バダムミルクシェイク",
+   "cat": "drinks",
+   "price": 550,
+   "clips": {
+    "en": "item-83-en.mp3",
+    "ja": "item-83-ja.mp3",
+    "id": "item-83-id.mp3",
+    "bn": "item-83-bn.mp3"
+   },
+   "spoken": {
+    "en": "Badam Milk Shake, 550 yen.",
+    "ja": "バダムミルクシェイクは五百五十円です。",
+    "id": "Badam Milk Shake, harganya 550 yen.",
+    "bn": "Badam Milk Shake, দাম ৫৫০ ইয়েন।"
+   }
+  },
+  "Plain Tea": {
+   "index": 84,
+   "id": "plain-tea",
+   "jp": "プレーンティー",
+   "cat": "drinks",
+   "price": 200,
+   "clips": {
+    "en": "item-84-en.mp3",
+    "ja": "item-84-ja.mp3",
+    "id": "item-84-id.mp3",
+    "bn": "item-84-bn.mp3"
+   },
+   "spoken": {
+    "en": "Plain Tea, 200 yen.",
+    "ja": "プレーンティーは二百円です。",
+    "id": "Plain Tea, harganya 200 yen.",
+    "bn": "Plain Tea, দাম ২০০ ইয়েন।"
+   }
+  },
+  "Milk Tea": {
+   "index": 85,
+   "id": "milk-tea",
+   "jp": "ミルクティー",
+   "cat": "drinks",
+   "price": 250,
+   "clips": {
+    "en": "item-85-en.mp3",
+    "ja": "item-85-ja.mp3",
+    "id": "item-85-id.mp3",
+    "bn": "item-85-bn.mp3"
+   },
+   "spoken": {
+    "en": "Milk Tea, 250 yen.",
+    "ja": "ミルクティーは二百五十円です。",
+    "id": "Milk Tea, harganya 250 yen.",
+    "bn": "Milk Tea, দাম ২৫০ ইয়েন।"
+   }
+  },
+  "Black Coffee": {
+   "index": 86,
+   "id": "black-coffee",
+   "jp": "ブラックコーヒー",
+   "cat": "drinks",
+   "price": 250,
+   "clips": {
+    "en": "item-86-en.mp3",
+    "ja": "item-86-ja.mp3",
+    "id": "item-86-id.mp3",
+    "bn": "item-86-bn.mp3"
+   },
+   "spoken": {
+    "en": "Black Coffee, 250 yen.",
+    "ja": "ブラックコーヒーは二百五十円です。",
+    "id": "Black Coffee, harganya 250 yen.",
+    "bn": "Black Coffee, দাম ২৫০ ইয়েন।"
+   }
+  }
+ },
+ "faq": {
+  "hours": {
+   "clips": {
+    "en": "faq-hours-en.mp3",
+    "ja": "faq-hours-ja.mp3",
+    "id": "faq-hours-id.mp3",
+    "bn": "faq-hours-bn.mp3"
+   },
+   "spoken": {
+    "en": "We are open every day, from 10:30 in the morning to 10:00 at night, at both the Anjo and Toyota branches.",
+    "ja": "営業時間は毎日、午前十時半から夜十時までです。安城店と豊田店、どちらも同じです。",
+    "id": "Kami buka setiap hari, dari jam sepuluh tiga puluh pagi sampai jam sepuluh malam, di cabang Anjo dan Toyota.",
+    "bn": "আমরা প্রতিদিন সকাল সাড়ে দশটা থেকে রাত দশটা পর্যন্ত খোলা থাকি — আনজো আর টয়োটা, দুই শাখাতেই।"
+   }
+  },
+  "lunch": {
+   "clips": {
+    "en": "faq-lunch-en.mp3",
+    "ja": "faq-lunch-ja.mp3",
+    "id": "faq-lunch-id.mp3",
+    "bn": "faq-lunch-bn.mp3"
+   },
+   "spoken": {
+    "en": "Lunch is served from 11:00 to 2:30. Classic Lunch is 790 yen, Business Lunch 990 yen, Masala Lunch 1,290 yen, and Indo Lunch 1,190 yen.",
+    "ja": "ランチは十一時から二時半までです。クラシックランチは七百九十円、ビジネスランチは九百九十円、マサラランチは千二百九十円、インドランチは千百九十円です。",
+    "id": "Makan siang tersedia dari jam sebelas sampai jam dua tiga puluh. Classic Lunch 790 yen, Business Lunch 990 yen, Masala Lunch 1.290 yen, dan Indo Lunch 1.190 yen.",
+    "bn": "লাঞ্চ চলে সকাল এগারোটা থেকে দুপুর আড়াইটা পর্যন্ত। ক্লাসিক লাঞ্চ ৭৯০ ইয়েন, বিজনেস লাঞ্চ ৯৯০ ইয়েন, মাসালা লাঞ্চ ১,২৯০ ইয়েন, আর ইন্দো লাঞ্চ ১,১৯০ ইয়েন।"
+   }
+  },
+  "address-anjo": {
+   "clips": {
+    "en": "faq-address-anjo-en.mp3",
+    "ja": "faq-address-anjo-ja.mp3",
+    "id": "faq-address-anjo-id.mp3",
+    "bn": "faq-address-anjo-bn.mp3"
+   },
+   "spoken": {
+    "en": "Our Anjo branch is at 1-11-13 Imaike-cho, Anjo City, Aichi. The phone number is 0566-98-9995.",
+    "ja": "安城店は、愛知県安城市今池町一丁目十一番十三号です。電話番号は、0566-98-9995です。",
+    "id": "Cabang Anjo kami ada di 1-11-13 Imaike-cho, Kota Anjo, Aichi. Nomor teleponnya 0566-98-9995.",
+    "bn": "আমাদের আনজো শাখা আইচি জেলার আনজো শহরে, ইমাইকে-চো ১-১১-১৩। ফোন নম্বর ০৫৬৬-৯৮-৯৯৯৫।"
+   }
+  },
+  "address-toyota": {
+   "clips": {
+    "en": "faq-address-toyota-en.mp3",
+    "ja": "faq-address-toyota-ja.mp3",
+    "id": "faq-address-toyota-id.mp3",
+    "bn": "faq-address-toyota-bn.mp3"
+   },
+   "spoken": {
+    "en": "Our Toyota branch is at 1-1-1 Hirokute-cho, Toyota City, Aichi. The phone number is 0565-41-5616.",
+    "ja": "豊田店は、愛知県豊田市広久手町一丁目一番一号です。電話番号は、0565-41-5616です。",
+    "id": "Cabang Toyota kami ada di 1-1-1 Hirokute-cho, Kota Toyota, Aichi. Nomor teleponnya 0565-41-5616.",
+    "bn": "আমাদের টয়োটা শাখা আইচি জেলার টয়োটা শহরে, হিরোকুতে-চো ১-১-১। ফোন নম্বর ০৫৬৫-৪১-৫৬১৬।"
+   }
+  },
+  "halal": {
+   "clips": {
+    "en": "faq-halal-en.mp3",
+    "ja": "faq-halal-ja.mp3",
+    "id": "faq-halal-id.mp3",
+    "bn": "faq-halal-bn.mp3"
+   },
+   "spoken": {
+    "en": "Yes, all of our food is halal.",
+    "ja": "はい、当店の料理はすべてハラールです。",
+    "id": "Ya, semua makanan kami halal.",
+    "bn": "জি, আমাদের সব খাবারই হালাল।"
+   }
+  },
+  "order": {
+   "clips": {
+    "en": "faq-order-en.mp3",
+    "ja": "faq-order-ja.mp3",
+    "id": "faq-order-id.mp3",
+    "bn": "faq-order-bn.mp3"
+   },
+   "spoken": {
+    "en": "To order, choose your branch and a pickup time on this menu site, then confirm your order by WhatsApp or LINE.",
+    "ja": "ご注文は、このメニューサイトで店舗と受け取り時間を選んで、WhatsAppかLINEで確定してください。",
+    "id": "Untuk memesan, pilih cabang dan waktu pengambilan di situs menu ini, lalu konfirmasi pesanan Anda lewat WhatsApp atau LINE.",
+    "bn": "অর্ডার করতে এই মেনু সাইটে শাখা আর খাবার নেওয়ার সময় বেছে নিন, তারপর WhatsApp বা LINE-এ অর্ডার নিশ্চিত করুন।"
+   }
+  },
+  "group": {
+   "clips": {
+    "en": "faq-group-en.mp3",
+    "ja": "faq-group-ja.mp3",
+    "id": "faq-group-id.mp3",
+    "bn": "faq-group-bn.mp3"
+   },
+   "spoken": {
+    "en": "For groups, the Anjo branch can take up to 40 people, and the Toyota branch 20 to 25 people. Please contact us to book.",
+    "ja": "団体様は、安城店は四十名様まで、豊田店は二十名様から二十五名様まで大丈夫です。ご予約はお電話でお願いします。",
+    "id": "Untuk rombongan, cabang Anjo bisa sampai 40 orang, dan cabang Toyota 20 sampai 25 orang. Silakan hubungi kami untuk reservasi.",
+    "bn": "গ্রুপের জন্য আনজো শাখায় সর্বোচ্চ ৪০ জন, আর টয়োটা শাখায় ২০ থেকে ২৫ জন বসতে পারবেন। বুকিংয়ের জন্য আমাদের ফোন করুন।"
+   }
+  },
+  "contact": {
+   "clips": {
+    "en": "faq-contact-en.mp3",
+    "ja": "faq-contact-ja.mp3",
+    "id": "faq-contact-id.mp3",
+    "bn": "faq-contact-bn.mp3"
+   },
+   "spoken": {
+    "en": "You can call the Anjo branch at 0566-98-9995, or the Toyota branch at 0565-41-5616. You can also message us on WhatsApp or LINE.",
+    "ja": "お電話は、安城店が0566-98-9995、豊田店が0565-41-5616です。WhatsAppやLINEでもご連絡いただけます。",
+    "id": "Anda bisa menelepon cabang Anjo di 0566-98-9995, atau cabang Toyota di 0565-41-5616. Bisa juga lewat WhatsApp atau LINE.",
+    "bn": "আনজো শাখায় ফোন করুন ০৫৬৬-৯৮-৯৯৯৫ নম্বরে, আর টয়োটা শাখায় ০৫৬৫-৪১-৫৬১৬ নম্বরে। WhatsApp বা LINE-এও মেসেজ পাঠাতে পারেন।"
+   }
+  }
+ },
+ "greet": {
+  "clips": {
+   "en": "greet-en.mp3",
+   "ja": "greet-ja.mp3",
+   "id": "greet-id.mp3",
+   "bn": "greet-bn.mp3"
+  },
+  "spoken": {
+   "en": "Assalamu Alaikum! Welcome to Madina Halal Restaurant. Ask me about any dish, our prices, lunch, or opening hours.",
+   "ja": "アッサラーム・アライクム！マディナハラールレストランへようこそ。料理のこと、値段、ランチ、営業時間について聞いてください。",
+   "id": "Assalamu'alaikum! Selamat datang di Madina Halal Restaurant. Silakan tanya tentang menu, harga, makan siang, atau jam buka kami.",
+   "bn": "আসসালামু আলাইকুম! মদিনা হালাল রেস্টুরেন্টে স্বাগতম। যেকোনো খাবার, দাম, লাঞ্চ বা খোলার সময় নিয়ে আমাকে জিজ্ঞেস করুন।"
+  }
+ },
+ "fallback": {
+  "clips": {
+   "en": "fallback-en.mp3",
+   "ja": "fallback-ja.mp3",
+   "id": "fallback-id.mp3",
+   "bn": "fallback-bn.mp3"
+  },
+  "spoken": {
+   "en": "Sorry, I don't have that answer. Please ask us on WhatsApp, and we will be happy to help.",
+   "ja": "すみません、その答えは持っていません。WhatsAppでお問い合わせください。",
+   "id": "Maaf, saya tidak punya jawabannya. Silakan tanya kami lewat WhatsApp, kami akan senang membantu.",
+   "bn": "দুঃখিত, এই উত্তরটা আমার কাছে নেই। WhatsApp-এ আমাদের জিজ্ঞেস করুন, আমরা খুশি হয়ে সাহায্য করব।"
+  }
+ }
+}
