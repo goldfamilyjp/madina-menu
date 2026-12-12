@@ -3271,14 +3271,18 @@ Friday Special: Fridays 11:00-14:00 only.');
       +'<div style="text-align:center;font-size:19px;font-weight:900">🍛 Sunday Butter Chicken Offer — 790 yen</div>'
       +row('sunday-butter-chicken','バターチキン','Butter Chicken',bc?bc.img:'',790,'1,090円','Sunday Only / 日曜限定');
     card.id='cat-timesale';
-    root.insertBefore(card,root.firstChild);
-    var nav=document.querySelector('nav .cat-nav, .cat-nav, nav');
-    if(nav){
+    var quick=document.querySelector('.quick');
+    if(quick && quick.parentElement){ quick.parentElement.insertBefore(card,quick); }
+    else { root.insertBefore(card,root.firstChild); }
+    var grid=document.querySelector('.quick-grid');
+    if(grid){
       var a=document.createElement('a');
+      a.className='qtile';
       a.href='#cat-timesale';
-      a.innerHTML='⏰ タイムセール <span class="cen">TIME SALE</span>';
-      a.style.cssText='background:#b3001b;color:#fff;font-weight:900;border-radius:999px;padding:6px 12px';
-      nav.insertBefore(a,nav.firstChild);
+      a.innerHTML='<div><div class="q-jp">⏰ タイムセール</div><div class="q-en">TIME SALE</div><div class="q-sub">金曜ビリヤニ33%OFF・日曜バターチキン28%OFF</div></div><span class="q-arrow" aria-hidden="true">›</span>';
+      a.style.cssText='background:linear-gradient(135deg,#b3001b,#e65100);color:#fff;border:3px solid #ffd54f';
+      a.onclick=function(ev){ ev.preventDefault(); card.scrollIntoView({behavior:'smooth',block:'start'}); return false; };
+      grid.insertBefore(a,grid.firstChild);
     }
   }catch(e){}
 })();
