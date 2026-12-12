@@ -871,6 +871,33 @@
          data as the full menu below (same photos, prices and Add/spice
          behaviour), and the section only shows on the All view — it
          hides while a category filter or search is on. -->
+<section id="cat-timesale" style="margin:14px;padding:16px;border:4px solid #b3001b;border-radius:18px;background:linear-gradient(180deg,#fff8e1,#ffe082);box-shadow:0 6px 18px rgba(179,0,27,.25)">
+<div style="text-align:center;font-size:24px;font-weight:900;color:#b3001b">⏰ TIME SALE / タイムセール</div>
+<div style="text-align:center;font-size:20px;font-weight:900;margin-top:10px">🕌 毎週金曜 11:00〜14:00 Friday Special Biryani</div>
+<div style="text-align:center;font-size:15px;font-weight:700">安城店・持ち帰りのみ / Anjo only, Takeout only</div>
+<div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
+<div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 33% OFF</span>
+<div style="font-size:20px;font-weight:900;margin-top:6px">Chicken Biryani</div>
+<div style="font-size:16px;font-weight:700;color:#555">チキンビリヤニ</div>
+<div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,190円</span> 800円 <span style="font-size:14px;color:#333">Takeout Only / 持ち帰りのみ</span></div></div>
+<div style="text-align:center"><button type="button" onclick="changeQty('friday-chicken-biryani',1)" style="background:#1a7f37;color:#fff;border:none;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer">追加 / Add</button>
+<div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty('friday-chicken-biryani',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-friday-chicken-biryani">0</span> <button type="button" onclick="changeQty('friday-chicken-biryani',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>
+<div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
+<div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 33% OFF</span>
+<div style="font-size:20px;font-weight:900;margin-top:6px">Mutton Biryani</div>
+<div style="font-size:16px;font-weight:700;color:#555">マトンビリヤニ</div>
+<div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,190円</span> 800円 <span style="font-size:14px;color:#333">Takeout Only / 持ち帰りのみ</span></div></div>
+<div style="text-align:center"><button type="button" onclick="changeQty('friday-mutton-biryani',1)" style="background:#1a7f37;color:#fff;border:none;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer">追加 / Add</button>
+<div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty('friday-mutton-biryani',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-friday-mutton-biryani">0</span> <button type="button" onclick="changeQty('friday-mutton-biryani',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>
+<div style="text-align:center;font-size:20px;font-weight:900;margin-top:18px">🍛 毎週日曜 Sunday Butter Chicken Offer</div>
+<div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
+<div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 28% OFF</span>
+<div style="font-size:20px;font-weight:900;margin-top:6px">Butter Chicken</div>
+<div style="font-size:16px;font-weight:700;color:#555">バターチキン</div>
+<div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,090円</span> 790円 <span style="font-size:14px;color:#333">Sunday Only / 日曜限定</span></div></div>
+<div style="text-align:center"><button type="button" onclick="changeQty('sunday-butter-chicken',1)" style="background:#1a7f37;color:#fff;border:none;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer">追加 / Add</button>
+<div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty('sunday-butter-chicken',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-sunday-butter-chicken">0</span> <button type="button" onclick="changeQty('sunday-butter-chicken',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>
+</section>
     <section class="popular" id="popular-section" aria-label="人気・おすすめ / Popular & Recommended">
       <div class="popular-head">
         <h2>⭐ 人気・おすすめ</h2>
@@ -900,33 +927,6 @@
         </div>
     </div>
 
-<section id="cat-timesale" style="margin:14px;padding:16px;border:4px solid #b3001b;border-radius:18px;background:linear-gradient(180deg,#fff8e1,#ffe082);box-shadow:0 6px 18px rgba(179,0,27,.25)">
-<div style="text-align:center;font-size:24px;font-weight:900;color:#b3001b">⏰ TIME SALE / タイムセール</div>
-<div style="text-align:center;font-size:20px;font-weight:900;margin-top:10px">🕌 毎週金曜 11:00〜14:00 Friday Special Biryani</div>
-<div style="text-align:center;font-size:15px;font-weight:700">安城店・持ち帰りのみ / Anjo only, Takeout only</div>
-<div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
-<div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 33% OFF</span>
-<div style="font-size:20px;font-weight:900;margin-top:6px">Chicken Biryani</div>
-<div style="font-size:16px;font-weight:700;color:#555">チキンビリヤニ</div>
-<div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,190円</span> 800円 <span style="font-size:14px;color:#333">Takeout Only / 持ち帰りのみ</span></div></div>
-<div style="text-align:center"><button type="button" onclick="changeQty('friday-chicken-biryani',1)" style="background:#1a7f37;color:#fff;border:none;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer">追加 / Add</button>
-<div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty('friday-chicken-biryani',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-friday-chicken-biryani">0</span> <button type="button" onclick="changeQty('friday-chicken-biryani',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>
-<div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
-<div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 33% OFF</span>
-<div style="font-size:20px;font-weight:900;margin-top:6px">Mutton Biryani</div>
-<div style="font-size:16px;font-weight:700;color:#555">マトンビリヤニ</div>
-<div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,190円</span> 800円 <span style="font-size:14px;color:#333">Takeout Only / 持ち帰りのみ</span></div></div>
-<div style="text-align:center"><button type="button" onclick="changeQty('friday-mutton-biryani',1)" style="background:#1a7f37;color:#fff;border:none;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer">追加 / Add</button>
-<div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty('friday-mutton-biryani',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-friday-mutton-biryani">0</span> <button type="button" onclick="changeQty('friday-mutton-biryani',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>
-<div style="text-align:center;font-size:20px;font-weight:900;margin-top:18px">🍛 毎週日曜 Sunday Butter Chicken Offer</div>
-<div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
-<div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 28% OFF</span>
-<div style="font-size:20px;font-weight:900;margin-top:6px">Butter Chicken</div>
-<div style="font-size:16px;font-weight:700;color:#555">バターチキン</div>
-<div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,090円</span> 790円 <span style="font-size:14px;color:#333">Sunday Only / 日曜限定</span></div></div>
-<div style="text-align:center"><button type="button" onclick="changeQty('sunday-butter-chicken',1)" style="background:#1a7f37;color:#fff;border:none;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer">追加 / Add</button>
-<div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty('sunday-butter-chicken',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-sunday-butter-chicken">0</span> <button type="button" onclick="changeQty('sunday-butter-chicken',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>
-</section>
     <!-- QUICK MENU TILES -->
     <div class="quick">
       <div class="quick-title">メニューを選ぶ<span class="en">PICK A MENU</span></div>
