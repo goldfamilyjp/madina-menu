@@ -2619,7 +2619,7 @@
     </script>
   <!-- VA-INSERT-START -->
 <style>
-#va-btn{position:fixed;right:14px;bottom:100px;z-index:99990;width:64px;height:64px;padding:0;border:none;background:none;cursor:pointer}
+#va-btn{position:fixed;right:14px;bottom:185px;z-index:99990;width:64px;height:64px;padding:0;border:none;background:none;cursor:pointer}
 #va-btn img{display:block;width:64px;height:64px;border-radius:50%;border:3px solid #d4a017;object-fit:cover;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #va-btn-label{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:#0a7a42;color:#fff;font-size:11px;font-weight:700;line-height:1;padding:4px 10px;border-radius:10px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 #va-panel{position:fixed;left:0;right:0;bottom:0;z-index:99991;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.3);padding:16px 16px 22px;display:none;max-height:82vh;overflow-y:auto;font-family:sans-serif}
@@ -3181,5 +3181,16 @@ renderChips();
 })();
 </script>
 <!-- VA-INSERT-END -->
+<script>
+(function(){
+  var seg=document.querySelector('.channel-seg');
+  var btn=document.getElementById('btn-order');
+  if(seg&&btn){
+    var field=seg.closest('.field')||seg.parentElement;
+    field.style.cssText='position:sticky;bottom:0;background:#fff;padding:10px 0 6px;z-index:5;box-shadow:0 -6px 14px rgba(0,0,0,.08)';
+    btn.parentElement.insertBefore(field,btn);
+  }
+})();
+</script>
 </body>
 </html>
