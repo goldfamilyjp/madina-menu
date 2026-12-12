@@ -1040,9 +1040,9 @@
           <div class="field">
             <label>ご利用方法<span class="bi-en">Takeout or Eat-in</span></label>
             <div style="display:flex;gap:10px">
-              <button type="button" id="mode-takeout" onclick="setOrderMode('takeout')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#0a7a42;color:#fff;font-size:18px;font-weight:800;cursor:pointer;min-height:62px">🥡 テイクアウト<br><span style="font-size:14px">Takeout</span></button>
-              <button type="button" id="mode-eatin" onclick="setOrderMode('eatin')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#fff;color:#064d29;font-size:18px;font-weight:800;cursor:pointer;min-height:62px">🍽 店内飲食<br><span style="font-size:14px">Eat-in</span></button>
-              <button type="button" id="mode-both" onclick="setOrderMode('both')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#fff;color:#064d29;font-size:18px;font-weight:800;cursor:pointer;min-height:62px">🍽🥡 両方<br><span style="font-size:14px">Both</span></button>
+              <button type="button" id="mode-takeout" onclick="setOrderMode('takeout')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#0a7a42;color:#fff;font-size:18px;font-weight:800;cursor:pointer;min-height:76px"><span style="font-size:21px">🥡 テイクアウト</span><br><span style="font-size:17px">Takeout</span></button>
+              <button type="button" id="mode-eatin" onclick="setOrderMode('eatin')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#fff;color:#064d29;font-size:18px;font-weight:800;cursor:pointer;min-height:76px"><span style="font-size:21px">🍽 店内飲食</span><br><span style="font-size:17px">Eat-in</span></button>
+              <button type="button" id="mode-both" onclick="setOrderMode('both')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#fff;color:#064d29;font-size:18px;font-weight:800;cursor:pointer;min-height:76px"><span style="font-size:21px">🍽🥡 両方</span><br><span style="font-size:17px">Both</span></button>
             </div>
             <p class="hint" id="both-hint" style="display:none">各料理の下の 🍽／🥡 ボタンで、店内とテイクアウトの数をタップで分けてください。書く必要はありません。<br>Tap the 🍽 / 🥡 buttons under each dish to split eat-in and takeout. No writing needed.</p>
             <div id="eatin-people-row" style="display:none;align-items:center;gap:12px;margin-top:12px">
@@ -2153,12 +2153,20 @@
                     + spiceButtonsHTML(key, p.spice, "setLineSpice") + "</span>"
                     + '<span class="sp-now">' + spiceLabel(p.spice) + "</span></div>"
                   : "")
-              + '<div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">'
-              + '<span style="font-size:15px;font-weight:800;color:#064d29">🍽 店内</span>'
-              + '<button onclick="setLineEat(\'' + key + '\',-1)" style="width:44px;height:44px;border:2px solid #0a7a42;background:#eafaf1;color:#064d29;border-radius:10px;font-size:22px;font-weight:800;cursor:pointer">−</button>'
-              + '<span style="min-width:26px;text-align:center;font-size:19px;font-weight:800">' + eatQty(key) + '</span>'
-              + '<button onclick="setLineEat(\'' + key + '\',1)" style="width:44px;height:44px;border:2px solid #0a7a42;background:#0a7a42;color:#fff;border-radius:10px;font-size:22px;font-weight:800;cursor:pointer">＋</button>'
-              + '<span style="font-size:15px;font-weight:800;color:#555">🥡 テイクアウト ' + (cart[key] - eatQty(key)) + '</span></div>'
+              + '<div style="display:flex;gap:8px;margin-top:10px">'
+              + '<div style="flex:1;background:#eafaf1;border:2px solid #0a7a42;border-radius:14px;padding:10px 6px;text-align:center">'
+              + '<div style="font-size:18px;font-weight:800;color:#064d29"><span style="font-size:28px">🍽</span> 店内飲食</div>'
+              + '<div style="font-size:15px;font-weight:700;color:#064d29">Eat-in</div>'
+              + '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px">'
+              + '<button onclick="setLineEat(\'' + key + '\',-1)" style="width:52px;height:52px;border:2px solid #0a7a42;background:#fff;color:#064d29;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">−</button>'
+              + '<span style="min-width:34px;text-align:center;font-size:26px;font-weight:800;color:#064d29">' + eatQty(key) + '</span>'
+              + '<button onclick="setLineEat(\'' + key + '\',1)" style="width:52px;height:52px;border:2px solid #0a7a42;background:#0a7a42;color:#fff;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">＋</button>'
+              + '</div></div>'
+              + '<div style="flex:1;background:#fff4e5;border:2px solid #e08a00;border-radius:14px;padding:10px 6px;text-align:center">'
+              + '<div style="font-size:18px;font-weight:800;color:#8a5200"><span style="font-size:28px">🥡</span> テイクアウト</div>'
+              + '<div style="font-size:15px;font-weight:700;color:#8a5200">Takeout</div>'
+              + '<div style="margin-top:8px;height:52px;line-height:52px;font-size:26px;font-weight:800;color:#8a5200">' + (cart[key] - eatQty(key)) + '</div>'
+              + '</div></div>'
               + "</div>"
               + '<span class="mini-stepper"><button onclick="changeLineQty(\'' + key + '\',-1)" aria-label="減らす">−</button>'
               + '<span class="qty">' + cart[key] + '</span>'
