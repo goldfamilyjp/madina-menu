@@ -3257,6 +3257,7 @@ Friday Special: Fridays 11:00-14:00 only.');
         +(img?'<img src="'+img+'" style="width:84px;height:104px;object-fit:cover;border-radius:12px;flex:0 0 84px">':'')
         +'<div style="flex:1"><div style="font-size:19px;font-weight:900">'+en+'</div>'
         +'<div style="font-size:16px;font-weight:700;color:#555">'+jp+'</div>'
+        +'<div><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE '+Math.round((1-price/parseInt(regular.replace(/[^0-9]/g,'')))*100)+'% OFF</span></div>'
         +'<div style="font-size:24px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">'+regular+'</span> '+price+'円 <span style="font-size:14px;color:#333">'+note+'</span></div></div>'
         +'<div style="text-align:center"><button type="button" onclick="changeQty(\''+id+'\',1)" style="background:#1a7f37;color:#fff;border:none;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer">追加 / Add</button>'
         +'<div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty(\''+id+'\',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-'+id+'">0</span> <button type="button" onclick="changeQty(\''+id+'\',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>';
@@ -3269,7 +3270,16 @@ Friday Special: Fridays 11:00-14:00 only.');
       +'<div style="text-align:center;font-size:22px;font-weight:900;color:#b3001b;margin-top:18px">⏰ SUNDAY SPECIAL — 毎週日曜</div>'
       +'<div style="text-align:center;font-size:19px;font-weight:900">🍛 Sunday Butter Chicken Offer — 790 yen</div>'
       +row('sunday-butter-chicken','バターチキン','Butter Chicken',bc?bc.img:'',790,'1,090円','Sunday Only / 日曜限定');
+    card.id='cat-timesale';
     root.insertBefore(card,root.firstChild);
+    var nav=document.querySelector('nav .cat-nav, .cat-nav, nav');
+    if(nav){
+      var a=document.createElement('a');
+      a.href='#cat-timesale';
+      a.innerHTML='⏰ タイムセール <span class="cen">TIME SALE</span>';
+      a.style.cssText='background:#b3001b;color:#fff;font-weight:900;border-radius:999px;padding:6px 12px';
+      nav.insertBefore(a,nav.firstChild);
+    }
   }catch(e){}
 })();
 </script>
