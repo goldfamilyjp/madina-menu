@@ -3222,10 +3222,19 @@ renderChips();
 (function(){
   try{
     var cb=itemById('chicken-biryani'), mb=itemById('mutton-biryani');
+    var bc=itemById('butter-chicken');
+    MENU.unshift({id:'sunday-butter-chicken',cat:'lunch',jp:'日曜スペシャル バターチキン',en:'Sunday Special Butter Chicken',price:790,img:bc?bc.img:''});
     MENU.unshift({id:'friday-mutton-biryani',cat:'lunch',jp:'金曜スペシャル マトンビリヤニ（持ち帰り）',en:'Friday Special Mutton Biryani (Takeout)',price:800,img:mb?mb.img:''});
     MENU.unshift({id:'friday-chicken-biryani',cat:'lunch',jp:'金曜スペシャル チキンビリヤニ（持ち帰り）',en:'Friday Special Chicken Biryani (Takeout)',price:800,img:cb?cb.img:''});
     var _changeQty=changeQty;
     changeQty=function(id,d){
+      if(String(id).indexOf('sunday-')===0 && d>0){
+        var nowS=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+        if(nowS.getDay()!==0){
+          alert('日曜限定です。\\nSunday Special: Sundays only.');
+          return;
+        }
+      }
       if(String(id).indexOf('friday-')===0 && d>0){
         var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
         var mins=now.getHours()*60+now.getMinutes();
@@ -3243,12 +3252,12 @@ Friday Special: Fridays 11:00-14:00 only.');
     if(!root) return;
     var card=document.createElement('section');
     card.style.cssText='margin:14px;padding:16px;border:4px solid #b3001b;border-radius:18px;background:linear-gradient(180deg,#fff8e1,#ffe082);box-shadow:0 6px 18px rgba(179,0,27,.25)';
-    function row(id,jp,en,img){
+    function row(id,jp,en,img,price,regular,note){ price=price||800; regular=regular||'1,190円'; note=note||'Takeout Only / 持ち帰りのみ';
       return '<div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:10px">'
         +(img?'<img src="'+img+'" style="width:84px;height:104px;object-fit:cover;border-radius:12px;flex:0 0 84px">':'')
         +'<div style="flex:1"><div style="font-size:19px;font-weight:900">'+en+'</div>'
         +'<div style="font-size:16px;font-weight:700;color:#555">'+jp+'</div>'
-        +'<div style="font-size:24px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,190円</span> 800円 <span style="font-size:14px;color:#333">Takeout Only / 持ち帰りのみ</span></div></div>'
+        +'<div style="font-size:24px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">'+regular+'</span> '+price+'円 <span style="font-size:14px;color:#333">'+note+'</span></div></div>'
         +'<div style="text-align:center"><button type="button" onclick="changeQty(\''+id+'\',1)" style="background:#1a7f37;color:#fff;border:none;border-radius:12px;padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer">追加 / Add</button>'
         +'<div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty(\''+id+'\',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-'+id+'">0</span> <button type="button" onclick="changeQty(\''+id+'\',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>';
     }
@@ -3256,7 +3265,10 @@ Friday Special: Fridays 11:00-14:00 only.');
       +'<div style="text-align:center;font-size:19px;font-weight:900">🕌 Friday Special Biryani — 800 yen</div>'
       +'<div style="text-align:center;font-size:15px;font-weight:700">安城店・持ち帰りのみ / Anjo only, Takeout only</div>'
       +row('friday-chicken-biryani','チキンビリヤニ','Chicken Biryani',cb?cb.img:'')
-      +row('friday-mutton-biryani','マトンビリヤニ','Mutton Biryani',mb?mb.img:'');
+      +row('friday-mutton-biryani','マトンビリヤニ','Mutton Biryani',mb?mb.img:'')
+      +'<div style="text-align:center;font-size:22px;font-weight:900;color:#b3001b;margin-top:18px">⏰ SUNDAY SPECIAL — 毎週日曜</div>'
+      +'<div style="text-align:center;font-size:19px;font-weight:900">🍛 Sunday Butter Chicken Offer — 790 yen</div>'
+      +row('sunday-butter-chicken','バターチキン','Butter Chicken',bc?bc.img:'',790,'1,090円','Sunday Only / 日曜限定');
     root.insertBefore(card,root.firstChild);
   }catch(e){}
 })();
