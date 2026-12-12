@@ -3256,7 +3256,7 @@ renderChips();
   var bar=document.createElement('div');
   bar.id='fixed-send-bar';
   bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:100000;display:none;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 18px rgba(0,0,0,.18)';
-  bar.innerHTML='<button type="button" id="fsb-wa" style="flex:1;background:#25D366;color:#fff;border:none;border-radius:14px;padding:16px 8px;font-size:19px;font-weight:800;cursor:pointer">WhatsAppで注文<br><span style="font-size:14px">Order via WhatsApp</span></button>'
+  bar.innerHTML='<button type="button" id="fsb-wa" style="flex:1;background:linear-gradient(180deg,#128C7E 0%,#075E54 50%,#05473F 100%);color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:14px;padding:16px 8px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(7,94,84,.5),inset 0 2px 3px rgba(255,255,255,.7)">WhatsAppで注文<br><span style="font-size:14px">Order via WhatsApp</span></button>'
     +'<button type="button" id="fsb-line" style="flex:1;background:#06C755;color:#fff;border:none;border-radius:14px;padding:16px 8px;font-size:19px;font-weight:800;cursor:pointer">LINEで注文<br><span style="font-size:14px">Order via LINE</span></button>';
   document.body.appendChild(bar);
   document.getElementById('fsb-wa').onclick=function(){ setChannel('wa'); placeOrder(); };
