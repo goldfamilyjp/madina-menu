@@ -833,15 +833,7 @@
           <span class="ob-scroll">下のメニューを見る / See Menu Below <span class="ob-arrow" aria-hidden="true">↓</span></span>
           <button type="button" class="ob-install" id="btn-install" onclick="return onInstallClick(event)">📲 ホーム画面に追加 / Add to Home Screen</button>
         </div>
-        <div class="ob-offer" style="text-align:left">
-          <span class="ob-offer-jp" style="font-size:20px;color:#064d29;text-align:center;display:block">🎁 スペシャルオファー / SPECIAL OFFER 🎁</span>
-          <span class="ob-offer-jp" style="font-size:17px">🕌 毎週金曜（ジュンマ）11:00〜14:00【安城店】</span>
-          <span class="ob-offer-jp" style="font-size:19px;color:#b3001b">🍛 ビリヤニ持ち帰りスペシャル 800円 ／ ブッフェ 1,300円</span>
-          <span class="ob-offer-en" style="font-size:14px">Every Friday (Jummah) 11:00-14:00, Anjo: Biryani Takeout Special 800 yen / Buffet 1,300 yen</span>
-          <span class="ob-offer-jp" style="font-size:17px;margin-top:8px">🎉 毎週土曜【豊田店】スペシャルブッフェ</span>
-          <span class="ob-offer-jp" style="font-size:19px;color:#b3001b">🍽 土曜ブッフェ 1,390円</span>
-          <span class="ob-offer-en" style="font-size:14px">Every Saturday, Toyota: Special Buffet 1,390 yen</span>
-        </div>
+        
       </div>
     </a>
 
@@ -933,7 +925,7 @@
       <div class="quick-title">メニューを選ぶ<span class="en">PICK A MENU</span></div>
       <div class="quick-grid">
         <a class="qtile" href="#cat-timesale" style="background:linear-gradient(135deg,#b3001b,#e65100);color:#fff;border:3px solid #ffd54f">
-          <div><div class="q-jp">⏰ タイムセール</div><div class="q-en">TIME SALE</div><div class="q-sub">金曜ビリヤニ33%OFF・日曜バターチキン28%OFF</div></div>
+          <div><div class="q-jp">⏰ タイムセール</div><div class="q-en">TIME SALE</div><div class="q-sub">金曜33%OFF・日曜28%OFF</div></div>
           <span class="q-arrow" aria-hidden="true">›</span>
         </a>
         <a class="qtile qtile-lunch" href="#cat-lunch" data-view="lunch" onclick="return showCategory('lunch')">
@@ -2251,7 +2243,7 @@
               + '</div>'
               + '</div></div>'
               + "</div>"
-              + '<span class="lt">' + yen(m.price * cart[key]) + "</span></div>";
+              + "</div>";
           });
         }
         wrap.innerHTML = html;
