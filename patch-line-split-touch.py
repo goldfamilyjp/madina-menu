@@ -65,7 +65,7 @@ rep('''          msgLines.push((i + 1) + ". " + l.en + "（" + l.jp + "） " + y
             + (l.spice ? " ・ 辛さ / Spice: " + spiceLabel(l.spice) : ""));''')
 
 # sheet item annotation
-rep(r'''lines.push(l.en + "\uff08" + l.jp + "\uff09 \u00d7 " + l.qty + " \u2014 " + yen(l.amt) + (l.spice ? " [" + spiceLabel(l.spice) + "]" : ""));''',
+rep(r'''lines.push(l.en + "\uff08" + l.jp + "\u2014 " + yen(l.amt) + (l.spice ? " [" + spiceLabel(l.spice) + "]" : ""));''',
     r'''lines.push(l.en + "\uff08" + l.jp + "\uff09 \u00d7 " + l.qty + " \u2014 " + yen(l.amt) + (l.eat > 0 && l.take > 0 ? " [\u5e97\u5185\u00d7" + l.eat + " / \u30c6\u30a4\u30af\u30a2\u30a6\u30c8\u00d7" + l.take + "]" : "") + (l.spice ? " [" + spiceLabel(l.spice) + "]" : ""));''')
 
 open(path, 'w', encoding='utf-8').write(src)
