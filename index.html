@@ -2239,7 +2239,7 @@
               + '<span style="min-width:34px;text-align:center;font-size:26px;font-weight:800;color:#064d29">' + eatQty(key) + '</span>'
               + '<button onclick="setLineEat(\'' + key + '\',1)" style="width:52px;height:52px;border:2px solid #0a7a42;background:#0a7a42;color:#fff;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">＋</button>'
               + '</div></div>'
-              + '<div style="flex:1;background:#fff4e5;border:2px solid #e08a00;border-radius:14px;padding:10px 6px;text-align:center">'
+              + '<div style="flex:1;background:linear-gradient(180deg,#fff7e6,#ffe3b3);border:3px solid #e65100;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 4px 12px rgba(230,81,0,.25)">'
               + '<div style="font-size:20px;font-weight:800;color:#8a5200"><svg width="40" height="40" viewBox="0 0 40 40" style="vertical-align:middle"><path d="M13 13 a7 7 0 0 1 14 0" fill="none" stroke="#8a5200" stroke-width="3.4"/><path d="M7 13 h26 l-2.4 23 a3 3 0 0 1 -3 2.6 H12.4 a3 3 0 0 1 -3 -2.6 Z" fill="#e08a00"/><circle cx="14" cy="17" r="2.2" fill="#fff"/><circle cx="26" cy="17" r="2.2" fill="#fff"/></svg> Takeout</div>'
               + '<div style="font-size:25px;font-weight:900;line-height:1.5;margin-top:4px;color:#8a5200">お持ち帰り</div>'
               + '<div style="font-size:16px;font-weight:700;line-height:1.5;margin-bottom:6px;color:#8a5200">Bawa pulang</div>'
@@ -2250,8 +2250,6 @@
               + '</div>'
               + '</div></div>'
               + "</div>"
-              + '<span class="mini-stepper"><button onclick="changeLineQty(\'' + key + '\',-1)" aria-label="減らす">−</button>'
-              + '<span class="qty">' + cart[key] + '</span>'
               + '<button onclick="changeLineQty(\'' + key + '\',1)" aria-label="増やす">＋</button></span>'
               + '<span class="lt">' + yen(m.price * cart[key]) + "</span></div>";
           });
@@ -3257,7 +3255,7 @@ renderChips();
   bar.id='fixed-send-bar';
   bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:100000;display:none;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 18px rgba(0,0,0,.18)';
   bar.innerHTML='<button type="button" id="fsb-wa" style="flex:1;background:linear-gradient(180deg,#128C7E 0%,#075E54 50%,#05473F 100%);color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:14px;padding:16px 8px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(7,94,84,.5),inset 0 2px 3px rgba(255,255,255,.7)"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" style="vertical-align:middle;margin-right:8px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>WhatsAppで注文<br><span style="font-size:14px">Order via WhatsApp</span></button>'
-    +'<button type="button" id="fsb-line" style="flex:1;background:#06C755;color:#fff;border:none;border-radius:14px;padding:16px 8px;font-size:19px;font-weight:800;cursor:pointer"><svg width="34" height="34" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:8px"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><text x="12" y="16" text-anchor="middle" font-size="8" font-weight="900" fill="#06C755" font-family="Arial">LINE</text></svg>LINEで注文<br><span style="font-size:14px">Order via LINE</span></button>';
+    +'<button type="button" id="fsb-line" style="flex:1;background:linear-gradient(180deg,#0bbf6e 0%,#04914a 55%,#036b37 100%);color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:14px;padding:16px 8px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(4,145,74,.5),inset 0 2px 3px rgba(255,255,255,.7)"><svg width="34" height="34" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:8px"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fff"/><text x="12" y="16" text-anchor="middle" font-size="8" font-weight="900" fill="#06C755" font-family="Arial">LINE</text></svg>LINEで注文<br><span style="font-size:14px">Order via LINE</span></button>';
   document.body.appendChild(bar);
   document.getElementById('fsb-wa').onclick=function(){ setChannel('wa'); placeOrder(); };
   document.getElementById('fsb-line').onclick=function(){ setChannel('line'); placeOrder(); };
