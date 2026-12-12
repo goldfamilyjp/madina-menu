@@ -1082,7 +1082,7 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2Z"/></svg>
                 LINE
               </button>
-              <button type="button" class="ch-mail" id="ch-mail" role="tab" aria-selected="false" onclick="setChannel('mail')">
+              <button type="button" class="ch-mail" id="ch-mail" role="tab" aria-selected="false" style="display:none" onclick="setChannel('mail')">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
                 Email
               </button>
@@ -2235,7 +2235,7 @@
         if (cartCount() === 0) return;
         if (!branch){ closeCart(); requireBranch(); return; }
         if (!orderChannel){
-          alert("送信方法を選んでください（WhatsApp / LINE / Email）。\nPlease select how to send your order: WhatsApp, LINE or Email.\nPilih cara kirim: WhatsApp, LINE atau Email.");
+          alert("送信方法を選んでください（WhatsApp / LINE）。\nPlease select how to send your order: WhatsApp or LINE.\nPilih cara kirim: WhatsApp atau LINE.");
           var chEl = byId("ch-wa"); if (chEl && chEl.scrollIntoView) chEl.scrollIntoView({behavior:"smooth", block:"center"});
           return;
         }
