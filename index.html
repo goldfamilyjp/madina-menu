@@ -521,7 +521,7 @@
       .cart-line .nm{flex:1;min-width:0}
       .cart-line .nm .jp{font-weight:700;font-size:14.5px}
       .cart-line .nm .pr{font-size:12px;color:var(--ink-2)}
-      .cart-line .lt{font-weight:900;font-size:15px;min-width:64px;text-align:right}
+      .cart-line{flex-wrap:wrap}.cart-line .lt{font-weight:900;font-size:19px;flex:1 1 100%;text-align:right;margin-top:6px}
       .mini-stepper{display:inline-flex;align-items:center;gap:2px;background:var(--bg-soft);border-radius:999px;padding:2px}
       .mini-stepper button{width:29px;height:29px;border-radius:50%;border:0;background:var(--card);color:var(--accent);font-weight:900;font-size:16px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
       .mini-stepper .qty{min-width:24px;text-align:center;font-weight:900;font-size:14px}
@@ -1092,9 +1092,9 @@
             <p class="hint" id="both-hint" style="display:none">各料理の下の 🍽／🥡 ボタンで、店内とテイクアウトの数をタップで分けてください。書く必要はありません。<br>Tap the 🍽 / 🥡 buttons under each dish to split eat-in and takeout. No writing needed.</p>
             <div id="eatin-people-row" style="display:none;align-items:center;gap:12px;margin-top:12px">
               <span style="font-size:17px;font-weight:700">人数 / People</span>
-              <button type="button" onclick="setEatInPeople(-1)" style="width:52px;height:52px;border:2px solid #0a7a42;background:#eafaf1;color:#064d29;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">−</button>
+              <button type="button" onclick="setEatInPeople(-1)" style="width:44px;height:44px;border:2px solid #0a7a42;background:#eafaf1;color:#064d29;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">−</button>
               <span id="eatin-people-num" style="min-width:34px;text-align:center;font-size:22px;font-weight:800">2</span>
-              <button type="button" onclick="setEatInPeople(1)" style="width:52px;height:52px;border:2px solid #0a7a42;background:#0a7a42;color:#fff;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">＋</button>
+              <button type="button" onclick="setEatInPeople(1)" style="width:44px;height:44px;border:2px solid #0a7a42;background:#0a7a42;color:#fff;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">＋</button>
             </div>
             <p class="hint" id="eatin-hint" style="display:none">ご来店時間に合わせてお作りします。ナンはご来店後に焼きたてをお出しします。<br>We prepare for your arrival time; naan is baked fresh after you arrive.</p>
           </div>
@@ -2236,18 +2236,18 @@
               + '<div style="font-size:19px;font-weight:800;line-height:1.4;color:#064d29">店内飲食</div>'
               + '<div style="font-size:15px;font-weight:700;color:#064d29">Makan di tempat</div>'
               + '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px">'
-              + '<button onclick="setLineEat(\'' + key + '\',-1)" style="width:52px;height:52px;border:2px solid #0a7a42;background:#fff;color:#064d29;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">−</button>'
+              + '<button onclick="setLineEat(\'' + key + '\',-1)" style="width:44px;height:44px;border:2px solid #0a7a42;background:#fff;color:#064d29;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">−</button>'
               + '<span style="min-width:34px;text-align:center;font-size:26px;font-weight:800;color:#064d29">' + eatQty(key) + '</span>'
-              + '<button onclick="setLineEat(\'' + key + '\',1)" style="width:52px;height:52px;border:2px solid #0a7a42;background:#0a7a42;color:#fff;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">＋</button>'
+              + '<button onclick="setLineEat(\'' + key + '\',1)" style="width:44px;height:44px;border:2px solid #0a7a42;background:#0a7a42;color:#fff;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">＋</button>'
               + '</div></div>'
               + '<div style="flex:1;background:linear-gradient(180deg,#fff7e6,#ffe3b3);border:3px solid #e65100;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 4px 12px rgba(230,81,0,.25)">'
               + '<div style="font-size:20px;font-weight:800;color:#8a5200"><svg width="40" height="40" viewBox="0 0 40 40" style="vertical-align:middle"><path d="M13 13 a7 7 0 0 1 14 0" fill="none" stroke="#8a5200" stroke-width="3.4"/><path d="M7 13 h26 l-2.4 23 a3 3 0 0 1 -3 2.6 H12.4 a3 3 0 0 1 -3 -2.6 Z" fill="#e08a00"/><circle cx="14" cy="17" r="2.2" fill="#fff"/><circle cx="26" cy="17" r="2.2" fill="#fff"/></svg> Takeout</div>'
               + '<div style="font-size:25px;font-weight:900;line-height:1.5;margin-top:4px;color:#8a5200">お持ち帰り</div>'
               + '<div style="font-size:16px;font-weight:700;line-height:1.5;margin-bottom:6px;color:#8a5200">Bawa pulang</div>'
               + '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px">'
-              + '<button onclick="setLineTake(\'' + key + '\',-1)" style="width:52px;height:52px;border:2px solid #e08a00;background:#fff;color:#8a5200;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">−</button>'
+              + '<button onclick="setLineTake(\'' + key + '\',-1)" style="width:44px;height:44px;border:2px solid #e08a00;background:#fff;color:#8a5200;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">−</button>'
               + '<span style="min-width:34px;text-align:center;font-size:26px;font-weight:800;color:#8a5200">' + (cart[key] - eatQty(key)) + '</span>'
-              + '<button onclick="setLineTake(\'' + key + '\',1)" style="width:52px;height:52px;border:2px solid #e08a00;background:#e08a00;color:#fff;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">＋</button>'
+              + '<button onclick="setLineTake(\'' + key + '\',1)" style="width:44px;height:44px;border:2px solid #e08a00;background:#e08a00;color:#fff;border-radius:12px;font-size:26px;font-weight:800;cursor:pointer">＋</button>'
               + '</div>'
               + '</div></div>'
               + "</div>"
