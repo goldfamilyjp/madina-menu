@@ -1595,6 +1595,34 @@
          sender name is the shop's, no third-party relay. */
       var ORDER_API_URL = "https://script.google.com/macros/s/AKfycby_-upjOI-USCbrD8b9wjcnYC7APdUrcIOVKY8S3zcB_r0ptbMgxAU-5k6hji53bDOhYA/exec";
       var MAIL_KEY = "madina-mail-2026-x7k2";
+      /* Restaurant order auto-save (Google Form -> owner's private Sheet):
+         every menu order (WhatsApp / LINE / Email) is also POSTed to the
+         shop's Google Form so it lands in the order sheet and the owner
+         gets alerted. Fire-and-forget; never blocks the order. */
+      var GFORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSenr_nuMWAbwOuqgvo5NujCPK9B9zBwra7dA8PjzedssF05mw/formResponse";
+      function saveRestaurantOrderToSheet(t){
+        try {
+          var mc = (typeof mailContact === "function") ? mailContact() : { name:"", phone:"", email:"" };
+          var ch = t.channel === "line" ? "LINE" : (t.channel === "mail" ? "Email" : "WhatsApp");
+          var lines = ["\u3010\u30ec\u30b9\u30c8\u30e9\u30f3\u6ce8\u6587 Restaurant\u3011" + t.no + " (" + ch + ")",
+                       "\u53d7\u3051\u53d6\u308a Pickup: " + t.branchName + " " + (t.pickupTime || "")];
+          t.lines.forEach(function(l){
+            lines.push(l.en + "\uff08" + l.jp + "\u2014 " + yen(l.amt) + (l.spice ? " [" + spiceLabel(l.spice) + "]" : ""));
+          });
+          if (t.discount > 0) lines.push("\u30af\u30fc\u30dd\u30f3 " + (t.coupon || "") + ": \u2212" + yen(t.discount));
+          if (t.note) lines.push("\u3054\u8981\u671b Note: " + t.note);
+          var params = new URLSearchParams();
+          params.set("entry.1545102884", lines.join("\n"));
+          params.set("entry.1670999267", yen(t.total));
+          params.set("entry.1493757328", mc.name || t.pickupName || "\u2014");
+          params.set("entry.815110876", mc.phone || "");
+          params.set("entry.222938360", mc.email || "");
+          params.set("entry.1424967474", "\u5e97\u982d\u53d7\u53d6\uff08" + t.branchName + "\uff09");
+          params.set("entry.974216843", t.branchName + " / \u53d7\u3051\u53d6\u308a " + (t.pickupTime || ""));
+          params.set("entry.1376764568", "\u306a\u3097");
+          fetch(GFORM_URL, { method: "POST", mode: "no-cors", body: params }).catch(function(){});
+        } catch (err) { /* sheet save must never block the order */ }
+      }
       function postMailOrder(payload){
         payload.action = "mail_order";
         payload.key = MAIL_KEY;
@@ -2128,6 +2156,7 @@
           lines: lines, subtotal: cartTotal(), discount: couponDiscount(), coupon: couponDiscount() > 0 ? appliedCoupon : "", total: payableTotal(),
           time: now.toLocaleString("ja-JP", { year:"numeric", month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit" })
         };
+        saveRestaurantOrderToSheet(lastTicket);
         var t = lastTicket, html = "";
         var logoEl = document.querySelector(".brand-logo");
         var logoSrc = logoEl ? (logoEl.getAttribute("src") || "") : "";
