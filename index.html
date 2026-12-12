@@ -2634,7 +2634,8 @@
 <label class="rsv-label" for="rsv-phone">Phone / 電話番号</label>
 <input type="tel" id="rsv-phone" autocomplete="tel" placeholder="090-0000-0000">
 <div id="rsv-error"></div>
-<button type="button" id="rsv-submit">Send request / リクエストを送る</button>
+<button type="button" id="rsv-submit-wa" style="display:block;width:100%;margin-top:18px;background:#0a7a42;color:#fff;border:none;border-radius:14px;padding:16px;font-size:19px;font-weight:700;cursor:pointer;min-height:60px">💬 WhatsAppで送る / Send by WhatsApp</button>
+<button type="button" id="rsv-submit-line" style="display:block;width:100%;margin-top:10px;background:#06c755;color:#fff;border:none;border-radius:14px;padding:16px;font-size:19px;font-weight:700;cursor:pointer;min-height:60px">💬 LINEで送る / Send by LINE</button>
 <button type="button" id="rsv-cancel">Cancel / キャンセル</button>
 </div>
 </div>
@@ -2804,7 +2805,16 @@ lines.slice(1).join("\n") + "\nPlease confirm my reservation. / 確認をお願�
 return { ok: true, errors: [], branchName: branchName, sheetLines: lines, waText: wa};
 }
 var rsvBranch = "", rsvPeople = 2;
+function rsvTomorrow(){
+var now = new Date(Date.now() + 9 * 3600 * 1000);
+now.setUTCDate(now.getUTCDate() + 1);
+return now.toISOString().slice(0, 10);
+}
 function openReservation(){
+var dEl = document.getElementById("rsv-date");
+var tmr = rsvTomorrow();
+dEl.min = tmr;
+if (!dEl.value || dEl.value < tmr) dEl.value = tmr;
 document.getElementById("rsv-overlay").classList.add("rsv-on");
 }
 function closeReservation(){
@@ -2819,7 +2829,7 @@ function rsvSetPeople(n){
 rsvPeople = Math.max(1, Math.min(60, n));
 document.getElementById("rsv-people-num").textContent = rsvPeople;
 }
-function submitReservation(){
+function submitReservation(channel){
 var d = {
 branch: rsvBranch,
 date: document.getElementById("rsv-date").value,
@@ -2831,6 +2841,11 @@ phone: document.getElementById("rsv-phone").value
 };
 var r = buildReservation(d);
 var err = document.getElementById("rsv-error");
+if (d.date && d.date < rsvTomorrow()){
+err.textContent = "Please choose tomorrow or a later date. / 明日以降の日付を選んでください。";
+err.style.display = "block";
+return;
+}
 if (!r.ok){
 var labels = { branch: "Branch / 店舗", date: "Date / 日付", time: "Time / 時間",
 people: "People / 人数", name: "Name / お名前", phone: "Phone / 電話番号"};
@@ -2855,7 +2870,13 @@ params.set("entry.1376764568", "なし");
 fetch("https://docs.google.com/forms/d/e/1FAIpQLSenr_nuMWAbwOuqgvo5NujCPK9B9zBwra7dA8PjzedssF05mw/formResponse",
 { method: "POST", mode: "no-cors", body: params}).catch(function(){});
 } catch (e) {}
+if (channel === "line"){
+try { if (navigator.clipboard) navigator.clipboard.writeText(r.waText); } catch (e) {}
+alert("予約内容をコピーしました。LINEのトークに貼り付けて送信してください。\nYour reservation text is copied — please paste it into the LINE chat and send.");
+window.open("https://line.me/ti/p/arHUoKCEv0", "_blank");
+} else {
 window.open("https://wa.me/819065842039?text=" + encodeURIComponent(r.waText), "_blank");
+}
 closeReservation();
 }
 document.getElementById("va-reserve-btn").addEventListener("click", openReservation);
@@ -2863,7 +2884,8 @@ document.getElementById("rsv-branch-anjo").addEventListener("click", function(){
 document.getElementById("rsv-branch-toyota").addEventListener("click", function(){ rsvSetBranch("toyota");});
 document.getElementById("rsv-minus").addEventListener("click", function(){ rsvSetPeople(rsvPeople - 1);});
 document.getElementById("rsv-plus").addEventListener("click", function(){ rsvSetPeople(rsvPeople + 1);});
-document.getElementById("rsv-submit").addEventListener("click", submitReservation);
+document.getElementById("rsv-submit-wa").addEventListener("click", function(){ submitReservation("wa"); });
+document.getElementById("rsv-submit-line").addEventListener("click", function(){ submitReservation("line"); });
 document.getElementById("rsv-cancel").addEventListener("click", closeReservation);
 document.getElementById("rsv-overlay").addEventListener("click", function(e){
 if (e.target === this) closeReservation();
