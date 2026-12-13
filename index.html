@@ -3283,7 +3283,7 @@ renderChips();
 <style>#cat-timesale{display:none!important}</style>
 <style>[data-lang="id"]{display:none!important}</style>
 <style>/*mqsmall*/#marquee,#top-marquee,.marquee{font-size:13px!important}</style>
-<script>/*cardprice*/setInterval(function(){[["butter-chicken",790],["chicken-biryani",890]].forEach(function(x){var b=document.getElementById("add-"+x[0]);if(b){var f=b.closest(".dish-foot");if(f){var p=f.querySelector(".price");if(p&&p.innerHTML.indexOf(x[1])<0)p.innerHTML="<s style=color:#999>1,090円</s> <b style=color:red>"+x[1]+"円</b> <small>税込</small>";}}});},800);</script>
+<script>/*cardprice*/setInterval(function(){[["butter-chicken",790],["chicken-biryani",890]].forEach(function(x){["add-","pop-add-"].forEach(function(pre){var b=document.getElementById(pre+x[0]);if(b){var f=b.closest(".dish-foot");if(f){var p=f.querySelector(".price");if(p&&p.innerHTML.indexOf(x[1])<0)p.innerHTML="<s style=color:#999>1,090円</s> <b style=color:red>"+x[1]+"円</b> <small>税込</small>";}}});});},800);</script>
 <style>/*photoh*/.dish img,.pop-photo img,.card img{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:cover!important}</style>
 <style>/*poplayout*/.pop-card{display:flex!important;gap:12px;align-items:center}.pop-photo img{width:120px!important;height:90px!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:12px}</style>
 <style>/*mobilefit*/@media(max-width:640px){body{overflow-x:hidden}img{max-width:100%}.pop-card{flex-wrap:wrap}.dish{max-width:100%}}</style>
