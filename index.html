@@ -877,14 +877,14 @@
 <div style="text-align:center;font-size:15px;font-weight:700">安城店・持ち帰りのみ / Anjo only, Takeout only</div>
 <div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
 <div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 33% OFF</span>
-<div style="font-size:17px;font-weight:900;margin-top:6px">Chicken Biryani</div>
+<img id="ts-chicken" alt="Chicken Biryani" style="width:110px;height:82px;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px"><div style="font-size:17px;font-weight:900;margin-top:6px">Chicken Biryani</div>
 <div style="font-size:16px;font-weight:700;color:#555">チキンビリヤニ</div>
 <div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,190円</span> 800円 <span style="font-size:14px;color:#333">Takeout Only / 持ち帰りのみ</span></div></div>
 <div style="text-align:center"><button type="button" onclick="changeQty('friday-chicken-biryani',1)" style="background:linear-gradient(180deg,#66bb6a 0%,#1a7f37 45%,#145c28 100%);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:14px;padding:14px 18px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(20,92,40,.45),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.4)">追加 / Add</button>
 <div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty('friday-chicken-biryani',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-friday-chicken-biryani">0</span> <button type="button" onclick="changeQty('friday-chicken-biryani',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>
 <div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
 <div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 33% OFF</span>
-<div style="font-size:17px;font-weight:900;margin-top:6px">Mutton Biryani</div>
+<img id="ts-mutton" alt="Mutton Biryani" style="width:110px;height:82px;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px"><div style="font-size:17px;font-weight:900;margin-top:6px">Mutton Biryani</div>
 <div style="font-size:16px;font-weight:700;color:#555">マトンビリヤニ</div>
 <div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,190円</span> 800円 <span style="font-size:14px;color:#333">Takeout Only / 持ち帰りのみ</span></div></div>
 <div style="text-align:center"><button type="button" onclick="changeQty('friday-mutton-biryani',1)" style="background:linear-gradient(180deg,#66bb6a 0%,#1a7f37 45%,#145c28 100%);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:14px;padding:14px 18px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(20,92,40,.45),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.4)">追加 / Add</button>
@@ -892,7 +892,7 @@
 <div style="text-align:center;font-size:17px;font-weight:900;margin-top:18px">🍛 毎週日曜 Sunday Butter Chicken Offer</div>
 <div style="display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff;border-radius:14px;padding:12px">
 <div style="flex:1"><span style="background:#b3001b;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px">⏰ TIME SALE 28% OFF</span>
-<div style="font-size:17px;font-weight:900;margin-top:6px">Butter Chicken</div>
+<img id="ts-butter" alt="Butter Chicken" style="width:110px;height:82px;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px"><div style="font-size:17px;font-weight:900;margin-top:6px">Butter Chicken</div>
 <div style="font-size:16px;font-weight:700;color:#555">バターチキン</div>
 <div style="font-size:26px;font-weight:900;color:#b3001b"><span style="font-size:17px;color:#888;text-decoration:line-through">1,090円</span> 790円 <span style="font-size:14px;color:#333">Sunday Only / 日曜限定</span></div></div>
 <div style="text-align:center"><button type="button" onclick="changeQty('sunday-butter-chicken',1)" style="background:linear-gradient(180deg,#66bb6a 0%,#1a7f37 45%,#145c28 100%);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:14px;padding:14px 18px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(20,92,40,.45),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.4)">追加 / Add</button>
@@ -3271,5 +3271,7 @@ renderChips();
 <style>p,li,.desc,.card-desc{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}</style>
 <style>.cart-line .line-spice{flex-direction:column;align-items:flex-start;flex-wrap:wrap}.cart-line .line-spice .sp-mini{flex-wrap:wrap}.cart-line{max-width:100%;box-sizing:border-box;overflow:hidden}.cart-line .nm{min-width:0;overflow-wrap:anywhere}img,div,button{max-width:100%}</style>
 <style>.eat-box,.take-box{padding:8px 6px!important}.eat-box .lbl-en,.take-box .lbl-en{font-size:15px!important}.eat-box .lbl-jp,.take-box .lbl-jp{font-size:17px!important}.eat-box .lbl-id,.take-box .lbl-id{font-size:12px!important}</style>
+<script>(function(){function find(n){try{for(var i=0;i<MENU.length;i++){if(MENU[i].name===n&&MENU[i].img)return MENU[i].img;}}catch(e){}return "";}var m={"ts-chicken":"Chicken Biryani","ts-mutton":"Mutton Biryani","ts-butter":"Butter Chicken"};for(var k in m){var el=document.getElementById(k);var s=find(m[k]);if(el&&s)el.src=s;}})();</script>
+<script>(function(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"})).getDay();if(d!==0)return;document.querySelectorAll("*").forEach(function(el){if(el.children.length===0&&el.textContent.trim()==="1,090円"){el.innerHTML='<span style="text-decoration:line-through;color:#888">1,090円</span> <span style="color:#b3001b;font-weight:900">日曜 790円</span>';}});})();</script>
 </body>
 </html>
