@@ -773,7 +773,7 @@
   </head>
   <body>
 <div style="position:sticky;top:0;z-index:9999;background:#b3001b;color:#fff;overflow:hidden;padding:10px 0;border-bottom:3px solid #ffd54f">
-<div style="display:inline-block;white-space:nowrap;font-size:19px;font-weight:900;animation:madina-marquee 26s linear infinite">
+<div style="display:inline-block;white-space:nowrap;font-size:14px;font-weight:900;animation:madina-marquee 26s linear infinite">
 ⏰ タイムセール！毎週金曜 11:00〜14:00 安城店 ビリヤニ 800円（33% OFF・持ち帰りのみ）・金曜ビュッフェ 1,300円　🎉 毎週土曜 豊田店 スペシャルビュッフェ 1,390円　🍛 毎週日曜 バターチキン <s>1,090円</s> 790円（28% OFF）<br>チキンビリヤニ <s>1,090円</s> 890円<br><span style="font-size:15px;color:#ffd54f">ネット注文のみ / Net Order Only</span>　
 ⏰ TIME SALE! Every Friday 11:00-14:00 Anjo Biryani <s>1,190 yen</s> 800 yen (33% OFF, takeout only) / Friday Buffet 1,300 yen　Every Saturday Toyota Special Buffet 1,390 yen　Every Sunday Butter Chicken <s>1,090 yen</s> 790 yen (28% OFF)　
 ⏰ PROMO! Setiap Jumat 11:00-14:00 Anjo Biryani <s>1,190 yen</s> 800 yen (33% OFF, bawa pulang) / Buffet Jumat 1,300 yen　Setiap Sabtu Toyota Buffet Spesial 1,390 yen　Setiap Minggu Butter Chicken <s>1,090 yen</s> 790 yen (28% OFF)　
@@ -3291,5 +3291,6 @@ renderChips();
 <style>/*mqsmall*/#marquee,#top-marquee,.marquee{font-size:13px!important}</style>
 <script>/*domprice2*/setInterval(function(){document.querySelectorAll("*").forEach(function(e){if(e.children.length===0&&e.textContent.trim().match(/1,090/)){var p=e;for(var i=0;i<6&&p;i++){p=p.parentElement;if(p&&p.innerText){if(p.innerText.indexOf("Butter Chicken")>-1&&p.innerText.length<500){e.innerHTML="<s style=color:#999>1,090円</s> <b style=color:red>790円</b>";break;}if(p.innerText.indexOf("Chicken Biryani")>-1&&p.innerText.length<500){e.innerHTML="<s style=color:#999>1,090円</s> <b style=color:red>890円</b>";break;}}}}});},1200);</script>
 <script>/*domprice3*/setInterval(function(){document.querySelectorAll("*").forEach(function(e){if(e.children.length===0&&/1,090/.test(e.textContent)&&e.textContent.length<20){var p=e;for(var i=0;i<8&&p;i++){p=p.parentElement;if(p&&p.innerText&&p.innerText.length<1200){if(/Butter Chicken/.test(p.innerText)){e.innerHTML="<s style=color:#999>1,090円</s> <b style=color:red>790円</b>";break;}if(/Chicken Biryani/.test(p.innerText)){e.innerHTML="<s style=color:#999>1,090円</s> <b style=color:red>890円</b>";break;}}}}});},1000);</script>
+<script>/*cardprice*/setInterval(function(){[["butter-chicken",790],["chicken-biryani",890]].forEach(function(x){var b=document.getElementById("add-"+x[0]);if(b){var f=b.closest(".dish-foot");if(f){var p=f.querySelector(".price");if(p&&p.innerHTML.indexOf(x[1])<0)p.innerHTML="<s style=color:#999>1,090円</s> <b style=color:red>"+x[1]+"円</b> <small>税込</small>";}}});},800);</script>
 </body>
 </html>
