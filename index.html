@@ -3297,5 +3297,6 @@ renderChips();
 <script>/*noticebullet*/setTimeout(function(){var nb=document.getElementById("notice-board");if(nb)nb.innerHTML="<div style=\"font-size:22px;color:#ffd54f\">TODAY SPECIAL</div><div style=\"font-size:19px;line-height:1.8;text-align:left;display:inline-block\">• 日曜スペシャル<br>• バターチキン <s style=color:#bbb>1,090円</s> <b style=color:#ff5252>790円</b>（28% OFF）<br>• チキンビリヤニ <s style=color:#bbb>1,090円</s> <b style=color:#ff5252>890円</b><br>• ネット注文のみ / Net Order Only</div>";},3000);</script>
 <style>/*photoh*/.dish img,.pop-photo img,.card img{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:cover!important}</style>
 <style>/*poplayout*/.pop-card{display:flex!important;gap:12px;align-items:center}.pop-photo img{width:120px!important;height:90px!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:12px}</style>
+<script>/*popdup*/setInterval(function(){document.querySelectorAll(".pop-card *").forEach(function(e){if(e.children.length===0){e.textContent=e.textContent.replace(/(890円)\s*890円/g,"$1").replace(/(790円)\s*790円/g,"$1");}});},700);</script>
 </body>
 </html>
