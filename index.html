@@ -3299,5 +3299,6 @@ renderChips();
 <style>/*poplayout*/.pop-card{display:flex!important;gap:12px;align-items:center}.pop-photo img{width:120px!important;height:90px!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:12px}</style>
 <script>/*popdup*/setInterval(function(){document.querySelectorAll(".pop-card *").forEach(function(e){if(e.children.length===0){e.textContent=e.textContent.replace(/(890円)\s*890円/g,"$1").replace(/(790円)\s*790円/g,"$1");}});},700);</script>
 <script>/*popdup2*/setInterval(function(){document.querySelectorAll(".pop-card").forEach(function(c){if(c.innerHTML.indexOf("890円890")>-1)c.innerHTML=c.innerHTML.replace("890円890","890");if(c.innerHTML.indexOf("790円790")>-1)c.innerHTML=c.innerHTML.replace("790円790","790");});},600);</script>
+<script>/*popdup3*/setInterval(function(){document.querySelectorAll(".pop-foot,.pop-card .price").forEach(function(c){c.innerHTML=c.innerHTML.replace(/(890円)(<[^>]+>)*890/g,"$1").replace(/(790円)(<[^>]+>)*790/g,"$1");});},600);</script>
 </body>
 </html>
