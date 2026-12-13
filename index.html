@@ -1656,6 +1656,8 @@
 
       ];
 
+      /* Sunday Time Sale cart prices */
+      (function(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"})).getDay();if(d===0){MENU.forEach(function(m){if(m.id==="butter-chicken")m.price=790;if(m.id==="chicken-biryani")m.price=890;});}})();
       var branch = null; /* no default branch: the customer MUST select one first (Ali, 2026-11-18) */
       var cart = {}; // key ("id" or "id@spiceLevel") -> qty
       /* Display order of the cart lines: the sequence in which each entry
