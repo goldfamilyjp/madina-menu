@@ -5,7 +5,7 @@
 import sys, re, base64, io, html
 path = sys.argv[1]
 src = open(path, encoding='utf-8').read()
-POP = ["mutton-kacchi-biryani","chicken-biryani","mutton-biryani","chicken-kuttu","mutton-kuttu","beef-kuttu","ayam-pedas","nashigoreng-rendang","butter-chicken","chicken-curry","mutton-curry","beef-curry","beef-kala-bhuna","beef-rendang","nihari-mutton","keema-curry","aloo-keema","keema-palak","tandoori-chicken","chicken-tikka","sheek-kebab","garlic-nan","cheese-nan","chocolate-nan","plain-nan","parata","tandoori-roti"]
+POP = ["mutton-kacchi-biryani","chicken-biryani","mutton-biryani","beef-biryani","chicken-kuttu","mutton-kuttu","beef-kuttu","ayam-pedas","nashigoreng-rendang","butter-chicken","chicken-curry","mutton-curry","beef-curry","beef-kala-bhuna","beef-rendang","nihari-mutton","keema-curry","aloo-keema","keema-palak","tandoori-chicken","chicken-tikka","sheek-kebab","garlic-nan","cheese-nan","chocolate-nan","plain-nan","parata","tandoori-roti"]
 SPICY_CATS = {"mutton","beef","veg","chicken"}
 try:
     from PIL import Image
