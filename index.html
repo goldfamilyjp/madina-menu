@@ -3295,5 +3295,34 @@ renderChips();
 <script>/*cancelbanners*/setInterval(function(){document.querySelectorAll("*").forEach(function(e){if(e.children.length===0&&(e.textContent.indexOf("TIME SALE")>=0||e.textContent.indexOf("28% OFF")>=0||e.textContent.indexOf("33% OFF")>=0)){var p=e.closest(".marquee,#notice-board,.notice-board");if(p)p.style.display="none";}});},600);</script>
 <script>/*hideoffers2*/setInterval(function(){var n=document.getElementById("notice-board");if(n)n.style.display="none";document.querySelectorAll("div").forEach(function(e){if(e.textContent.indexOf("タイムセール！毎週金曜")>=0&&e.textContent.length<600)e.style.display="none";});},500);</script>
 <script>/*coupon-off*/setInterval(function(){var i=document.getElementById("coupon-code");if(i){var f=i.closest(".field");if(f)f.style.display="none";}if(window.appliedCoupon)window.appliedCoupon="";},400);</script>
+<script>/*sendwarn*/
+(function(){
+  var orig = window.placeOrder;
+  if (typeof orig !== 'function') return;
+  window.placeOrder = function(){
+    var ok = confirm(
+      "⚠️ 大切なお知らせ / IMPORTANT\n\n" +
+      "このあと WhatsApp / LINE が開きます。\n" +
+      "必ず「送信」ボタンを押してください。\n" +
+      "送信しないと注文は確定しません！\n\n" +
+      "WhatsApp / LINE will open next.\n" +
+      "Please press the SEND button there.\n" +
+      "Your order is NOT confirmed until you send the message!\n\n" +
+      "WhatsApp / LINE akan terbuka. Tekan tombol KIRIM — pesanan belum terkonfirmasi sebelum terkirim!"
+    );
+    if (ok) orig();
+  };
+  setInterval(function(){
+    var t = document.getElementById('ticket');
+    if (t && t.innerHTML && t.innerHTML.indexOf('注文番号') >= 0 && !document.getElementById('sendwarn-banner')) {
+      var b = document.createElement('div');
+      b.id = 'sendwarn-banner';
+      b.style.cssText = 'background:#c62828;color:#fff;font-weight:900;font-size:19px;line-height:1.5;padding:16px;border-radius:14px;margin:0 0 14px;text-align:center';
+      b.innerHTML = '⚠️ WhatsApp / LINEで「送信」を押すまで注文は確定しません！<br>Your order is NOT confirmed until you press SEND in WhatsApp / LINE!';
+      t.insertBefore(b, t.firstChild);
+    }
+  }, 500);
+})();
+</script>
 </body>
 </html>
