@@ -772,7 +772,7 @@
     h1,h2,h3,button,.q-jp,.q-en{word-break:keep-all;overflow-wrap:normal}
 </style>
   <style>/*hideoffers*/#notice-board{display:none!important}.ticker,.marquee-wrap,#ticker{display:none!important}</style>
-<style>/*noofferflash*/#notice-board,#cat-timesale,.madina-tag,.sale-tag{display:none!important}</style></head>
+<style>/*noofferflash*/#notice-board,#cat-timesale,.madina-tag,.sale-tag{display:none!important}</style><style id="pop-border-fix">.pop-card{border:2px solid #0a7a42!important;border-radius:16px!important;box-shadow:0 3px 10px rgba(10,122,66,.18)!important;margin-bottom:14px!important;background:#fff!important}</style></head>
   <body>
 <style>@keyframes madina-marquee{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}</style>
 <div id="notice-board" style="display:none;margin:14px auto;max-width:520px;background:radial-gradient(circle at 50% 30%,#2a2a2a,#111 70%);color:#fff;border:14px solid #6d1f1f;border-radius:6px;padding:22px 18px;font-family:Georgia,"Hiragino Mincho ProN",serif;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)">
@@ -2895,12 +2895,19 @@ function playClip(file, spokenText, lang){
   var p = vaAudio.play();
   if (p && p.catch) p.catch(function(){ speakFallback(spokenText, lang); });
 }
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){}; } catch (e) {}
 function speakFallback(text, lang){
   try {
     var u = new SpeechSynthesisUtterance(text);
     u.lang = lang === "ja" ? "ja-JP" : (lang === "id" ? "id-ID" : (lang === "bn" ? "bn-BD" : "en-US"));
+    u.rate = 0.95;
+    try {
+      var vs = speechSynthesis.getVoices();
+      for (var i = 0; i < vs.length; i++) { if (vs[i].lang && vs[i].lang.indexOf(u.lang.slice(0,2)) === 0) { u.voice = vs[i]; break; } }
+    } catch (e) {}
     u.onend = vaStopSpeak; u.onerror = vaStopSpeak;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    speechSynthesis.cancel();
+    setTimeout(function(){ try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) {} }, 60);
     vaStartSpeak();
   } catch (e) { vaStopSpeak(); }
   vaStop.style.display = "none";
@@ -2937,7 +2944,7 @@ function runTarget(target, lang){
     for (var i = 0; i < VA_ITEMS.length; i++){
       if (VA_ITEMS[i][0] === parts[1]){
         vaAnswer.textContent = answerLine(VA_ITEMS[i], lang);
-        if (VA_DESC[VA_ITEMS[i][0]]) { vaSpeechKind = "answer"; speakFallback(spokenItem(VA_ITEMS[i], lang), lang); } else { playClip("item-" + pad2(i) + "-" + lang + ".mp3", spokenItem(VA_ITEMS[i], lang), lang); }
+        playClip("item-" + pad2(i) + "-" + lang + ".mp3", spokenItem(VA_ITEMS[i], lang), lang);
         return;
       }
     }
