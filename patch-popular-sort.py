@@ -44,10 +44,12 @@ for rank, mid in enumerate(POP, 1):
     spice = spice_html(mid, jp, en) if cat in SPICY_CATS else ''
     flag = '🇮🇩 ' if mid in ('ayam-pedas','nashigoreng-rendang') else ('🇱🇰 ' if mid.endswith('-kuttu') else '')
     hot = ' <span style="color:#c62828">🌶🌶 VERY HOT</span>' if mid in ('ayam-pedas','nashigoreng-rendang') else ''
+    CURRY = ('butter-chicken','chicken-curry','mutton-curry','beef-curry','beef-kala-bhuna','beef-rendang','nihari-mutton','keema-curry','aloo-keema','keema-palak')
+    nanfree = '<div style="display:inline-block;background:#0a7a42;color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:2px 8px;margin:2px 0">🫓 ナン1枚無料 / 1 Nan FREE</div>' if mid in CURRY else ''
     cards += (f'<article class="pop-card" id="pop-dish-{mid}">'
               f'<div class="pop-photo"><img src="{thumb(img)}" alt="{html.escape(jp)}" />'
               f'<span class="pop-rank" aria-label="人気ランキング{rank}位 / Rank {rank}">{rank}</span></div>'
-              f'<div class="pop-body"><div class="pop-en">{flag}{en}{hot}</div><div class="pop-jp">{jp}</div>{spice}'
+              f'<div class="pop-body"><div class="pop-en">{flag}{en}{hot}</div><div class="pop-jp">{jp}</div>{nanfree}{spice}'
               f'<div class="dish-foot pop-foot"><span class="price">{price:,}円 <small>税込</small></span>'
               f'<button class="add-btn" id="pop-add-{mid}" onclick="changeQty(\'{mid}\',1)">追加 / Add</button>'
               f'<span class="stepper" id="pop-step-{mid}">'
