@@ -1779,7 +1779,7 @@
         var custLines = [
           "ご注文ありがとうございます！ Thank you for your order!",
           "Madina Halal Restaurant — ご注文確認 / Order Confirmation",
-          "注文番号 / Order No: " + t.no,
+          (isLine? "🧾 ": "🧾 *注文番号 / Order No: " + t.no + "*"),
           "店舗 / Branch: " + t.branchName + " (" + t.branchEn + ")",
           "受け取り希望 / Pickup time: " + (t.pickupTime || "―"),
           "──────────"
@@ -2395,7 +2395,7 @@
           "ご注文明細 / Items:"
         ];
         t.lines.forEach(function(l, i){
-          msgLines.push((i + 1) + ". " + l.en + "（" + l.jp + "） " + yen(l.unit) + " × " + l.qty + " = " + yen(l.amt)
+          msgLines.push((isLine? "▶ ": "*▶ ") + (i + 1) + ". " + l.en + " × " + l.qty + (isLine? "": "*") + "\n　　" + l.jp + " " + yen(l.unit) + " × " + l.qty + " = " + yen(l.amt)
             + (l.eat > 0 && l.take > 0 ? " 【🍽店内×" + l.eat + " / 🥡テイクアウト×" + l.take + "】" : "")
             + (l.spice ? " ・ 辛さ / Spice: " + spiceLabel(l.spice) : ""));
         });
@@ -2411,7 +2411,7 @@
           msgLines.push("小計 / Subtotal: " + yen(t.subtotal));
           msgLines.push("クーポン / Coupon (" + t.coupon + "): \u2212" + yen(t.discount));
         }
-        msgLines.push("合計 / TOTAL（税込）: " + yen(t.total));
+        msgLines.push(isLine? "💰 ": "💰 *合計 / TOTAL（税込）: " + yen(t.total) + "*");
         msgLines.push(t.mode === "both" ? "店内＋テイクアウト / Eat-in + Takeout: 内訳はメッセージ欄をご確認ください" : (t.mode === "eatin" ? "店内飲食 / Eat-in: ご来店時にお席へご案内します" : "受け取り / Pickup: 店頭受け取り"));
         msgLines.push("お支払い / Payment: 店頭にて");
         lastOrderText = msgLines.join("\n");
