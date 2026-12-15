@@ -1063,7 +1063,7 @@
     <!-- CART SHEET -->
     <div class="overlay" id="cart-overlay" role="dialog" aria-modal="true" aria-label="カートと注文">
       <div class="sheet">
-        <h2>ご注文内容 / Your Order</h2>
+        <h2>ご注文内容 / Your Order</h2><button type="button" id="cart-cancel-fix" onclick="cancelCart()" style="display:block;width:100%;margin:8px 0;padding:13px;border:2px solid #c0392b;border-radius:12px;background:#fff;color:#c0392b;font-size:17px;font-weight:800;cursor:pointer">✕ カートをキャンセル / Cancel Cart</button>
         <p class="sub" id="cart-branch-line"></p>
                 <div id="mode-slot"></div>
         <div id="cart-lines"></div>
@@ -2272,6 +2272,11 @@
         renderCartLines();
         byId("cart-overlay").classList.add("on");
         document.body.style.overflow = "hidden";
+      }
+      function cancelCart(){
+        if (!confirm("カートを空にしますか？ / Clear your cart?")) return;
+        cart = {}; cartOrder = [];
+        renderCartLines(); syncCartBar(); closeCart();
       }
       function closeCart(){
         byId("cart-overlay").classList.remove("on");
