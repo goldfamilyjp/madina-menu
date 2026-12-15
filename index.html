@@ -2332,7 +2332,7 @@
         html += isMail
           ? '<p class="show-staff">ご注文をメールで店舗へ送信しています。下の緑の欄に結果が表示されます<br>Your order is being emailed to the shop — the result appears in the green box below.</p>'
           : isLine
-          ? '<p class="show-staff">LINEが開きました。注文内容はコピー済みです — LINEのトークに貼り付けて「送信」を押すと、注文が店舗に届きます<br>LINE has opened and your order text is copied — paste it into the LINE chat and press Send, and the shop receives it.</p>'
+          ? '<p class="show-staff">LINEが開きました。Madinaのトークを選ぶと注文内容が入っています — 「送信」を押すと注文が店舗に届きます<br>LINE has opened — choose the Madina chat, your order text is already filled in, press Send.</p>'
           : '<p class="show-staff">WhatsAppが開きました。WhatsAppで「送信」を押すと、注文が店舗に届きます<br>WhatsApp has opened with your order — press Send there and the shop receives it.</p>';
         html += '<div class="ticket-actions">'
           + (isMail
@@ -2370,7 +2370,7 @@
         html += isMail
           ? '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">メールで送信中…</div><div class="ws-en">SENDING YOUR ORDER BY EMAIL…</div>送信が完了すると、ここに結果が表示されます。そのままお待ちください。<br>Please wait a moment — the result will appear here.</div>'
           : isLine
-          ? '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">✓ LINEが開きました（注文内容はコピー済みです）</div><div class="ws-en">LINE IS OPEN — YOUR ORDER TEXT IS COPIED</div>LINEのトーク画面に注文内容を<strong>貼り付けて「送信」</strong>を押すと、注文が店舗に届きます。受け取り時間にご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br><strong>Paste</strong> your order text into the LINE chat and press <strong>Send</strong> — the shop receives your order. Come at your pickup time and give your order number at the counter. Payment is at the shop.</div>'
+          ? '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">✓ LINEが開きました（注文内容入力済み）</div><div class="ws-en">LINE IS OPEN — ORDER TEXT FILLED IN</div>Madinaのトークを選んで<strong>「送信」</strong>を押すと、注文が店舗に届きます。受け取り時間にご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br>Choose the Madina chat and press <strong>Send</strong> — the shop receives your order. Come at your pickup time and give your order number at the counter. Payment is at the shop.</div>'
           : '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">✓ WhatsAppで注文内容が開きました</div><div class="ws-en">YOUR ORDER IS OPEN IN WHATSAPP</div>WhatsAppで<strong>「送信」</strong>を押すと、注文が店舗に届きます。受け取り時間にご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br>Press <strong>Send</strong> in WhatsApp and the shop receives your order. Come at your pickup time and give your order number at the counter. Payment is at the shop.</div>';
         html += isMail
           ? '<p class="confirm-note" id="confirm-note">自動送信の結果は、上の緑の欄に表示されます。<br>The result of the automatic email appears in the green box above.</p>'
@@ -2417,7 +2417,7 @@
         var sendUrl = isMail
           ? "mailto:goldfamilyjp@yahoo.com?subject=" + encodeURIComponent("Madina Restaurant Order — " + t.no) + "&body=" + encodeURIComponent(lastOrderText)
           : isLine
-          ? LINE_URL
+          ? "https://line.me/R/share?text=" + encodeURIComponent(lastOrderText)
           : "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastOrderText);
         byId("ticket-send").href = sendUrl;
         /* One tap on "Confirm Order" does everything: the confirmation
