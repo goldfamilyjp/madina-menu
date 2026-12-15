@@ -3295,22 +3295,36 @@ renderChips();
 <script>/*cancelbanners*/setInterval(function(){document.querySelectorAll("*").forEach(function(e){if(e.children.length===0&&(e.textContent.indexOf("TIME SALE")>=0||e.textContent.indexOf("28% OFF")>=0||e.textContent.indexOf("33% OFF")>=0)){var p=e.closest(".marquee,#notice-board,.notice-board");if(p)p.style.display="none";}});},600);</script>
 <script>/*hideoffers2*/setInterval(function(){var n=document.getElementById("notice-board");if(n)n.style.display="none";document.querySelectorAll("div").forEach(function(e){if(e.textContent.indexOf("タイムセール！毎週金曜")>=0&&e.textContent.length<600)e.style.display="none";});},500);</script>
 <script>/*coupon-off*/setInterval(function(){var i=document.getElementById("coupon-code");if(i){var f=i.closest(".field");if(f)f.style.display="none";}if(window.appliedCoupon)window.appliedCoupon="";},400);</script>
-<script>/*sendwarn*/
+<script>/*sendwarn2*/
 (function(){
   var orig = window.placeOrder;
   if (typeof orig !== 'function') return;
+  var style = document.createElement('style');
+  style.textContent =
+    '@keyframes swPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{transform:scale(1.12);box-shadow:0 0 0 26px rgba(37,211,102,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,0)}}' +
+    '@keyframes swBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}' +
+    '@keyframes swBlink{0%,100%{opacity:1}50%{opacity:.35}}';
+  document.head.appendChild(style);
+  function showModal(done){
+    var ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:200000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px';
+    ov.innerHTML =
+      '<div style="background:#fff;border-radius:22px;max-width:480px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4)">' +
+      '<div style="font-size:54px;animation:swBlink 1s infinite">⚠️</div>' +
+      '<div style="font-size:24px;font-weight:900;color:#c62828;line-height:1.45;margin:8px 0">送信ボタンを押すまで<br>注文は確定しません！</div>' +
+      '<div style="font-size:17px;font-weight:700;line-height:1.5;color:#222">このあと WhatsApp / LINE が開きます。<br>下のボタンのように「送信」を押してください。</div>' +
+      '<div style="font-size:44px;margin:10px 0 2px;animation:swBounce .8s infinite">👇</div>' +
+      '<div style="display:inline-block;background:#25D366;color:#fff;font-size:26px;font-weight:900;padding:16px 44px;border-radius:999px;animation:swPulse 1.1s infinite">➤ 送信 / SEND</div>' +
+      '<div style="font-size:15px;font-weight:700;line-height:1.5;color:#444;margin-top:16px">Your order is NOT confirmed until you press SEND in WhatsApp / LINE!<br>Tekan tombol KIRIM — pesanan belum terkonfirmasi sebelum terkirim!</div>' +
+      '<button id="sw-ok" type="button" style="margin-top:22px;width:100%;background:#0b5e34;color:#fff;border:none;font-size:21px;font-weight:900;padding:18px;border-radius:14px;cursor:pointer">わかりました / OK — 注文へ進む</button>' +
+      '<button id="sw-cancel" type="button" style="margin-top:10px;width:100%;background:#eee;color:#333;border:none;font-size:16px;font-weight:700;padding:13px;border-radius:14px;cursor:pointer">キャンセル / Cancel</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#sw-ok').onclick = function(){ ov.remove(); done(true); };
+    ov.querySelector('#sw-cancel').onclick = function(){ ov.remove(); done(false); };
+  }
   window.placeOrder = function(){
-    var ok = confirm(
-      "⚠️ 大切なお知らせ / IMPORTANT\n\n" +
-      "このあと WhatsApp / LINE が開きます。\n" +
-      "必ず「送信」ボタンを押してください。\n" +
-      "送信しないと注文は確定しません！\n\n" +
-      "WhatsApp / LINE will open next.\n" +
-      "Please press the SEND button there.\n" +
-      "Your order is NOT confirmed until you send the message!\n\n" +
-      "WhatsApp / LINE akan terbuka. Tekan tombol KIRIM — pesanan belum terkonfirmasi sebelum terkirim!"
-    );
-    if (ok) orig();
+    showModal(function(ok){ if (ok) orig(); });
   };
   setInterval(function(){
     var t = document.getElementById('ticket');
