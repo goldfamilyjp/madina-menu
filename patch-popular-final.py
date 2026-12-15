@@ -81,14 +81,14 @@ for rank, mid in enumerate(POP, 1):
     cards += (f'<article class="pop-card" id="pop-dish-{mid}">'
               f'<div class="pop-photo"><img src="{thumb(img)}" alt="{html.escape(jp)}" />'
               f'<span class="pop-rank" aria-label="人気ランキング{rank}位 / Rank {rank}">{rank}</span></div>'
-              f'<div class="pop-body"><div class="pop-en">{flag}{en}{hot}</div><div class="pop-jp">{jp}</div><div style="font-size:13px;color:#555;margin:2px 0">{DESC.get(mid,"")}</div>{nanfree}{spice}'
+              f'<div class="pop-body"><div class="pop-en">{flag}{en}{hot}</div><div class="pop-jp">{jp}</div>{nanfree}{spice}'
               f'<div class="dish-foot pop-foot"><span class="price">{price:,}円 <small>税込</small></span>'
               f'<button class="add-btn" id="pop-add-{mid}" onclick="changeQty(\'{mid}\',1)">追加 / Add</button>'
               f'<span class="stepper" id="pop-step-{mid}">'
               f'<button onclick="changeQty(\'{mid}\',-1)" aria-label="減らす">−</button>'
               f'<span class="qty" id="pop-qty-{mid}">0</span>'
               f'<button onclick="changeQty(\'{mid}\',1)" aria-label="増やす">＋</button>'
-              f'</span></div></div></article>')
+              f'</span></div></div><div style="grid-column:1/-1;font-size:14px;font-weight:700;color:#0a7a42;padding:0 11px 10px">{DESC.get(mid,"")}</div></article>')
 
 import re as _re
 src = _re.sub(r'<div class="pop-strip" id="pop-strip">.*?</div>\s*</section>',
