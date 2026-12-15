@@ -2690,8 +2690,8 @@
 #va-mic.va-rec{background:#c62828;animation:va-pulse 1s infinite}
 @keyframes va-pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
 #va-note{text-align:center;color:#555;font-size:16px;min-height:22px;margin:8px 0}
-.va-chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.va-chips button{border:2px solid #0a7a42;background:#eafaf1;color:#064d29;border-radius:22px;padding:14px 18px;font-size:18px;font-weight:600;cursor:pointer;min-height:56px}
+.va-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;max-height:180px;overflow-y:auto}
+.va-chips button{border:2px solid #0a7a42;background:#eafaf1;color:#064d29;border-radius:18px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
 #va-row{display:flex;gap:8px;margin-top:10px}
 #va-input{flex:1;font-size:16px;padding:11px;border:1px solid #bbb;border-radius:10px}
 #va-ask{background:#0a7a42;color:#fff;border:none;border-radius:12px;padding:0 28px;font-size:18px;font-weight:700;cursor:pointer;min-height:54px}
@@ -2821,10 +2821,11 @@ var CHIPS = {
   id: [["Berapa harga Chicken Biryani?","item:Chicken Biryani"],["Berapa harga Mutton Biryani?","item:Mutton Biryani"],["Berapa harga Butter Chicken?","item:Butter Chicken"],["Menu makan siang?","faq:lunch"],["Jam buka?","faq:hours"],["Apakah halal?","faq:halal"],["Cara pesan?","faq:order"],["Reservasi rombongan?","faq:group"],["Telepon cabang Anjo?","faq:address-anjo"],["Telepon cabang Toyota?","faq:address-toyota"],["Reservasi / kontak?","faq:booking"],["Pesan meja","reserve"]],
   bn: [["চিকেন বিরিয়ানির দাম কত?","item:Chicken Biryani"],["মাটন বিরিয়ানির দাম কত?","item:Mutton Biryani"],["বাটার চিকেনের দাম কত?","item:Butter Chicken"],["লাঞ্চ সেট কী কী?","faq:lunch"],["খোলার সময় কখন?","faq:hours"],["খাবার হালাল তো?","faq:halal"],["কীভাবে অর্ডার করব?","faq:order"],["আনজো শাখার ফোন নম্বর?","faq:address-anjo"],["বুকিং / যোগাযোগ?","faq:booking"],["টেবিল রিজার্ভ করুন","reserve"]]
 };
+var POP_CHIPS = [["マトンカッチビリヤニは？", "item:Mutton Kacchi Biryani"], ["チキンビリヤニは？", "item:Chicken Biryani"], ["マトンビリヤニは？", "item:Mutton Biryani"], ["ビーフビリヤニは？", "item:Beef Biryani"], ["チキンコトゥパラタは？", "item:Chicken Kuttu Parata"], ["マトンコトゥパラタは？", "item:Mutton Kuttu Parata"], ["ビーフコトゥパラタは？", "item:Beef Kuttu Parata"], ["アヤムペダスは？", "item:Ayam Pedas"], ["ナシゴレンレンダンは？", "item:Nashigoreng Rendang"], ["バターチキンは？", "item:Butter Chicken"], ["チキンカレーは？", "item:Chicken Curry"], ["マトンカレーは？", "item:Mutton Curry"], ["ビーフカレーは？", "item:Beef Curry"], ["ビーフ・カラブナは？", "item:Beef Kala Bhuna"], ["ビーフレンダンは？", "item:Beef Rendang"], ["ニハリムトンは？", "item:Nihari Mutton"], ["キーマカレーは？", "item:Keema Curry"], ["アルキーマは？", "item:Aloo Keema"], ["キーマパラクは？", "item:Keema Palak"], ["タンドリーチキンは？", "item:Tandoori Chicken"], ["チキンティッカは？", "item:Chicken Tikka"], ["シークケバブは？", "item:Sheek Kebab"], ["ガーリックナンは？", "item:Garlic Nan"], ["チーズナンは？", "item:Cheese Nan"], ["チョコナンは？", "item:Chocolate Nan"], ["プレーンナンは？", "item:Plain Nan"], ["パラタは？", "item:Parata"], ["タンドリーロティは？", "item:Tandoori Roti"]];
 function chipLang(){ return vaLang === "auto" ? "ja" : vaLang; }
 function renderChips(){
   var box = document.getElementById("va-chips"); box.innerHTML = "";
-  CHIPS[chipLang()].forEach(function(c){
+  CHIPS[chipLang()].concat(POP_CHIPS).forEach(function(c){
     var b = document.createElement("button"); b.textContent = c[0];
     b.addEventListener("click", function(){ runTarget(c[1], chipLang()); });
     box.appendChild(b);
@@ -2936,7 +2937,7 @@ function runTarget(target, lang){
     for (var i = 0; i < VA_ITEMS.length; i++){
       if (VA_ITEMS[i][0] === parts[1]){
         vaAnswer.textContent = answerLine(VA_ITEMS[i], lang);
-        playClip("item-" + pad2(i) + "-" + lang + ".mp3", spokenItem(VA_ITEMS[i], lang), lang);
+        if (VA_DESC[VA_ITEMS[i][0]]) { vaSpeechKind = "answer"; speakFallback(spokenItem(VA_ITEMS[i], lang), lang); } else { playClip("item-" + pad2(i) + "-" + lang + ".mp3", spokenItem(VA_ITEMS[i], lang), lang); }
         return;
       }
     }
