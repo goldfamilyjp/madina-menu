@@ -1077,12 +1077,15 @@
           </div>
           
           
+          <div class="field" style="border:3px solid #d4a017;background:#fffdf3;border-radius:16px;padding:14px">
+            <label for="pickup-time" id="pickup-time-label" style="font-size:20px;font-weight:900;color:#064d29">⏰ 受け取り時間 <span style="background:#c0392b;color:#fff;border-radius:8px;padding:2px 8px;font-size:14px">必須</span><span class="bi-en">Pickup Time — Required</span></label>
+            <div style="display:flex;gap:8px"><select id="pickup-date" style="flex:1;font-size:19px;font-weight:800;padding:14px;border:3px solid #d4a017;border-radius:12px;background:#fff8e1"></select><select id="pickup-time" style="flex:1;font-size:22px;font-weight:900;padding:14px;border:3px solid #d4a017;border-radius:12px;background:#fff8e1;color:#064d29"></select></div>
           <div class="field">
             <label>ご利用方法<span class="bi-en">Takeout or Eat-in</span></label>
             <div style="display:flex;gap:10px">
-              <button type="button" id="mode-takeout" onclick="setOrderMode('takeout')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#0a7a42;color:#fff;font-size:18px;font-weight:800;cursor:pointer;min-height:76px"><span style="font-size:20px">🥡 Takeout</span><br><span style="font-size:17px">テイクアウト</span><br><span style="font-size:14px">Bawa pulang</span></button>
-              <button type="button" id="mode-eatin" onclick="setOrderMode('eatin')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#fff;color:#064d29;font-size:18px;font-weight:800;cursor:pointer;min-height:76px"><span style="font-size:20px">🪑🍽 Eat-in</span><br><span style="font-size:17px">店内飲食</span><br><span style="font-size:14px">Makan di tempat</span></button>
-              <button type="button" id="mode-both" onclick="setOrderMode('both')" style="flex:1;padding:16px 4px;border-radius:14px;border:3px solid #0a7a42;background:#fff;color:#064d29;font-size:18px;font-weight:800;cursor:pointer;min-height:76px"><span style="font-size:20px">🪑🥡 Both</span><br><span style="font-size:17px">両方</span><br><span style="font-size:14px">Keduanya</span></button>
+              <button type="button" id="mode-takeout" onclick="setOrderMode('takeout')" style="flex:1;padding:8px 2px;border-radius:12px;border:3px solid #0a7a42;background:#0a7a42;color:#fff;font-size:18px;font-weight:800;cursor:pointer;min-height:54px"><span style="font-size:16px">🥡 Takeout</span> <span style="font-size:14px">テイクアウト</span></button>
+              <button type="button" id="mode-eatin" onclick="setOrderMode('eatin')" style="flex:1;padding:8px 2px;border-radius:12px;border:3px solid #0a7a42;background:#fff;color:#064d29;font-size:18px;font-weight:800;cursor:pointer;min-height:54px"><span style="font-size:16px">🪑 Eat-in</span> <span style="font-size:14px">店内飲食</span></button>
+              <button type="button" id="mode-both" onclick="setOrderMode('both')" style="flex:1;padding:8px 2px;border-radius:12px;border:3px solid #0a7a42;background:#fff;color:#064d29;font-size:18px;font-weight:800;cursor:pointer;min-height:54px"><span style="font-size:16px">🥡🪑 Both</span> <span style="font-size:14px">両方</span></button>
             </div>
             <p class="hint" id="both-hint" style="display:none">各料理の下の 🍽／🥡 ボタンで、店内とテイクアウトの数をタップで分けてください。書く必要はありません。<br>Tap the 🍽 / 🥡 buttons under each dish to split eat-in and takeout. No writing needed.</p>
             <div id="eatin-people-row" style="display:none;align-items:center;gap:12px;margin-top:12px">
@@ -1093,9 +1096,6 @@
             </div>
             <p class="hint" id="eatin-hint" style="display:none">ご来店時間に合わせてお作りします。ナンはご来店後に焼きたてをお出しします。<br>We prepare for your arrival time; naan is baked fresh after you arrive.</p>
           </div>
-          <div class="field">
-            <label for="pickup-time" id="pickup-time-label">受け取り希望時間（必須）<span class="bi-en">Pickup Time — Required</span></label>
-            <select id="pickup-date" style="font-size:20px;font-weight:800;padding:12px;width:100%;margin-bottom:8px"></select><select id="pickup-time"></select>
             <div class="pickup-range-note" id="pickup-range-note" role="note"></div>
             <p class="hint" id="pickup-time-hint">店舗と曜日によって受け取り時間が変わります。30分ごとに選べます。<br>Pickup hours depend on the branch and the day of the week. Slots are every 30 minutes.</p>
           </div>
