@@ -2946,7 +2946,7 @@ function spokenItem(it, lang){
   return it[0] + ", " + it[2] + " yen.";
 }
 function answerLine(it, lang){
-  if (lang === "bn") return it[0] + " — " + bnDigits(it[2]) + " ইয়েন";
+  if (lang === "bn") return it[0] + " — " + bnDigits(it[2]) + " ইয়েন" + (VA_DESC[it[0]] ? "।" + VA_DESC[it[0]] : "");
   return it[0] + " — " + it[2] + " yen" + (VA_DESC[it[0]] ? "。" + VA_DESC[it[0]] : "");
 }
 function runTarget(target, lang){
@@ -3210,7 +3210,7 @@ function ask(q){
   }
   if (best >= 0){
     vaAnswer.textContent = answerLine(VA_ITEMS[best], lang) + (/辛|spicy|ঝাল|pedas/i.test(q) ? " カレーは辛さ1〜5、他は通常の辛さです。" : "");
-    if (/辛|spicy|ঝাল|pedas/i.test(q)) { speakFallback(vaAnswer.textContent, lang); } else { playClip("item-" + pad2(best) + "-" + lang + ".mp3", spokenItem(VA_ITEMS[best], lang), lang); }
+    if (/辛|spicy|ঝাল|pedas/i.test(q)) { speakFallback(vaAnswer.textContent, lang); } else { if (lang === "bn") { speakFallback(vaAnswer.textContent, "bn"); } else { playClip("item-" + pad2(best) + "-" + lang + ".mp3", spokenItem(VA_ITEMS[best], lang), lang); } }
     return;
   }
   for (var r = 0; r < VA_FAQ_RULES.length; r++){
@@ -3275,10 +3275,11 @@ document.getElementById("va-close").addEventListener("click", function(){
   if (vaClosing){ if (vaByeTimer) clearTimeout(vaByeTimer); vaFinishClose(); return; }
   vaClosing = true;
   vaAudio.pause();
-  vaStopSpeak();
+  vaAnswer.textContent = "ありがとうございました。フィー・アマーニッラー！またお越しください。";
+  speakFallback("ありがとうございました。フィー・アマーニッラー。またお越しください。", "ja");
   if (!vaVidOK.bye){ vaFinishClose(); return; }
   vaShowStage("bye");
-  vaByeTimer = setTimeout(vaFinishClose, 2500);
+  vaByeTimer = setTimeout(vaFinishClose, 4200);
 });
 renderChips();
 })();
