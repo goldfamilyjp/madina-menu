@@ -2759,7 +2759,7 @@
 #rsv-cancel{display:block;width:100%;margin-top:10px;background:#fff;color:#555;border:2px solid #bbb;border-radius:14px;padding:13px;font-size:17px;cursor:pointer;min-height:54px}
 </style>
 <div id="rsv-overlay" role="dialog" aria-modal="true" aria-label="Reservation request">
-<div id="rsv-box">
+<div id="rsv-box" style="position:relative"><button type="button" id="rsv-close-fix" aria-label="Close" onclick="document.getElementById('rsv-overlay').classList.remove('rsv-on')" style="position:sticky;top:0;float:right;width:48px;height:48px;border-radius:50%;border:2px solid #0a7a42;background:#fff;color:#064d29;font-size:26px;font-weight:900;cursor:pointer;z-index:5">✕</button>
 <h3>📅 Reserve a table / ご予約</h3>
 <p id="rsv-note">This is a request — we will reply to confirm.<br>ご予約リクエストです。確認のご連絡をいたします。</p>
 <span class="rsv-label">Branch / 店舗</span>
