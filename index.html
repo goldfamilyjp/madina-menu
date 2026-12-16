@@ -3673,5 +3673,18 @@ lunchRefreshNote();setInterval(lunchRefreshNote,1000);
 function offerTakeoutOnly(){document.querySelectorAll('[data-lunch-mode="eat"]').forEach(function(b){b.remove();});document.querySelectorAll('[data-lunch-mode="take"]').forEach(function(b){b.classList.add('selected');b.textContent='テイクアウト限定 / Takeout Only';});document.querySelectorAll('.lunch-inline>div:nth-child(3) label,.lunch-inline>div:nth-child(3) .lunch-label').forEach(function(l){l.textContent='テイクアウト限定 / Takeout Only';});if(typeof lunchMode!=='undefined')lunchMode='take';document.querySelectorAll('.cart-line').forEach(function(line){if(line.textContent.indexOf('Madina Year Ending Offer')>-1){var row=line.querySelector('div[style*=display]');if(row&&row.children[0])row.children[0].style.display='none';}});}
 offerTakeoutOnly();setInterval(offerTakeoutOnly,1000);
 </script>
+<!-- Visitor counter: counted once per session; numbers shown only in admin panel, never on this public page. -->
+<script>
+(function(){try{
+  if(sessionStorage.getItem('madinaMenuVisitorCounted'))return;
+  sessionStorage.setItem('madinaMenuVisitorCounted','1');
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var d={};parts.forEach(function(x){d[x.type]=x.value});
+  var today=d.year+'-'+d.month+'-'+d.day;
+  var base='https://abacus.jasoncameron.dev/hit/goldfamilyjp-madina-menu/';
+  fetch(base+'visitors-total',{keepalive:true}).catch(function(){});
+  fetch(base+'visitors-'+today,{keepalive:true}).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>
