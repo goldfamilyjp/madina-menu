@@ -1,0 +1,46 @@
+name: LINE OA patch (one-off)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect and patch LINE links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, sys
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          for term in ['line.me', 'lin.ee', 'oaMessage', 'R/share']:
+              print(term, s.count(term))
+          for m in re.finditer(r'line\.me|lin\.ee', s):
+              a = max(0, m.start() - 180)
+              b = min(len(s), m.end() + 180)
+              print('---', m.start(), repr(s[a:b]))
+          old = 'https://line.me/R/share?text='
+          new = 'https://line.me/R/oaMessage/@dij0963m/?'
+          n = s.count(old)
+          print('old_count', n)
+          if n != 2:
+              sys.exit(f'Expected exactly 2 order/reservation share links, found {n}; no change made')
+          if new in s:
+              sys.exit('oaMessage already present; no change made')
+          s = s.replace(old, new)
+          assert s.count(new) == 2
+          assert old not in s
+          p.write_text(s, encoding='utf-8')
+          print('patched 2 links to', new)
+          PY
+      - name: Commit patch and remove one-off workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/line-oa-patch.yml
+          git add index.html
+          git diff --cached --stat
+          git commit -m 'Route LINE order and reservation to Official Account @dij0963m'
+          git push
