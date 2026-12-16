@@ -805,7 +805,47 @@
 input[type="date"],input[type="time"],select{color:#111!important;background:#fff!important;color-scheme:light!important;font-weight:700!important}
 .cart-item,.cart-line,.checkout-item{color:#111!important}
 .cart-item .jp,.cart-line .jp,.item-jp,.dish-jp{color:#333!important}
-</style></head>
+</style>
+<style id="lunch-set-style">
+#special-lunch-section{padding:18px 14px 6px}
+.lunch-card{max-width:720px;margin:0 auto;background:linear-gradient(135deg,#fff8e7,#ffe3ae);
+border:3px solid #b91c1c;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.18);text-align:center}
+.lunch-card.closed{filter:grayscale(.55);opacity:.82}
+.lunch-sample{display:inline-block;background:#111;color:#ffd400;border:2px dashed #ffd400;
+border-radius:999px;padding:6px 14px;font-weight:900;letter-spacing:.04em;margin-bottom:10px}
+.lunch-badge{display:inline-block;background:#dc2626;color:#fff;border-radius:999px;
+padding:7px 12px;font-weight:900;font-size:16px;animation:lunchPulse 1.2s infinite alternate}
+@keyframes lunchPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.lunch-title{font-size:34px;line-height:1.15;margin:12px 0 2px;color:#7c2d12;font-weight:900}
+.lunch-jp{font-size:25px;font-weight:900;color:#111;margin:2px 0 8px}
+.lunch-price{font-size:46px;font-weight:900;color:#dc2626;line-height:1;margin:8px 0}
+.lunch-contents{font-size:19px;font-weight:800;line-height:1.55;color:#292524}
+.lunch-curries{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.lunch-curries span{background:#fff;border:2px solid #d97706;border-radius:999px;padding:7px 12px;font-weight:800}
+.lunch-status{font-size:17px;font-weight:900;margin:12px 0;color:#166534}
+.lunch-card.closed .lunch-status{color:#57534e}
+.lunch-open-btn{width:100%;min-height:64px;border:0;border-radius:16px;background:#dc2626;color:#fff;
+font-size:21px;font-weight:900;cursor:pointer;padding:14px}
+.lunch-open-btn:disabled{background:#78716c;cursor:not-allowed}
+#lunch-modal{position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.62);
+display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#lunch-modal[hidden]{display:none!important}
+.lunch-sheet{background:#fff;width:100%;max-width:580px;max-height:94vh;overflow:auto;
+border-radius:22px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.lunch-sheet h3{font-size:25px;margin:0 0 4px;color:#7c2d12}
+.lunch-step{font-size:19px;font-weight:900;margin:18px 0 9px}
+.lunch-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lunch-grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lunch-grid5 .lunch-choice{font-size:14px;padding:8px 1px}
+.lunch-choice{min-width:0;overflow:hidden;min-height:60px;border:3px solid #d6d3d1;border-radius:15px;background:#fafaf9;
+font-size:17px;font-weight:900;cursor:pointer;padding:10px 6px;color:#111}
+.lunch-choice.sel{border-color:#dc2626;background:#fef2f2;box-shadow:0 0 0 2px #fecaca inset}
+.lunch-add{width:100%;min-height:66px;margin-top:20px;border:0;border-radius:16px;
+background:#16a34a;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.lunch-cancel{width:100%;min-height:52px;margin-top:10px;border:2px solid #d6d3d1;
+border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer}
+</style>
+</head>
   <body>
 <style>@keyframes madina-marquee{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}</style>
 <div id="notice-board" style="display:none;margin:14px auto;max-width:520px;background:radial-gradient(circle at 50% 30%,#2a2a2a,#111 70%);color:#fff;border:14px solid #6d1f1f;border-radius:6px;padding:22px 18px;font-family:Georgia,"Hiragino Mincho ProN",serif;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)">
@@ -850,6 +890,23 @@ input[type="date"],input[type="time"],select{color:#111!important;background:#ff
         </button>
       </div>
     </header>
+<section id="special-lunch-section" aria-label="Special Lunch Set">
+<div class="lunch-card" id="lunch-card">
+
+<div><span class="lunch-badge">⏰ TIME SALE 11:00–14:30</span></div>
+<div class="lunch-title">🍛 Special Lunch Set</div>
+<div class="lunch-jp">スペシャルランチセット</div>
+<div class="lunch-price">690円</div>
+<div class="lunch-contents">Nan 1pc + Salad + Choose 1 Curry<br>
+ナン1枚 ＋ サラダ ＋ カレー1つ選んでください</div>
+<div class="lunch-curries">
+<span>Chicken Curry チキン</span><span>Keema Curry キーマ</span>
+<span>Keema Palak キーマパラック</span><span>Dal Curry ダル</span>
+</div>
+<div class="lunch-status" id="lunch-status">11:00–14:30 JST</div>
+<button type="button" class="lunch-open-btn" id="lunch-open-btn" onclick="openLunchSet()">
+カレーを選んで注文する / Choose 1 Curry &amp; order</button>
+</div></section>
 
     <!-- ONLINE ORDER BANNER — directly under the hero, above the
          pickup-branch selector; tells visitors that ordering is done
@@ -928,7 +985,9 @@ input[type="date"],input[type="time"],select{color:#111!important;background:#ff
 <div style="text-align:center"><button type="button" onclick="changeQty('sunday-butter-chicken',1)" style="background:linear-gradient(180deg,#66bb6a 0%,#1a7f37 45%,#145c28 100%);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:14px;padding:14px 18px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(20,92,40,.45),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.4)">追加 / Add</button>
 <div style="margin-top:8px;font-size:18px;font-weight:800"><button type="button" onclick="changeQty('sunday-butter-chicken',-1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">−</button> <span id="qty-sunday-butter-chicken">0</span> <button type="button" onclick="changeQty('sunday-butter-chicken',1)" style="width:38px;height:38px;font-size:20px;border-radius:10px">＋</button></div></div></div>
 </section>
-    <section class="popular" id="popular-section" aria-label="人気・おすすめ / Popular & Recommended">
+    
+
+<section class="popular" id="popular-section" aria-label="人気・おすすめ / Popular & Recommended">
       <div class="popular-head">
         <h2>⭐ 人気・おすすめ</h2>
         <span class="en">POPULAR &amp; RECOMMENDED</span>
@@ -1702,7 +1761,19 @@ input[type="date"],input[type="time"],select{color:#111!important;background:#ff
       function yen(n){ return "¥" + n.toLocaleString("ja-JP"); }
       function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
       function byId(id){ return document.getElementById(id); }
-      function itemById(id){ for (var i=0;i<MENU.length;i++) if (MENU[i].id===id) return MENU[i]; return null; }
+      function itemById(id){
+var L={'special-lunch-chicken-curry':['Chicken Curry','チキンカレー'],
+'special-lunch-keema-curry':['Keema Curry','キーマカレー'],
+'special-lunch-keema-palak':['Keema Palak','キーマパラック'],
+'special-lunch-dal-curry':['Dal Curry','ダルカレー']};
+if(L[id])return{id:id,cat:'lunch',
+en:'Special Lunch Set ('+L[id][0]+')',
+jp:'スペシャルランチセット（'+L[id][1]+'）',
+descEn:'Nan 1pc + Salad + '+L[id][0],
+descJp:'ナン1枚＋サラダ＋'+L[id][1],
+price:690,img:'',tags:['lunch']};
+for(var i=0;i<MENU.length;i++)
+if(MENU[i].id===id)return MENU[i];return null;}
 
       /* ---------- order channel (WhatsApp / LINE / Email) ---------- */
       function setChannel(ch){
@@ -2190,6 +2261,10 @@ input[type="date"],input[type="time"],select{color:#111!important;background:#ff
         if (seg && seg.focus) { try { seg.focus({ preventScroll: true }); } catch (e) {} }
       }
       function changeQty(id, delta){
+if(delta>0&&String(id).indexOf('special-lunch-')===0
+&&typeof lunchSetOpen==='function'&&!lunchSetOpen()){
+alert('ランチ時間外です（11:00–14:30） Closed for lunch');return;}
+
         if (delta > 0 && String(id).indexOf("friday-") === 0){
           var _n = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
           var _m = _n.getHours()*60 + _n.getMinutes();
@@ -3453,5 +3528,94 @@ renderChips();
   inp.addEventListener('focus',showSuggest);
   document.addEventListener('click',function(e){ if(!box.contains(e.target)&&e.target!==inp) hide(); });
 })();
-</script></body>
+</script>
+<div id="lunch-modal" hidden role="dialog" aria-modal="true" onclick="if(event.target===this)closeLunchSet()">
+<div class="lunch-sheet">
+<h3>🍛 Special Lunch Set ¥690</h3>
+<div>スペシャルランチセット 690円<br>Nan 1pc + Salad / ナン1枚＋サラダ</div>
+<div class="lunch-step">1) カレー1つ選んでください / Choose 1 Curry</div>
+<div class="lunch-grid2">
+<button type="button" class="lunch-choice sel" data-lunch-curry="special-lunch-chicken-curry"
+ onclick="pickLunchCurry('special-lunch-chicken-curry')">Chicken Curry<br>チキンカレー</button>
+<button type="button" class="lunch-choice" data-lunch-curry="special-lunch-keema-curry"
+ onclick="pickLunchCurry('special-lunch-keema-curry')">Keema Curry<br>キーマカレー</button>
+<button type="button" class="lunch-choice" data-lunch-curry="special-lunch-keema-palak"
+ onclick="pickLunchCurry('special-lunch-keema-palak')">Keema Palak<br>キーマパラック</button>
+<button type="button" class="lunch-choice" data-lunch-curry="special-lunch-dal-curry"
+ onclick="pickLunchCurry('special-lunch-dal-curry')">Dal Curry<br>ダルカレー</button>
+</div>
+<div class="lunch-step">2) 辛さ / Spice level</div>
+<div class="lunch-grid5">
+<button type="button" class="lunch-choice" data-lunch-spice="1" onclick="pickLunchSpice(1)">1<br>🌶</button>
+<button type="button" class="lunch-choice sel" data-lunch-spice="2" onclick="pickLunchSpice(2)">2<br>🌶🌶</button>
+<button type="button" class="lunch-choice" data-lunch-spice="3" onclick="pickLunchSpice(3)">3<br>🌶🌶🌶</button>
+<button type="button" class="lunch-choice" data-lunch-spice="4" onclick="pickLunchSpice(4)">4<br>🌶🌶🌶🌶</button>
+<button type="button" class="lunch-choice" data-lunch-spice="5" onclick="pickLunchSpice(5)">5<br>🌶🌶🌶🌶🌶</button>
+</div>
+<div class="lunch-step">3) 店内 / テイクアウト<br>Eat-in / Takeout</div>
+<div class="lunch-grid2">
+<button type="button" class="lunch-choice sel" data-lunch-mode="eat" onclick="pickLunchMode('eat')">🍽 店内<br>Eat-in</button>
+<button type="button" class="lunch-choice" data-lunch-mode="take" onclick="pickLunchMode('take')">🛍 テイクアウト<br>Takeout</button>
+</div>
+<button type="button" class="lunch-add" onclick="addLunchSet()">カートに入れる ¥690<br>Add to cart</button>
+<button type="button" class="lunch-cancel" onclick="closeLunchSet()">戻る / Back</button>
+</div></div>
+
+<script id="lunch-set-script">
+var lunchCurry='special-lunch-chicken-curry';
+var lunchSpice=2;var lunchMode='eat';
+function lunchSetOpenAt(mins){return mins>=660&&mins<870;}
+function lunchSetOpen(){
+var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+return lunchSetOpenAt(n.getHours()*60+n.getMinutes());}
+function lunchSyncChoices(){
+document.querySelectorAll('[data-lunch-curry]').forEach(function(b){
+var on=b.getAttribute('data-lunch-curry')===lunchCurry;
+b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);});
+document.querySelectorAll('[data-lunch-spice]').forEach(function(b){
+var on=Number(b.getAttribute('data-lunch-spice'))===lunchSpice;
+b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);});
+document.querySelectorAll('[data-lunch-mode]').forEach(function(b){
+var on=b.getAttribute('data-lunch-mode')===lunchMode;
+b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);});}
+function updateLunchSet(){
+var open=lunchSetOpen();
+var card=document.getElementById('lunch-card');
+var st=document.getElementById('lunch-status');
+var btn=document.getElementById('lunch-open-btn');
+if(card)card.classList.toggle('closed',!open);
+if(st)st.textContent=open?
+'● ランチタイム中 11:00–14:30 注文できます / Lunch time — order now':
+'ランチ時間外です（11:00–14:30）/ Closed for lunch — 11:00–14:30 JST';
+if(btn){btn.disabled=!open;btn.textContent=open?
+'カレーを選んで注文する / Choose 1 Curry & order':
+'ランチ時間外 / Closed for lunch (11:00–14:30)';}
+if(!open)closeLunchSet();return open;}
+function openLunchSet(){
+if(!updateLunchSet()){alert('ランチ時間外です（11:00–14:30）\nClosed for lunch — 11:00–14:30 JST');return;}
+lunchSyncChoices();
+document.getElementById('lunch-modal').hidden=false;}
+function closeLunchSet(){
+var m=document.getElementById('lunch-modal');if(m)m.hidden=true;}
+function pickLunchCurry(id){lunchCurry=id;lunchSyncChoices();}
+function pickLunchSpice(n){lunchSpice=n;lunchSyncChoices();}
+function pickLunchMode(m){lunchMode=m;lunchSyncChoices();}
+function addLunchSet(){
+if(!updateLunchSet()){alert('ランチ時間外です（11:00–14:30）\nClosed for lunch');return;}
+if(typeof branch!=='undefined'&&!branch){
+closeLunchSet();if(typeof requireBranch==='function')requireBranch();return;}
+var key=lunchCurry+'@'+lunchSpice;
+cart[key]=(cart[key]||0)+1;
+if(typeof lineEat!=='undefined'){
+lineEat[key]=lunchMode==='eat'?
+Math.min(cart[key],(lineEat[key]||0)+1):
+Math.min(cart[key],lineEat[key]||0);}
+closeLunchSet();
+if(typeof syncCartBar==='function')syncCartBar();
+if(typeof openCart==='function')openCart();}
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape')closeLunchSet();});
+updateLunchSet();setInterval(updateLunchSet,30000);
+</script>
+</body>
 </html>
