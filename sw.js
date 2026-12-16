@@ -4,7 +4,7 @@
 // home-screen icon after the move from Netlify).
 // Strategy: network-first for the page itself so the menu is never stale;
 // cache-first for icons/manifest. Orders go through WhatsApp/LINE (external), untouched.
-const CACHE = 'madina-menu-v2';
+const CACHE = 'madina-menu-v3';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
