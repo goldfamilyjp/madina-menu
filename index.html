@@ -2384,11 +2384,12 @@ alert('ランチ時間外です（11:00–14:30） Closed for lunch');return;}
       }
 
       /* ---------- pickup fields ---------- */
-      function pickupFields(){
+      function pickupDateStr(){ var dEl=byId("pickup-date"); var off=dEl?parseInt(dEl.value,10):NaN; var d=new Date(); if(!isNaN(off)) d.setDate(d.getDate()+off); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function pickupFields(){
         var nameEl = byId("pickup-name"), timeEl = byId("pickup-time"), noteEl = byId("order-note");
         return {
           name: nameEl ? nameEl.value.trim() : "",
-          time: timeEl ? timeEl.value.trim() : "",
+          date: pickupDateStr(), time: (timeEl && timeEl.value.trim() ? pickupDateStr() + " " + timeEl.value.trim() : ""),
           note: noteEl ? noteEl.value.trim() : ""
         };
       }
@@ -2444,7 +2445,7 @@ alert('ランチ時間外です（11:00–14:30） Closed for lunch');return;}
           return { jp: m.jp, en: m.en, unit: m.price, qty: cart[key], amt: m.price * cart[key], spice: p.spice, eat: eatQty(key), take: cart[key] - eatQty(key) };
         });
         lastTicket = {
-          no: num, branchName: d.name, branchEn: d.en, pickupName: pk.name, pickupTime: pk.time, note: pk.note, channel: orderChannel, mode: derivedMode(), people: eatInPeople,
+          no: num, branchName: d.name, branchEn: d.en, pickupName: pk.name, pickupTime: pk.time, pickupDate: pk.date || "", pickupDateTime: pk.time, note: pk.note, channel: orderChannel, mode: derivedMode(), people: eatInPeople,
           lines: lines, subtotal: cartTotal(), discount: couponDiscount(), coupon: couponDiscount() > 0 ? appliedCoupon : "", total: payableTotal(),
           time: now.toLocaleString("ja-JP", { year:"numeric", month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit" })
         };
