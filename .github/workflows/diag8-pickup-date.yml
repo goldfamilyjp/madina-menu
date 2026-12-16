@@ -1,0 +1,26 @@
+name: diag8-pickup-date
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/diag8-pickup-date.yml']
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Call sites and cleanup
+        run: |
+          python3 - <<'PY'
+          s=open('index.html',encoding='utf-8').read()
+          for i,l in enumerate(s.splitlines()):
+              if any(k in l for k in ['saveRestaurantOrderToSheet','logOrderAttempt','order_attempt','sendOrderVia','confirmSend','showSendWarning']) and len(l)<2000:
+                  print(i+1,l.strip()[:650])
+          PY
+          rm -f .github/workflows/diag7-pickup-date.yml .github/workflows/diag8-pickup-date.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Cleanup diag workflows" || echo nothing
+          git push
