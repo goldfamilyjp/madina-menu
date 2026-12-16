@@ -2552,7 +2552,7 @@ alert('ランチ時間外です（11:00–14:30） Closed for lunch');return;}
         var sendUrl = isMail
           ? "mailto:goldfamilyjp@yahoo.com?subject=" + encodeURIComponent("Madina Restaurant Order — " + t.no) + "&body=" + encodeURIComponent(lastOrderText)
           : isLine
-          ? "https://line.me/R/share?text=" + encodeURIComponent(lastOrderText)
+          ? "https://line.me/R/oaMessage/@dij0963m/?" + encodeURIComponent(lastOrderText)
           : "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastOrderText);
         byId("ticket-send").href = sendUrl;
         /* One tap on "Confirm Order" does everything: the confirmation
@@ -3187,7 +3187,7 @@ params.set("entry.1376764568", "なし");
 fetch("https://docs.google.com/forms/d/e/1FAIpQLSenr_nuMWAbwOuqgvo5NujCPK9B9zBwra7dA8PjzedssF05mw/formResponse",
 { method: "POST", mode: "no-cors", body: params}).catch(function(){});
 } catch (e) {}
-if (channel === "line"){ window.open("https://line.me/R/share?text=" + encodeURIComponent(r.waText), "_blank"); } else {
+if (channel === "line"){ window.open("https://line.me/R/oaMessage/@dij0963m/?" + encodeURIComponent(r.waText), "_blank"); } else {
 window.open("https://wa.me/819065842039?text=" + encodeURIComponent(r.waText), "_blank");
 }
 closeReservation();
