@@ -770,6 +770,25 @@
         @keyframes up{from{transform:translateY(16px);opacity:.4}to{transform:none;opacity:1}}
       }
     h1,h2,h3,button,.q-jp,.q-en{word-break:keep-all;overflow-wrap:normal}
+/* Special Lunch Set: inline curry/spice/mode on deep-green card (existing menu colors) */
+.pop-card.lunch-pop-card{grid-column:1/-1;display:block!important;background:#064d29!important;color:#fff!important;border:2px solid #c9a24b!important;border-radius:18px;padding:0!important;overflow:hidden}
+.pop-card.lunch-pop-card .pop-photo{width:100%!important;height:190px!important;max-height:190px;aspect-ratio:auto!important}
+.pop-card.lunch-pop-card .pop-photo img{width:100%!important;height:190px!important;aspect-ratio:auto!important;object-fit:cover!important;display:block}
+.lunch-pop-card .pop-body{padding:16px!important}
+.lunch-pop-card .pop-en{color:#fff!important;font-size:24px!important}
+.lunch-pop-card .pop-jp{color:#c9a24b!important}
+.lunch-pop-card .lunch-pop-desc,.lunch-pop-card .lunch-pop-status{color:#eafaf1!important}
+.lunch-pop-card .lunch-pop-curries{display:none!important}
+.lunch-inline{margin:6px 0 4px}
+.lunch-inline-label{color:#c9a24b;font-size:16px;font-weight:800;margin:14px 0 8px}
+.lunch-inline-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lunch-inline-spice{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lunch-inline-btn{min-height:58px;padding:10px 6px;border:2px solid #c9a24b;border-radius:14px;background:#fff;color:#064d29;font-size:16px;font-weight:800;line-height:1.35;cursor:pointer}
+.lunch-inline-btn.sel{background:#c9a24b;color:#064d29;border-color:#fff}
+.lunch-inline-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lunch-pop-card .pop-price,.pop-card.lunch-pop-card .dish-foot .price{color:#c9a24b!important;font-size:26px!important}
+.lunch-pop-card .add-btn{background:#0a7a42!important;color:#fff!important;border:2px solid #c9a24b!important;min-height:58px;padding:12px 30px!important;font-size:18px!important;font-weight:800;border-radius:999px;cursor:pointer}
+.lunch-pop-card .add-btn:disabled{opacity:.55;cursor:not-allowed}
 </style>
   <style>/*hideoffers*/#notice-board{display:none!important}.ticker,.marquee-wrap,#ticker{display:none!important}</style>
 <style>/*noofferflash*/#notice-board,#cat-timesale,.madina-tag,.sale-tag{display:none!important}</style><style id="pop-border-fix">.pop-card{border:2px solid #0a7a42!important;border-radius:16px!important;box-shadow:0 3px 10px rgba(10,122,66,.18)!important;margin-bottom:14px!important;background:#fff!important}</style><style id="askme-style-fix">
@@ -1515,12 +1534,12 @@ return '<article class="pop-card lunch-pop-card" id="special-lunch-section" aria
 +'<div class="pop-en">Special Lunch Set</div>'
 +'<div class="pop-jp">スペシャルランチセット</div>'
 +'<div class="lunch-pop-desc">Nan 1pc + Salad + Choose 1 Curry<br>ナン1枚 + サラダ + カレー1つ選んでください</div>'
-+'<div class="lunch-curries lunch-pop-curries">'
++'<div class="lunch-curries lunch-pop-curries" aria-hidden="true">'
 +'<span>Chicken Curry チキン</span><span>Keema Curry キーマ</span>'
 +'<span>Keema Palak キーマパラック</span><span>Dal Curry ダル</span></div>'
-+'<div class="lunch-status lunch-pop-status" id="lunch-status">11:00-14:30 JST</div>'
++'<div class="lunch-inline"><div class="lunch-inline-label">1. カレーを選ぶ / Choose curry</div><div class="lunch-inline-grid" role="group" aria-label="Choose curry"><button type="button" class="lunch-inline-btn sel" data-lunch-curry="special-lunch-chicken-curry" aria-pressed="true" onclick="pickLunchCurry(this.dataset.lunchCurry)">Chicken Curry<br>チキンカレー</button><button type="button" class="lunch-inline-btn" data-lunch-curry="special-lunch-keema-curry" aria-pressed="false" onclick="pickLunchCurry(this.dataset.lunchCurry)">Keema Curry<br>キーマカレー</button><button type="button" class="lunch-inline-btn" data-lunch-curry="special-lunch-keema-palak" aria-pressed="false" onclick="pickLunchCurry(this.dataset.lunchCurry)">Keema Palak<br>キーマパラック</button><button type="button" class="lunch-inline-btn" data-lunch-curry="special-lunch-dal-curry" aria-pressed="false" onclick="pickLunchCurry(this.dataset.lunchCurry)">Dal Curry<br>ダルカレー</button></div><div class="lunch-inline-label">2. 辛さ / Spice level</div><div class="lunch-inline-spice" role="group" aria-label="Spice level"><button type="button" class="lunch-inline-btn" data-lunch-spice="1" aria-pressed="false" aria-label="Spice 1" onclick="pickLunchSpice(Number(this.dataset.lunchSpice))">🌶️ 1</button><button type="button" class="lunch-inline-btn sel" data-lunch-spice="2" aria-pressed="true" aria-label="Spice 2" onclick="pickLunchSpice(Number(this.dataset.lunchSpice))">🌶️ 2</button><button type="button" class="lunch-inline-btn" data-lunch-spice="3" aria-pressed="false" aria-label="Spice 3" onclick="pickLunchSpice(Number(this.dataset.lunchSpice))">🌶️ 3</button><button type="button" class="lunch-inline-btn" data-lunch-spice="4" aria-pressed="false" aria-label="Spice 4" onclick="pickLunchSpice(Number(this.dataset.lunchSpice))">🌶️ 4</button><button type="button" class="lunch-inline-btn" data-lunch-spice="5" aria-pressed="false" aria-label="Spice 5" onclick="pickLunchSpice(Number(this.dataset.lunchSpice))">🌶️ 5</button></div><div class="lunch-inline-label">3. 店内 / テイクアウト</div><div class="lunch-inline-grid" role="group" aria-label="Eat in or takeout"><button type="button" class="lunch-inline-btn sel" data-lunch-mode="eat" aria-pressed="true" onclick="pickLunchMode(this.dataset.lunchMode)">店内で食べる<br>Eat-in</button><button type="button" class="lunch-inline-btn" data-lunch-mode="take" aria-pressed="false" onclick="pickLunchMode(this.dataset.lunchMode)">テイクアウト<br>Takeout</button></div></div><div class="lunch-status lunch-pop-status" id="lunch-status">11:00-14:30 JST</div>'
 +'<div class="dish-foot pop-foot"><span class="price">690円 <small>税込</small></span>'
-+'<button class="add-btn" id="lunch-open-btn" onclick="openLunchSet()">追加 / Add</button>'
++'<button class="add-btn" id="lunch-open-btn" onclick="addLunchSet()">追加 / Add</button>'
 +'</div></div></article>';
 }
 function renderPopular(){
