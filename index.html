@@ -801,6 +801,10 @@
 </style><style id="spice-selected-bg-fix">
 .sp-mini button[aria-checked="true"]{background:#c62828!important;color:#fff!important;border-color:#8e1414!important;box-shadow:0 2px 8px rgba(198,40,40,.45)!important}
 .sp-mini button[aria-checked="true"] .sp-num{color:#fff!important}
+</style><style id="checkout-colors-fix">
+input[type="date"],input[type="time"],select{color:#111!important;background:#fff!important;color-scheme:light!important;font-weight:700!important}
+.cart-item,.cart-line,.checkout-item{color:#111!important}
+.cart-item .jp,.cart-line .jp,.item-jp,.dish-jp{color:#333!important}
 </style></head>
   <body>
 <style>@keyframes madina-marquee{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}</style>
@@ -1107,7 +1111,7 @@
           
           
           <div class="field" style="border:3px solid #d4a017;background:#fffdf3;border-radius:16px;padding:14px">
-            <label for="pickup-time" id="pickup-time-label" style="font-size:20px;font-weight:900;color:#064d29">⏰ 受け取り時間 <span style="background:#c0392b;color:#fff;border-radius:8px;padding:2px 8px;font-size:14px">必須</span><span class="bi-en">Pickup Time — Required</span></label>
+            <label for="pickup-time" id="pickup-time-label" style="font-size:20px;font-weight:900;color:#064d29">⏰ 受け取り時間 Pickup Time <span style="background:#c0392b;color:#fff;border-radius:8px;padding:2px 8px;font-size:14px">必須</span><span class="bi-en">Pickup Time — Required</span></label>
             <div style="display:flex;gap:8px"><select id="pickup-date" style="flex:1;font-size:19px;font-weight:800;padding:14px;border:3px solid #d4a017;border-radius:12px;background:#fff8e1"></select><select id="pickup-time" style="flex:1;font-size:22px;font-weight:900;padding:14px;border:3px solid #d4a017;border-radius:12px;background:#fff8e1;color:#064d29"></select></div>
           <div class="field">
             <label>ご利用方法<span class="bi-en">Takeout or Eat-in</span></label>
@@ -1126,7 +1130,7 @@
             <p class="hint" id="eatin-hint" style="display:none">ご来店時間に合わせてお作りします。ナンはご来店後に焼きたてをお出しします。<br>We prepare for your arrival time; naan is baked fresh after you arrive.</p>
           </div>
             <div class="pickup-range-note" id="pickup-range-note" role="note"></div>
-            <p class="hint" id="pickup-time-hint">店舗と曜日によって受け取り時間が変わります。30分ごとに選べます。<br>Pickup hours depend on the branch and the day of the week. Slots are every 30 minutes.</p>
+            <p class="hint" id="pickup-time-hint">店舗と曜日によって受け取り時間 Pickup Timeが変わります。30分ごとに選べます。<br>Pickup hours depend on the branch and the day of the week. Slots are every 30 minutes.</p>
           </div>
           <div class="field">
             <label for="order-note">ご要望・メッセージ（任意）<span class="bi-en">Message / Requests (optional)</span></label>
@@ -1824,7 +1828,7 @@
         }).then(function(res){
           if (!res || res.ok !== true) throw new Error("mail not confirmed");
           setBox("✓ メールで送信しました", "YOUR ORDER WAS EMAILED TO THE SHOP",
-            "店舗に注文メールが届きました。店舗から電話またはメールで確認の連絡が入ります。受け取り時間にご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br>The shop has your order and will confirm by phone or email. Come at your pickup time and give your order number at the counter. Payment is at the shop.");
+            "店舗に注文メールが届きました。店舗から電話またはメールで確認の連絡が入ります。受け取り時間 Pickup Timeにご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br>The shop has your order and will confirm by phone or email. Come at your pickup time and give your order number at the counter. Payment is at the shop.");
         }).catch(function(){
           setBox("メール送信に失敗しました", "THE EMAIL COULD NOT BE SENT", failBody);
         });
@@ -2318,7 +2322,7 @@
         }
         buildPickupSlots(); /* drop any slot that is now less than 30 min away */
         if (!pickupFields().time){
-          alert("受け取り時間をお選びください。\nPlease select a pickup time.");
+          alert("受け取り時間 Pickup Timeをお選びください。\nPlease select a pickup time.");
           var tEl0 = byId("pickup-time"); if (tEl0 && tEl0.focus) tEl0.focus();
           return;
         }
@@ -2401,8 +2405,8 @@
         html += isMail
           ? '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">メールで送信中…</div><div class="ws-en">SENDING YOUR ORDER BY EMAIL…</div>送信が完了すると、ここに結果が表示されます。そのままお待ちください。<br>Please wait a moment — the result will appear here.</div>'
           : isLine
-          ? '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">✓ LINEが開きました（注文内容入力済み）</div><div class="ws-en">LINE IS OPEN — ORDER TEXT FILLED IN</div>Madinaのトークを選んで<strong>「送信」</strong>を押すと、注文が店舗に届きます。受け取り時間にご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br>Choose the Madina chat and press <strong>Send</strong> — the shop receives your order. Come at your pickup time and give your order number at the counter. Payment is at the shop.</div>'
-          : '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">✓ WhatsAppで注文内容が開きました</div><div class="ws-en">YOUR ORDER IS OPEN IN WHATSAPP</div>WhatsAppで<strong>「送信」</strong>を押すと、注文が店舗に届きます。受け取り時間にご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br>Press <strong>Send</strong> in WhatsApp and the shop receives your order. Come at your pickup time and give your order number at the counter. Payment is at the shop.</div>';
+          ? '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">✓ LINEが開きました（注文内容入力済み）</div><div class="ws-en">LINE IS OPEN — ORDER TEXT FILLED IN</div>Madinaのトークを選んで<strong>「送信」</strong>を押すと、注文が店舗に届きます。受け取り時間 Pickup Timeにご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br>Choose the Madina chat and press <strong>Send</strong> — the shop receives your order. Come at your pickup time and give your order number at the counter. Payment is at the shop.</div>'
+          : '<div class="wa-sent" id="wa-sent" role="status"><div class="ws">✓ WhatsAppで注文内容が開きました</div><div class="ws-en">YOUR ORDER IS OPEN IN WHATSAPP</div>WhatsAppで<strong>「送信」</strong>を押すと、注文が店舗に届きます。受け取り時間 Pickup Timeにご来店のうえ、カウンターで注文番号をお伝えください。お支払いは店頭にてお願いいたします。<br>Press <strong>Send</strong> in WhatsApp and the shop receives your order. Come at your pickup time and give your order number at the counter. Payment is at the shop.</div>';
         html += isMail
           ? '<p class="confirm-note" id="confirm-note">自動送信の結果は、上の緑の欄に表示されます。<br>The result of the automatic email appears in the green box above.</p>'
           : '<p class="confirm-note" id="confirm-note">' + appName + 'が自動で開かなかった場合は、注文票の上部にある大きなボタンから開いてください。<br>If ' + appName + ' did not open automatically, use the big button at the TOP of this ticket.</p>';
@@ -2568,9 +2572,9 @@
         catch (e) { var nl = new Date(); nowMins = nl.getHours() * 60 + nl.getMinutes(); }
         var effStart = _off>0?range.start:Math.max(range.start, Math.ceil((nowMins + 30) / 30) * 30);
         var startLabel = fmtMins(effStart), endLabel = fmtMins(range.end);
-        var html = '<option value="">受け取り時間をお選びください / Please select a pickup time</option>';
+        var html = '<option value="">受け取り時間 Pickup Timeをお選びください / Please select a pickup time</option>';
         if (effStart > range.end){
-          html = '<option value="">本日の受け取り時間は終了しました / No pickup times left today</option>';
+          html = '<option value="">本日の受け取り時間 Pickup Timeは終了しました / No pickup times left today</option>';
         }
         for (var mins = effStart; mins <= range.end; mins += 30){
           var label = fmtMins(mins);
@@ -2590,7 +2594,7 @@
         var note = byId("pickup-range-note");
         if (note){
           note.innerHTML =
-            "本日（" + WEEKDAY_JP[day] + "）・" + d.name + "の受け取り時間は <span class=\"pr-time\">" + startLabel + "〜" + endLabel + "</span> です"
+            "本日（" + WEEKDAY_JP[day] + "）・" + d.name + "の受け取り時間 Pickup Timeは <span class=\"pr-time\">" + startLabel + "〜" + endLabel + "</span> です"
             + "<span class=\"pr-en\">Today (" + WEEKDAY_EN[day] + ") at " + d.en + ", pickup is <span class=\"pr-time-en\">" + startLabel + "–" + endLabel + "</span></span>";
         }
         var hint = byId("pickup-time-hint");
@@ -2600,7 +2604,7 @@
             + "Choose a pickup time between " + startLabel + " and " + endLabel + " (every 30 minutes).";
         }
         if (effStart > range.end){
-          if (note) note.innerHTML = "本日の受け取り時間は終了しました。<span class=\"pr-en\">No pickup times left today.</span>";
+          if (note) note.innerHTML = "本日の受け取り時間 Pickup Timeは終了しました。<span class=\"pr-en\">No pickup times left today.</span>";
           if (hint) hint.innerHTML = "本日のオンライン受け取りは終了しました。ご来店・お電話でご注文ください。<br>Online pickup has ended for today \u2014 please visit or call the shop.";
         }
       }
@@ -2842,7 +2846,7 @@
 (function(){
 "use strict";
 var VA_ITEMS = window.VA_ITEMS = [["Classic Lunch","クラシックランチ",790],["Business Lunch","ビジネスランチ",990],["Masala Lunch","マサラランチ",1290],["Indo Lunch","インドランチ",1190],["A Set","Aセット",1290],["Premium Curry Set","プレミアムカレーセット",1490],["Premium Biryani Set","プレミアムビリヤニセット",1390],["Madina Special Biryani Set","マディナスペシャルビリヤニセット",1590],["Korai Mutton","コライムトン",1390],["Mutton Rendang","マトンレンダン",1390],["Dal Mutton","ダルムトン",1290],["Mutton Curry","マトンカレー",1190],["Mutton Masala","マトンマサラ",1390],["Nihari Mutton","ニハリムトン",1390],["Beef Curry","ビーフカレー",1190],["Beef Rendang","ビーフレンダン",1490],["Beef Masala","ビーフマサラ",1490],["Beef Kala Bhuna","ビーフ・カラブナ",1490],["Dal Curry","ダルカレー",790],["Paneer Butter Masala","パニールバターマサラ",1090],["Paneer Tikka Masala","パニールティッカマサラ",1390],["Chilli Paneer","チリパニール",1390],["Korai Paneer","コーライパニール",1290],["Mixed Vegetable Masala","ミックス野菜マサラ",1090],["Palak Paneer","パラクパニール",1290],["Butter Chicken","バターチキン",1090],["Palak Chicken","パラクチキン",1090],["Keema Curry","キーマカレー",1090],["Chicken Curry","チキンカレー",1090],["Chicken Tikka Masala","チキンティッカマサラ",1290],["Chicken Dal Mix","チキンダルミックス",1190],["Chicken Masala","チキンマサラ",1290],["Aloo Keema","アルキーマ",1190],["Keema Palak","キーマパラク",1190],["Korai Chicken","コライチキン",1290],["Kids Curry Set","キッズカレーセット",990],["Ayam Pedas","アヤムペダス",1090],["Ayam Bakar","アヤムバカール",1390],["Ayam Goreng","アヤムゴレン",1390],["Ayam Nashigoreng","アヤムナシゴレン",1290],["Nashigoreng Rendang","ナシゴレンレンダン",1390],["Chicken Fried Rice","チキンフライドライス",1190],["Bebek Pedas","ベベックペダス",1290],["Kambing Rendang","カンビンレンダン",1390],["Plain Rice","ライス",300],["Basmati Rice","バスマティライス",550],["Ghee Rice","ギーライス",690],["Chicken Biryani","チキンビリヤニ",1090],["Mutton Biryani","マトンビリヤニ",1190],["Beef Biryani","ビーフビリヤニ",1290],["Mutton Kacchi Biryani","マトンカッチビリヤニ",1490],["Tandoori Chicken Biryani Rice","タンドリーチキンビリヤニライス",1090],["Tandoori Chicken with Plain Rice","タンドリーチキン・プレーンライス",1090],["Chicken Tikka with Plain Rice","チキンティッカ・プレーンライス",1190],["Ikan Goreng","イカンゴレン",1390],["Ikan Bakar Rica","イカンバカルリカ",1490],["Plain Nan","プレーンナン",250],["Cheese Nan","チーズナン",690],["Garlic Nan","ガーリックナン",350],["Chocolate Nan","チョコナン",690],["Parata","パラタ",250],["Aloo Parata","アルパラタ",550],["Tandoori Roti","タンドリーロティ",200],["Chapati","チャパティ",200],["Chicken Kuttu Parata","チキンコトゥパラタ",1190],["Mutton Kuttu Parata","マトンコトゥパラタ",1290],["Beef Kuttu Parata","ビーフコトゥパラタ",1390],["Egg Kuttu Parata","エッグコトゥパラタ",1090],["Chicken Tikka Pizza","チキンティッカピザ",1190],["Shawarma / Chicken Parata Roll","シャワルマ／チキンパラタロール",690],["Plain Salad","プレーンサラダ",290],["Raita","ライタ",390],["Tandoori Chicken","タンドリーチキン",550],["Chicken Tikka","チキンティッカ",690],["Sheek Kebab","シークケバブ",690],["Garlic Chicken Kebab","ガーリックチキンケバブ",790],["Lemon Juice","レモンジュース",300],["Mango Juice","マンゴージュース",350],["Cola","コーラ",250],["Cider","サイダー",250],["Plain Lassi","プレーンラッシー",390],["Mango Lassi","マンゴーラッシー",450],["Mango Milk Shake","マンゴーミルクシェイク",490],["Badam Milk Shake","バダムミルクシェイク",550],["Plain Tea","プレーンティー",200],["Milk Tea","ミルクティー",250],["Black Coffee","ブラックコーヒー",250]];
-var VA_FAQ = {"hours":{"en":"We are open every day, from 10:30 in the morning to 10:00 at night, at both the Anjo and Toyota branches.","ja":"営業時間は毎日、午前十時半から夜十時までです。","id":"Kami buka setiap hari, dari jam sepuluh tiga puluh pagi sampai jam sepuluh malam.","bn":"আমরা প্রতিদিন সকাল সাড়ে দশটা থেকে রাত দশটা পর্যন্ত খোলা থাকি — আনজো আর টয়োটা, দুই শাখাতেই।"},"lunch":{"en":"Lunch is served from 11:00 to 2:30. Classic Lunch is 790 yen, Business Lunch 990 yen, Masala Lunch 1,290 yen, and Indo Lunch 1,190 yen.","ja":"ランチは十一時から二時半までです。クラシックランチは七百九十円、ビジネスランチは九百九十円、マサラランチは千二百九十円、インドランチは千百九十円です。","id":"Makan siang tersedia dari jam sebelas sampai jam dua tiga puluh.","bn":"লাঞ্চ চলে সকাল এগারোটা থেকে দুপুর আড়াইটা পর্যন্ত। ক্লাসিক লাঞ্চ ৭৯০ ইয়েন, বিজনেস লাঞ্চ ৯৯০ ইয়েন, মাসালা লাঞ্চ ১,২৯০ ইয়েন, আর ইন্দো লাঞ্চ ১,১৯০ ইয়েন।"},"halal":{"en":"Yes, all of our food is halal.","ja":"はい、当店の料理はすべてハラールです。","id":"Ya, semua makanan kami halal.","bn":"জি, আমাদের সব খাবারই হালাল।"},"order":{"en":"To order, choose your branch and a pickup time on this menu site, then confirm your order by WhatsApp or LINE.","ja":"ご注文は、このメニューサイトで店舗と受け取り時間を選んで、WhatsAppかLINEで確定してください。","id":"Untuk memesan, pilih cabang dan waktu pengambilan di situs menu ini, lalu konfirmasi lewat WhatsApp atau LINE.","bn":"অর্ডার করতে এই মেনু সাইটে শাখা আর খাবার নেওয়ার সময় বেছে নিন, তারপর WhatsApp বা LINE-এ অর্ডার নিশ্চিত করুন।"},"group":{"en":"For groups, the Anjo branch can take up to 40 people, and the Toyota branch 20 to 25 people.","ja":"団体様は、安城店は四十名様まで、豊田店は二十名様から二十五名様まで大丈夫です。","id":"Untuk rombongan, cabang Anjo bisa sampai 40 orang, dan cabang Toyota 20 sampai 25 orang.","bn":"গ্রুপের জন্য আনজো শাখায় সর্বোচ্চ ৪০ জন, আর টয়োটা শাখায় ২০ থেকে ২৫ জন বসতে পারবেন।"},"contact":{"en":"You can call the Anjo branch at 0566-98-9995, or the Toyota branch at 0565-41-5616.","ja":"お電話は、安城店が0566-98-9995、豊田店が0565-41-5616です。","id":"Anda bisa menelepon cabang Anjo di 0566-98-9995, atau cabang Toyota di 0565-41-5616.","bn":"আনজো শাখায় ফোন করুন ০৫৬৬-৯৮-৯৯৯৫ নম্বরে, আর টয়োটা শাখায় ০৫৬৫-৪১-৫৬১৬ নম্বরে।"},"address-anjo":{"en":"Our Anjo branch is at 1-11-13 Imaike-cho, Anjo City, Aichi. Phone 0566-98-9995.","ja":"安城店は、愛知県安城市今池町一丁目十一番十三号です。","id":"Cabang Anjo kami ada di 1-11-13 Imaike-cho, Kota Anjo, Aichi.","bn":"আমাদের আনজো শাখা আইচি জেলার আনজো শহরে, ইমাইকে-চো ১-১১-১৩। ফোন নম্বর ০৫৬৬-৯৮-৯৯৯৫।"},"address-toyota":{"en":"Our Toyota branch is at 1-1-1 Hirokute-cho, Toyota City, Aichi. Phone 0565-41-5616.","ja":"豊田店は、愛知県豊田市広久手町一丁目一番一号です。","id":"Cabang Toyota kami ada di 1-1-1 Hirokute-cho, Kota Toyota, Aichi.","bn":"আমাদের টয়োটা শাখা আইচি জেলার টয়োটা শহরে, হিরোকুতে-চো ১-১-১। ফোন নম্বর ০৫৬৫-৪১-৫৬১৬।"},"booking":{"en": "For a booking or any question, please call or message our mobile: 090-6584-2039. Once again: 090-6584-2039. WhatsApp is also OK.", "ja": "ご予約・お問い合わせは、携帯電話 090-6584-2039 までお電話・メッセージください。もう一度、090-6584-2039 です。WhatsAppも大丈夫です。", "id": "Untuk reservasi atau pertanyaan, silakan telepon atau kirim pesan ke nomor HP kami: 090-6584-2039. Sekali lagi: 090-6584-2039. WhatsApp juga bisa.", "bn": "বুকিং বা যেকোনো প্রয়োজনে আমাদের মোবাইলে ফোন বা মেসেজ করুন: ০৯০-৬৫৮৪-২০৩৯। আবার বলছি: ০৯০-৬৫৮৪-২০৩৯। WhatsApp-এও যোগাযোগ করতে পারেন।"}};
+var VA_FAQ = {"hours":{"en":"We are open every day, from 10:30 in the morning to 10:00 at night, at both the Anjo and Toyota branches.","ja":"営業時間は毎日、午前十時半から夜十時までです。","id":"Kami buka setiap hari, dari jam sepuluh tiga puluh pagi sampai jam sepuluh malam.","bn":"আমরা প্রতিদিন সকাল সাড়ে দশটা থেকে রাত দশটা পর্যন্ত খোলা থাকি — আনজো আর টয়োটা, দুই শাখাতেই।"},"lunch":{"en":"Lunch is served from 11:00 to 2:30. Classic Lunch is 790 yen, Business Lunch 990 yen, Masala Lunch 1,290 yen, and Indo Lunch 1,190 yen.","ja":"ランチは十一時から二時半までです。クラシックランチは七百九十円、ビジネスランチは九百九十円、マサラランチは千二百九十円、インドランチは千百九十円です。","id":"Makan siang tersedia dari jam sebelas sampai jam dua tiga puluh.","bn":"লাঞ্চ চলে সকাল এগারোটা থেকে দুপুর আড়াইটা পর্যন্ত। ক্লাসিক লাঞ্চ ৭৯০ ইয়েন, বিজনেস লাঞ্চ ৯৯০ ইয়েন, মাসালা লাঞ্চ ১,২৯০ ইয়েন, আর ইন্দো লাঞ্চ ১,১৯০ ইয়েন।"},"halal":{"en":"Yes, all of our food is halal.","ja":"はい、当店の料理はすべてハラールです。","id":"Ya, semua makanan kami halal.","bn":"জি, আমাদের সব খাবারই হালাল।"},"order":{"en":"To order, choose your branch and a pickup time on this menu site, then confirm your order by WhatsApp or LINE.","ja":"ご注文は、このメニューサイトで店舗と受け取り時間 Pickup Timeを選んで、WhatsAppかLINEで確定してください。","id":"Untuk memesan, pilih cabang dan waktu pengambilan di situs menu ini, lalu konfirmasi lewat WhatsApp atau LINE.","bn":"অর্ডার করতে এই মেনু সাইটে শাখা আর খাবার নেওয়ার সময় বেছে নিন, তারপর WhatsApp বা LINE-এ অর্ডার নিশ্চিত করুন।"},"group":{"en":"For groups, the Anjo branch can take up to 40 people, and the Toyota branch 20 to 25 people.","ja":"団体様は、安城店は四十名様まで、豊田店は二十名様から二十五名様まで大丈夫です。","id":"Untuk rombongan, cabang Anjo bisa sampai 40 orang, dan cabang Toyota 20 sampai 25 orang.","bn":"গ্রুপের জন্য আনজো শাখায় সর্বোচ্চ ৪০ জন, আর টয়োটা শাখায় ২০ থেকে ২৫ জন বসতে পারবেন।"},"contact":{"en":"You can call the Anjo branch at 0566-98-9995, or the Toyota branch at 0565-41-5616.","ja":"お電話は、安城店が0566-98-9995、豊田店が0565-41-5616です。","id":"Anda bisa menelepon cabang Anjo di 0566-98-9995, atau cabang Toyota di 0565-41-5616.","bn":"আনজো শাখায় ফোন করুন ০৫৬৬-৯৮-৯৯৯৫ নম্বরে, আর টয়োটা শাখায় ০৫৬৫-৪১-৫৬১৬ নম্বরে।"},"address-anjo":{"en":"Our Anjo branch is at 1-11-13 Imaike-cho, Anjo City, Aichi. Phone 0566-98-9995.","ja":"安城店は、愛知県安城市今池町一丁目十一番十三号です。","id":"Cabang Anjo kami ada di 1-11-13 Imaike-cho, Kota Anjo, Aichi.","bn":"আমাদের আনজো শাখা আইচি জেলার আনজো শহরে, ইমাইকে-চো ১-১১-১৩। ফোন নম্বর ০৫৬৬-৯৮-৯৯৯৫।"},"address-toyota":{"en":"Our Toyota branch is at 1-1-1 Hirokute-cho, Toyota City, Aichi. Phone 0565-41-5616.","ja":"豊田店は、愛知県豊田市広久手町一丁目一番一号です。","id":"Cabang Toyota kami ada di 1-1-1 Hirokute-cho, Kota Toyota, Aichi.","bn":"আমাদের টয়োটা শাখা আইচি জেলার টয়োটা শহরে, হিরোকুতে-চো ১-১-১। ফোন নম্বর ০৫৬৫-৪১-৫৬১৬।"},"booking":{"en": "For a booking or any question, please call or message our mobile: 090-6584-2039. Once again: 090-6584-2039. WhatsApp is also OK.", "ja": "ご予約・お問い合わせは、携帯電話 090-6584-2039 までお電話・メッセージください。もう一度、090-6584-2039 です。WhatsAppも大丈夫です。", "id": "Untuk reservasi atau pertanyaan, silakan telepon atau kirim pesan ke nomor HP kami: 090-6584-2039. Sekali lagi: 090-6584-2039. WhatsApp juga bisa.", "bn": "বুকিং বা যেকোনো প্রয়োজনে আমাদের মোবাইলে ফোন বা মেসেজ করুন: ০৯০-৬৫৮৪-২০৩৯। আবার বলছি: ০৯০-৬৫৮৪-২০৩৯। WhatsApp-এও যোগাযোগ করতে পারেন।"}};
 var vaLang = "ja";
 var vaAudio = document.getElementById("va-audio");
 var vaNote = document.getElementById("va-note");
