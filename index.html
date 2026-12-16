@@ -845,6 +845,17 @@ background:#16a34a;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
 .lunch-cancel{width:100%;min-height:52px;margin-top:10px;border:2px solid #d6d3d1;
 border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer}
 </style>
+<style id="lunch-pop-card">
+.lunch-pop-card .pop-photo{position:relative}
+.lunch-pop-badge{position:absolute;top:8px;left:8px;z-index:2;background:#b91c1c;color:#fff;font-size:11px;font-weight:800;line-height:1.25;padding:5px 8px;border-radius:999px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.lunch-pop-desc{font-size:13px;line-height:1.45;color:#444;margin:4px 0 6px}
+.lunch-pop-curries{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px;justify-content:flex-start}
+.lunch-pop-curries span{font-size:11px;font-weight:700;background:#e8f5ee;color:#0a7a42;border:1px solid #bfe3cf;border-radius:999px;padding:3px 8px}
+.lunch-pop-status{font-size:12px;font-weight:700;color:#0a7a42;margin:0 0 8px;text-align:left}
+#special-lunch-section.closed{opacity:.72}
+#special-lunch-section.closed .lunch-pop-status{color:#b91c1c}
+#lunch-open-btn{min-height:44px;padding:10px 18px;font-size:15px}#lunch-open-btn:disabled{opacity:.45;cursor:not-allowed}
+</style>
 </head>
   <body>
 <style>@keyframes madina-marquee{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}</style>
@@ -890,25 +901,7 @@ border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer
         </button>
       </div>
     </header>
-<section id="special-lunch-section" aria-label="Special Lunch Set">
-<div class="lunch-card" id="lunch-card">
-
-<div><span class="lunch-badge">⏰ TIME SALE 11:00–14:30</span></div>
-<div class="lunch-title">🍛 Special Lunch Set</div>
-<div class="lunch-jp">スペシャルランチセット</div>
-<div class="lunch-price">690円</div>
-<div class="lunch-contents">Nan 1pc + Salad + Choose 1 Curry<br>
-ナン1枚 ＋ サラダ ＋ カレー1つ選んでください</div>
-<div class="lunch-curries">
-<span>Chicken Curry チキン</span><span>Keema Curry キーマ</span>
-<span>Keema Palak キーマパラック</span><span>Dal Curry ダル</span>
-</div>
-<div class="lunch-status" id="lunch-status">11:00–14:30 JST</div>
-<button type="button" class="lunch-open-btn" id="lunch-open-btn" onclick="openLunchSet()">
-カレーを選んで注文する / Choose 1 Curry &amp; order</button>
-</div></section>
-
-    <!-- ONLINE ORDER BANNER — directly under the hero, above the
+<!-- ONLINE ORDER BANNER — directly under the hero, above the
          pickup-branch selector; tells visitors that ordering is done
          further down the page, so they don't miss it -->
     <a class="online-banner" href="#cat-lunch" aria-label="オンライン注文：下のメニューへスクロール / Online order: scroll down to the menu below">
@@ -1513,10 +1506,27 @@ border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer
           + "</span></div>"
           + "</div></article>";
       }
-      function renderPopular(){
+      function lunchPopCardHTML(){
+var m=itemById('chicken-curry');var img=m?m.img:'';
+return '<article class="pop-card lunch-pop-card" id="special-lunch-section" aria-label="Special Lunch Set">'
++'<div class="pop-photo"><img src="'+img+'" alt="Special Lunch Set" loading="lazy"/>'
++'<span class="lunch-badge lunch-pop-badge">⏰ TIME SALE<br>11:00-14:30</span></div>'
++'<div class="pop-body">'
++'<div class="pop-en">Special Lunch Set</div>'
++'<div class="pop-jp">スペシャルランチセット</div>'
++'<div class="lunch-pop-desc">Nan 1pc + Salad + Choose 1 Curry<br>ナン1枚 + サラダ + カレー1つ選んでください</div>'
++'<div class="lunch-curries lunch-pop-curries">'
++'<span>Chicken Curry チキン</span><span>Keema Curry キーマ</span>'
++'<span>Keema Palak キーマパラック</span><span>Dal Curry ダル</span></div>'
++'<div class="lunch-status lunch-pop-status" id="lunch-status">11:00-14:30 JST</div>'
++'<div class="dish-foot pop-foot"><span class="price">690円 <small>税込</small></span>'
++'<button class="add-btn" id="lunch-open-btn" onclick="openLunchSet()">追加 / Add</button>'
++'</div></div></article>';
+}
+function renderPopular(){
         var strip = byId("pop-strip");
-        if (!strip || strip.innerHTML) return;
-        var html = "";
+        if (!strip) return; if (strip.innerHTML) { if (!byId("special-lunch-section")) strip.insertAdjacentHTML("afterbegin", lunchPopCardHTML()); return; }
+        var html = lunchPopCardHTML();
         POPULAR_IDS.forEach(function(id, i){
           var m = itemById(id);
           if (m) html += popCardHTML(m, i + 1);
@@ -3587,9 +3597,7 @@ if(card)card.classList.toggle('closed',!open);
 if(st)st.textContent=open?
 '● ランチタイム中 11:00–14:30 注文できます / Lunch time — order now':
 'ランチ時間外です（11:00–14:30）/ Closed for lunch — 11:00–14:30 JST';
-if(btn){btn.disabled=!open;btn.textContent=open?
-'カレーを選んで注文する / Choose 1 Curry & order':
-'ランチ時間外 / Closed for lunch (11:00–14:30)';}
+if(btn){btn.disabled=!open;btn.textContent='追加 / Add';}
 if(!open)closeLunchSet();return open;}
 function openLunchSet(){
 if(!updateLunchSet()){alert('ランチ時間外です（11:00–14:30）\nClosed for lunch — 11:00–14:30 JST');return;}
