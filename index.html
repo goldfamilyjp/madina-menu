@@ -872,7 +872,7 @@ border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer
 <script>/*noticebullet*/(function(){var nb=document.getElementById("notice-board");if(nb)nb.innerHTML="<div style=\"font-size:22px;color:#ffd54f\">TODAY SPECIAL</div><div style=\"font-size:19px;line-height:1.8;text-align:left;display:inline-block\">• 日曜スペシャル<br>• バターチキン <s style=color:#bbb>1,090円</s> <b style=color:#ff5252>790円</b>（28% OFF）<br>• チキンビリヤニ <s style=color:#bbb>1,090円</s> <b style=color:#ff5252>890円</b><br>• ネット注文のみ / Net Order Only</div>";})();</script>
     <!-- HERO -->
     <header class="hero">
-      <img class="hero-img" src="img/d68f523e22807dbd.webp" alt="カレーやナンが並ぶインド料理の食卓" width="1024" height="768" loading="eager" fetchpriority="high" decoding="async" />
+      <img class="hero-img" src="img/d68f523e22807dbd.webp" alt="カレーやナンが並ぶインド料理の食卓" width="1024" height="768" loading="eager" fetchpriority="high" decoding="async" / srcset="img/d68f523e22807dbd-640.webp 640w, img/d68f523e22807dbd.webp 1024w" sizes="100vw">
       <div class="hero-shade"></div>
       <div class="hero-inner">
         <span class="halal-badge">
@@ -880,7 +880,7 @@ border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer
           100% HALAL ハラル認証
         </span>
         <div class="brand-row">
-          <img class="brand-logo" src="img/d558b9f915182707.webp" alt="マディナ ハラル 公式ロゴ" width="904" height="895" loading="eager" fetchpriority="high" decoding="async" />
+          <img class="brand-logo" src="img/d558b9f915182707.webp" alt="マディナ ハラル 公式ロゴ" width="904" height="895" loading="eager" fetchpriority="high" decoding="async" / srcset="img/d558b9f915182707-384.webp 384w, img/d558b9f915182707.webp 904w" sizes="189px">
           <div class="brand-text">
             <h1>マディナ ハラル レストラン</h1>
             <div class="en-name">MADINA HALAL RESTAURANT &amp; FOODS</div>
@@ -2838,15 +2838,15 @@ function pickupFields(){
 #va-answer{margin-top:14px;font-size:20px;font-weight:600;color:#222;text-align:center;min-height:28px}
 #va-stop{display:none;margin:8px auto 0;background:#eee;border:1px solid #bbb;border-radius:14px;padding:6px 16px;font-size:14px;cursor:pointer}
 </style>
-<button id="va-btn" aria-label="Voice assistant"><img src="support-avatar.png" alt="Support staff" loading="lazy" decoding="async"><span id="va-btn-label">Ask me</span></button>
+<button id="va-btn" aria-label="Voice assistant"><img src="img/support-avatar.webp" alt="Support staff" loading="lazy" decoding="async"><span id="va-btn-label">Ask me</span></button>
 <div id="va-panel" role="dialog" aria-label="Voice assistant">
   <button id="va-close" aria-label="Close">✕</button>
   <div id="va-head">
     <div id="va-stage">
-      <img id="va-avatar" src="support-avatar.png" alt="Support staff" loading="lazy" decoding="async">
-      <video id="va-vid-salam" class="va-vid" src="avatar-salam.mp4" poster="support-avatar.png" muted playsinline preload="auto"></video>
-      <video id="va-vid-talk" class="va-vid" src="avatar-talking.mp4" poster="support-avatar.png" muted playsinline loop preload="auto"></video>
-      <video id="va-vid-bye" class="va-vid" src="avatar-bye.mp4" poster="support-avatar.png" muted playsinline preload="metadata"></video>
+      <img id="va-avatar" src="img/support-avatar.webp" alt="Support staff" loading="lazy" decoding="async">
+      <video id="va-vid-salam" class="va-vid" src="avatar-salam.mp4" poster="img/support-avatar.webp" muted playsinline preload="none"></video>
+      <video id="va-vid-talk" class="va-vid" src="avatar-talking.mp4" poster="img/support-avatar.webp" muted playsinline loop preload="none"></video>
+      <video id="va-vid-bye" class="va-vid" src="avatar-bye.mp4" poster="img/support-avatar.webp" muted playsinline preload="none"></video>
     </div>
     <div>
       <h3>Voice Assistant ・ 音声アシスタント</h3>
