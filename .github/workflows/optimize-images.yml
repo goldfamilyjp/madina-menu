@@ -1,0 +1,166 @@
+name: Optimize images
+
+on:
+  push:
+    paths:
+      - '.github/workflows/optimize-images.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+      - name: Extract base64 images to lazy-loaded WebP files
+        run: |
+          python3 <<'PY'
+          import base64, collections, hashlib, io, os, re
+          from PIL import Image, ImageOps
+
+          MAX_DIM = 1024
+          QUALITY = 85
+          KEEP_INLINE = 4000
+          SITE = 'https://menu.goldfamily.jp/'
+
+          html = open('index.html', encoding='utf-8').read()
+          orig_bytes = len(html.encode('utf-8'))
+          pat = re.compile(r"data:image/(png|jpe?g|webp|gif)(?:;[^;,\"' ]+)*;base64,([A-Za-z0-9+/=]+)")
+          cache = {}
+          dims = {}
+          sizes = {}
+          stats = collections.Counter()
+          fmt_stats = collections.Counter()
+          dim_list = []
+          os.makedirs('img', exist_ok=True)
+
+          def process(m):
+              fmt, b64 = m.group(1).lower(), m.group(2)
+              stats['occurrences'] += 1
+              fmt_stats[fmt] += 1
+              if len(b64) < KEEP_INLINE:
+                  stats['kept_inline_small'] += 1
+                  return m.group(0)
+              prefix = html[max(0, m.start() - 80):m.start()]
+              absolute = ('og:image' in prefix or 'twitter:image' in prefix or '"image"' in prefix)
+              if b64 in cache:
+                  stats['duplicate_reused'] += 1
+                  path = cache[b64]
+                  return SITE + path if absolute else path
+              try:
+                  raw = base64.b64decode(b64, validate=True)
+                  im = Image.open(io.BytesIO(raw))
+                  im.load()
+              except Exception as e:
+                  stats['failed_kept_original'] += 1
+                  print('WARN decode failed, kept original:', fmt, len(b64), e)
+                  return m.group(0)
+              dim_list.append((im.size[0], im.size[1], fmt, len(raw)))
+              ext = 'jpg' if fmt in ('jpg', 'jpeg') else fmt
+              out, w, h = raw, im.size[0], im.size[1]
+              if not getattr(im, 'is_animated', False):
+                  im2 = ImageOps.exif_transpose(im)
+                  if max(im2.size) > MAX_DIM:
+                      im2.thumbnail((MAX_DIM, MAX_DIM), Image.LANCZOS)
+                      stats['resized'] += 1
+                  alpha = im2.mode in ('RGBA', 'LA') or 'transparency' in im2.info
+                  im2 = im2.convert('RGBA' if alpha else 'RGB')
+                  buf = io.BytesIO()
+                  im2.save(buf, 'WEBP', quality=88 if alpha else QUALITY, method=6, alpha_quality=95)
+                  cand = buf.getvalue()
+                  if len(cand) < len(raw):
+                      out, ext, w, h = cand, 'webp', im2.size[0], im2.size[1]
+                  else:
+                      stats['kept_original_format_smaller'] += 1
+              name = hashlib.sha256(raw).hexdigest()[:16] + '.' + ext
+              path = 'img/' + name
+              if not os.path.exists(path):
+                  open(path, 'wb').write(out)
+              cache[b64] = path
+              dims[path] = (w, h)
+              sizes[path] = len(out)
+              stats['unique_extracted'] += 1
+              stats['orig_image_bytes_unique'] += len(raw)
+              return SITE + path if absolute else path
+
+          new = pat.sub(process, html)
+          print('formats:', dict(fmt_stats))
+          print('stats:', dict(stats))
+          if dim_list:
+              ws = sorted(d[0] for d in dim_list)
+              print('unique images:', len(dim_list), 'width min/median/max:', ws[0], ws[len(ws)//2], ws[-1])
+              print('largest originals:', sorted(dim_list, key=lambda d: -d[3])[:5])
+          if stats['unique_extracted'] == 0:
+              print('No large base64 images found; nothing to do.')
+              raise SystemExit(0)
+
+          def add_attrs(tag, attrs):
+              if tag.endswith('/>'):
+                  return tag[:-2].rstrip() + attrs + ' />'
+              return tag[:-1].rstrip() + attrs + '>'
+
+          img_count = [0]
+          def img_repl(m):
+              tag, low = m.group(0), m.group(0).lower()
+              img_count[0] += 1
+              attrs = ''
+              src = re.search(r'src=[\"\'](?:' + re.escape(SITE) + r')?(img/[^\"\']+)', tag)
+              if src and src.group(1) in dims and ' width=' not in low and ' height=' not in low:
+                  w, h = dims[src.group(1)]
+                  attrs += f' width="{w}" height="{h}"'
+              if 'loading=' not in low:
+                  if img_count[0] <= 2:
+                      attrs += ' loading="eager" fetchpriority="high"'
+                  else:
+                      attrs += ' loading="lazy"'
+              if 'decoding=' not in low:
+                  attrs += ' decoding="async"'
+              return add_attrs(tag, attrs) if attrs else tag
+          new = re.sub(r'<img\b[^>]*>', img_repl, new, flags=re.I)
+
+          def iframe_repl(m):
+              tag = m.group(0)
+              return tag if 'loading=' in tag.lower() else add_attrs(tag, ' loading="lazy"')
+          new = re.sub(r'<iframe\b[^>]*>', iframe_repl, new, flags=re.I)
+
+          for token in ('<script', '<img', '</html>'):
+              assert html.lower().count(token) == new.lower().count(token), token
+          refs = set(re.findall(r'(?:' + re.escape(SITE) + r')?(img/[A-Za-z0-9._-]+)', new))
+          missing = [r for r in refs if not os.path.exists(r)]
+          assert not missing, missing
+          assert len(new.encode('utf-8')) < orig_bytes * 0.5, 'HTML did not shrink enough'
+          open('index.html', 'w', encoding='utf-8').write(new)
+
+          if os.path.exists('sw.js'):
+              sw = open('sw.js', encoding='utf-8').read()
+              sw2 = re.sub(r'(madina-v)(\d+)', lambda m: m.group(1) + str(int(m.group(2)) + 1), sw, count=1)
+              open('sw.js', 'w', encoding='utf-8').write(sw2)
+              print('service worker cache bumped')
+
+          new_bytes = len(new.encode('utf-8'))
+          img_bytes = sum(sizes.values())
+          print(f'index.html: {orig_bytes} -> {new_bytes} bytes')
+          print(f'extracted images: {len(sizes)} files, {img_bytes} bytes total')
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              with open(summary, 'a', encoding='utf-8') as f:
+                  f.write('## Image optimization\n\n')
+                  f.write(f"- index.html: {orig_bytes:,} -> {new_bytes:,} bytes\n")
+                  f.write(f"- Extracted: {len(sizes)} unique files, {img_bytes:,} bytes (originals {stats['orig_image_bytes_unique']:,} bytes)\n")
+                  f.write(f"- Occurrences: {stats['occurrences']}, duplicates reused: {stats['duplicate_reused']}, resized: {stats['resized']}, kept inline: {stats['kept_inline_small']}, failed: {stats['failed_kept_original']}\n")
+          PY
+      - name: Commit optimized site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js img
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+            exit 0
+          fi
+          git commit -m 'perf: extract base64 images to lazy-loaded WebP files'
+          git push
