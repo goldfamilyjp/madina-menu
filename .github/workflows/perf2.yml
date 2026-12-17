@@ -1,0 +1,95 @@
+name: Perf responsive hero and defer media
+
+on:
+  push:
+    paths:
+      - '.github/workflows/perf2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  perf2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet Pillow
+      - name: Responsive hero/logo, WebP avatar, defer videos
+        run: |
+          python3 <<'PY'
+          import os, re
+          from PIL import Image
+          html = open('index.html', encoding='utf-8').read()
+          notes = []
+          lines = html.splitlines()
+          notes.append('line871 context: ' + ' | '.join(l.strip()[:160] for l in lines[867:874]))
+          notes.append('video tags: ' + str([t[:220] for t in re.findall(r'<video\b[^>]*>', html, flags=re.I)]))
+          notes.append('font links: ' + str(re.findall(r'<link[^>]*fonts[^>]*>', html, flags=re.I))[:500])
+
+          def variant(src, width, quality=85):
+              im = Image.open(src)
+              alpha = im.mode in ('RGBA', 'LA') or 'transparency' in im.info
+              im = im.convert('RGBA' if alpha else 'RGB')
+              orig_w = im.size[0]
+              if orig_w > width:
+                  im = im.resize((width, round(im.size[1] * width / orig_w)), Image.LANCZOS)
+              stem = os.path.splitext(os.path.basename(src))[0]
+              out = f'img/{stem}-{width}.webp'
+              im.save(out, 'WEBP', quality=quality, method=6, alpha_quality=95)
+              notes.append(f'{src} ({orig_w}w, {os.path.getsize(src)} B) -> {out} ({os.path.getsize(out)} B)')
+              return out, orig_w
+
+          def add_srcset(html, cls, width, sizes):
+              pat = re.compile(r'<img\b[^>]*class=[\"\'][^\"\']*' + cls + r'[^\"\']*[\"\'][^>]*>', re.I)
+              m = pat.search(html)
+              if not m or 'srcset=' in m.group(0):
+                  notes.append(cls + ': not found or already has srcset')
+                  return html
+              tag = m.group(0)
+              src = re.search(r'src=[\"\']([^\"\']+)', tag).group(1)
+              var, orig_w = variant(src, width, 82 if cls == 'hero-img' else 88)
+              new_tag = tag[:-1].rstrip() + f' srcset="{var} {width}w, {src} {orig_w}w" sizes="{sizes}">'
+              return html[:m.start()] + new_tag + html[m.end():]
+
+          new = add_srcset(html, 'hero-img', 640, '100vw')
+          new = add_srcset(new, 'brand-logo', 384, '189px')
+          if os.path.exists('support-avatar.png') and 'support-avatar.png' in new:
+              im = Image.open('support-avatar.png').convert('RGBA')
+              im.save('img/support-avatar.webp', 'WEBP', quality=88, method=6, alpha_quality=95)
+              notes.append(f"support-avatar.png {os.path.getsize('support-avatar.png')} B -> img/support-avatar.webp {os.path.getsize('img/support-avatar.webp')} B")
+              new = new.replace('support-avatar.png', 'img/support-avatar.webp')
+          def video_repl(m):
+              tag = m.group(0)
+              if 'preload=' in tag.lower():
+                  return re.sub(r'preload=[\"\'][^\"\']*[\"\']', 'preload="none"', tag, flags=re.I)
+              return tag[:-1].rstrip() + ' preload="none">'
+          new = re.sub(r'<video\b[^>]*>', video_repl, new, flags=re.I)
+          for n in notes:
+              print(n)
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              with open(summary, 'a', encoding='utf-8') as f:
+                  f.write('## Perf2\n\n')
+                  for n in notes:
+                      f.write('- ' + n.replace('`', "'")[:900] + '\n')
+          if new == html:
+              print('No changes')
+              raise SystemExit(0)
+          open('index.html', 'w', encoding='utf-8').write(new)
+          sw = open('sw.js', encoding='utf-8').read()
+          sw = re.sub(r'(madina-v)(\d+)', lambda m: m.group(1) + str(int(m.group(2)) + 1), sw, count=1)
+          open('sw.js', 'w', encoding='utf-8').write(sw)
+          print('done, SW bumped')
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js img
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+            exit 0
+          fi
+          git commit -m 'perf: responsive hero/logo, WebP avatar, defer avatar videos'
+          git push
