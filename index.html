@@ -1013,7 +1013,15 @@ border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer
     </div>
 
     <!-- QUICK MENU TILES -->
-    <div class="quick">
+          <div class="find-wrap">
+        <div class="find-box">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#B3401E" stroke-width="2.4"/><path d="M20 20l-3.8-3.8" stroke="#B3401E" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <input id="dish-search" type="search" placeholder="料理名で検索 / Search a dish（例：ビリヤニ・biryani）" aria-label="料理名で検索" autocomplete="off" />
+          <button type="button" class="find-clear" id="find-clear" onclick="clearSearch()">クリア Clear</button>
+        </div>
+      </div>
+      <p class="find-status" id="find-status" role="status"></p>
+<div class="quick">
       <div class="quick-title">メニューを選ぶ<span class="en">PICK A MENU</span></div>
       <div class="quick-grid">
         <a class="qtile" href="#cat-timesale" style="background:linear-gradient(135deg,#b3001b,#e65100);color:#fff;border:3px solid #ffd54f">
@@ -1049,14 +1057,6 @@ border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer
 
     <!-- FIND BAR + CATEGORY NAV -->
     <nav class="catnav" aria-label="メニューのカテゴリ">
-      <div class="find-wrap">
-        <div class="find-box">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#B3401E" stroke-width="2.4"/><path d="M20 20l-3.8-3.8" stroke="#B3401E" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <input id="dish-search" type="search" placeholder="料理名で検索 / Search a dish（例：ビリヤニ・biryani）" aria-label="料理名で検索" autocomplete="off" />
-          <button type="button" class="find-clear" id="find-clear" onclick="clearSearch()">クリア Clear</button>
-        </div>
-      </div>
-      <p class="find-status" id="find-status" role="status"></p>
       <div class="catnav-inner" id="catnav"><a href="#cat-lunch" data-cat="all" class="active" onclick="return showCategory('all')">すべて All<span class="cnt">89</span></a><a href="#cat-lunch" data-cat="lunch" onclick="return showCategory(\'lunch\')">ランチ <span class="cen">Lunch</span><span class="cnt">4</span></a><a href="#cat-dinner" data-cat="dinner" onclick="return showCategory(\'dinner\')">ディナーセット <span class="cen">Dinner Sets</span><span class="cnt">4</span></a><a href="#cat-mutton" data-cat="mutton" onclick="return showCategory(\'mutton\')">マトン <span class="cen">Mutton</span><span class="cnt">6</span></a><a href="#cat-beef" data-cat="beef" onclick="return showCategory(\'beef\')">ビーフ <span class="cen">Beef</span><span class="cnt">4</span></a><a href="#cat-veg" data-cat="veg" onclick="return showCategory(\'veg\')">野菜・海鮮 <span class="cen">Vegetable / Seafood</span><span class="cnt">7</span></a><a href="#cat-chicken" data-cat="chicken" onclick="return showCategory(\'chicken\')">チキンカレー <span class="cen">Chicken Curry</span><span class="cnt">10</span></a><a href="#cat-kids" data-cat="kids" onclick="return showCategory(\'kids\')">キッズ <span class="cen">Kids</span><span class="cnt">1</span></a><a href="#cat-indo" data-cat="indo" onclick="return showCategory(\'indo\')">インドネシアスペシャル <span class="cen">Indonesia Special</span><span class="cnt">10</span></a><a href="#cat-rice" data-cat="rice" onclick="return showCategory(\'rice\')">ライス・ビリヤニ <span class="cen">Rice & Biryani</span><span class="cnt">10</span></a><a href="#cat-fish" data-cat="fish" onclick="return showCategory(\'fish\')">魚 <span class="cen">Fish</span><span class="cnt">2</span></a><a href="#cat-bread" data-cat="bread" onclick="return showCategory(\'bread\')">ナン・パラタ <span class="cen">Nan & Parata</span><span class="cnt">8</span></a><a href="#cat-kuttu" data-cat="kuttu" onclick="return showCategory(\'kuttu\')">コトゥパラタ <span class="cen">Kuttu Parata</span><span class="cnt">4</span></a><a href="#cat-pizza" data-cat="pizza" onclick="return showCategory(\'pizza\')">ピザ・サラダ <span class="cen">Pizza & Salad</span><span class="cnt">4</span></a><a href="#cat-tandoori" data-cat="tandoori" onclick="return showCategory(\'tandoori\')">タンドリー・ケバブ <span class="cen">Tandoori & Kebab</span><span class="cnt">4</span></a><a href="#cat-drinks" data-cat="drinks" onclick="return showCategory(\'drinks\')">ドリンク <span class="cen">Drinks</span><span class="cnt">11</span></a></div>
     </nav>
 
@@ -3544,7 +3544,7 @@ renderChips();
     hits.forEach(function(it){
       var b=document.createElement('button'); b.type='button';
       b.innerHTML='<span>'+it[1]+' / '+it[0]+'</span><span>'+it[2]+'円</span>';
-      b.addEventListener('click',function(){ inp.value=it[0]; hide(); inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new Event('change',{bubbles:true})); });
+      b.addEventListener('click',function(){ inp.value=it[0]; hide(); inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new Event('change',{bubbles:true})); inp.blur(); });
       box.appendChild(b);
     });
     box.style.display='block';
@@ -3687,5 +3687,21 @@ offerTakeoutOnly();setInterval(offerTakeoutOnly,1000);
   fetch(base+'visitors-'+today,{keepalive:true}).catch(function(){});
 }catch(e){}})();
 </script>
+<style id="search-zoom-fix">
+#dish-search{font-size:16px!important}
+.find-wrap{position:relative;max-width:760px;margin:16px auto 4px;padding:0 18px;box-sizing:border-box}
+.find-status{max-width:760px;margin:0 auto;padding:0 18px;box-sizing:border-box}
+@media (max-width:700px){
+  html,body{overflow-x:hidden!important}
+  #dish-suggest{max-width:calc(100vw - 24px)!important;box-sizing:border-box}
+  html.dish-searching .grid{grid-template-columns:minmax(0,1fr)!important}
+  html.dish-searching .dish{display:flex!important;flex-direction:row!important;min-width:0!important;max-width:100%!important;overflow:hidden}
+  html.dish-searching .dish>img{width:118px!important;height:118px!important;flex:0 0 118px!important;object-fit:cover}
+  html.dish-searching .dish>*{min-width:0!important}
+  html.dish-searching .dish-body{flex:1 1 auto!important;min-width:0!important}
+  html.dish-searching .dish button{flex:0 0 auto;white-space:nowrap}
+}
+</style>
+<script id="search-zoom-fix-js">(function(){var inp=document.getElementById('dish-search');if(!inp)return;function sync(){document.documentElement.classList.toggle('dish-searching',!!inp.value.trim());}inp.addEventListener('input',sync);inp.addEventListener('change',sync);document.addEventListener('click',function(){setTimeout(sync,0);});sync();})();</script>
 </body>
 </html>
