@@ -1,0 +1,21 @@
+name: Patch Popular Tandoori 4
+"on":
+  push:
+    paths:
+      - ".github/workflows/patch-popular-tandoori4.yml"
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run patch, delete scripts and workflows, commit and push
+        run: |
+          python3 patch-popular-tandoori-v2.py
+          rm patch-popular-tandoori.py patch-popular-tandoori-v2.py .github/workflows/patch-popular-tandoori.yml .github/workflows/patch-popular-tandoori2.yml .github/workflows/patch-popular-tandoori3.yml .github/workflows/patch-popular-tandoori4.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Tandoori Chicken Biryani to Popular (rank 5)"
+          git push
