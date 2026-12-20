@@ -2546,7 +2546,7 @@ function pickupFields(){
           msgLines.push("小計 / Subtotal: " + yen(t.subtotal));
           msgLines.push("クーポン / Coupon (" + t.coupon + "): \u2212" + yen(t.discount));
         }
-        msgLines.push(isLine? "💰 ": "💰 *合計 / TOTAL（税込）: " + yen(t.total) + "*");
+        msgLines.push(isLine? "💰 【合計 / TOTAL（税込）: " + yen(t.total) + "】" : "💰 *合計 / TOTAL（税込）: " + yen(t.total) + "*"); /* line-total-fix */
         msgLines.push(t.mode === "both" ? "店内＋テイクアウト / Eat-in + Takeout: 内訳はメッセージ欄をご確認ください" : (t.mode === "eatin" ? "店内飲食 / Eat-in: ご来店時にお席へご案内します" : "受け取り / Pickup: 店頭受け取り"));
         msgLines.push("お支払い / Payment: 店頭にて");
         lastOrderText = msgLines.join("\n");
