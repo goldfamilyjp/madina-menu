@@ -1,0 +1,23 @@
+name: line-total-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply LINE total fix
+        run: python3 patch-line-total.py index.html
+      - name: Verify marker and clean up one-shot files
+        run: |
+          grep -c "line-total-fix" index.html
+          rm patch-line-total.py .github/workflows/line-total-fix.yml
+      - name: Commit and push
+        run: |
+          git config user.name "goldfamilyjp"
+          git config user.email "goldfamilyjp@yahoo.com"
+          git add -A
+          git commit -m "Fix LINE order message total amount missing"
+          git push
