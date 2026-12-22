@@ -95,5 +95,5 @@ function attach(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach);else attach();
 /* Cards may be re-rendered by search/category code */
-new MutationObserver(function(){attach();}).observe(document.body,{childList:true,subtree:true});
+var obs=new MutationObserver(function(){obs.disconnect();attach();obs.observe(document.body,{childList:true,subtree:true});});obs.observe(document.body,{childList:true,subtree:true});
 })();
