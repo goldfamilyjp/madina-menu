@@ -1,4 +1,4 @@
-/* Madina Favorite heart v3 — heart on photo corner, never over name — Ali 2026-12-22 */
+/* Madina Favorite heart v4 — heart beside Add in price row, never on photo or name — Ali 2026-12-22 */
 (function(){
 'use strict';
 var KEY='madinaFavoritesV1';
@@ -8,10 +8,9 @@ var favs=load();
 var style=document.createElement('style');
 style.textContent=[
 '.dish,.pop-card{position:relative!important}',
-'.fav-photo-wrap{position:relative;flex:none;line-height:0}',
-'.pop-photo,.dish-photo{position:relative}',
-'.fav-heart{position:absolute;top:6px;right:6px;z-index:30;width:44px;height:44px;padding:0;border-radius:50%;border:2.5px solid #fff;background:rgba(255,255,255,.95);color:#c9a0b4;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}',
-'.fav-heart.on{color:#e91e63;background:#fff0f5}',
+'.dish-foot{gap:6px!important}',
+'.fav-heart{position:static;flex:none;width:38px;height:38px;padding:0;border-radius:50%;border:2px solid #f06292;background:#fff5f8;color:#d81b60;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(216,27,96,.25);display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}',
+'.fav-heart.on{color:#fff;background:#e91e63;border-color:#c2185b}',
 '.fav-heart:active{transform:scale(.92)}',
 '#favorites-section{display:none;margin:18px auto;max-width:1200px;padding:0 12px}',
 '#favorites-section.show{display:block}',
@@ -23,8 +22,8 @@ style.textContent=[
 '.fav-item .fav-name{font-weight:900;font-size:16px;line-height:1.25;padding:10px 10px 4px;min-height:42px}',
 '.fav-item .fav-price{font-weight:900;color:#0a7a42;padding:0 10px 8px;font-size:17px}',
 '.fav-add{width:calc(100% - 20px);margin:0 10px 12px;padding:13px;border:0;border-radius:13px;background:linear-gradient(180deg,#66bb6a,#1a7f37);color:#fff;font-size:17px;font-weight:900;cursor:pointer}',
-'.fav-remove{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#fff0f5;color:#e91e63;font-size:25px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}',
-'@media(max-width:600px){.fav-heart{width:44px;height:44px;font-size:25px}.fav-head{font-size:23px}}'
+'.fav-remove{float:right;margin:8px 8px 0 0;width:38px;height:38px;border-radius:50%;border:2px solid #c2185b;background:#e91e63;color:#fff;font-size:22px;cursor:pointer}',
+'@media(max-width:600px){.fav-heart{width:38px;height:38px;font-size:22px}.fav-head{font-size:23px}}'
 ].join('');
 document.head.appendChild(style);
 
@@ -91,14 +90,11 @@ function attach(){
     var h=document.createElement('button');
     h.type='button';h.className='fav-heart';h.dataset.favId=id;h.textContent='♡';
     h.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();toggle(id);});
-    /* Anchor to the PHOTO corner — never over the dish name */
-    var photo=card.querySelector(':scope > .pop-photo,:scope > .dish-photo');
-    if(photo){photo.appendChild(h);return;}
-    var img=card.querySelector(':scope > img');
-    if(img){
-      var wrap=document.createElement('div');wrap.className='fav-photo-wrap';
-      img.parentNode.insertBefore(wrap,img);wrap.appendChild(img);wrap.appendChild(h);return;
-    }
+    /* Beside Add button in price row empty space — not on photo, not on name */
+    var foot=card.querySelector('.dish-foot');
+    var add=foot?foot.querySelector('.add-btn'):null;
+    if(foot&&add){foot.insertBefore(h,add);return;}
+    if(foot){foot.appendChild(h);return;}
     card.appendChild(h);
   });
   render();
